@@ -1,0 +1,370 @@
+---
+import Boton from "./Boton.astro";
+import { sitio } from "../datos/sitio";
+import { enlaceWhatsapp } from "../lib/enlaces";
+---
+
+<div class="formulario-contenedor">
+  <form
+    class="formulario"
+    id="formulario-contacto"
+    data-endpoint={sitio.endpointFormulario}
+    data-whatsapp={sitio.whatsapp}
+    novalidate
+  >
+    <div class="campo">
+      <label class="etiqueta" for="nombre">Nombre</label>
+      <input
+        class="entrada"
+        id="nombre"
+        name="nombre"
+        type="text"
+        autocomplete="name"
+        required
+        maxlength="80"
+        placeholder="Tu nombre"
+      />
+      <p class="error-campo" id="error-nombre" aria-live="polite"></p>
+    </div>
+
+    <div class="campo">
+      <label class="etiqueta" for="contacto">Correo o WhatsApp</label>
+      <input
+        class="entrada"
+        id="contacto"
+        name="contacto"
+        type="text"
+        autocomplete="email"
+        required
+        maxlength="120"
+        placeholder="correo@ejemplo.com o 999 999 999"
+      />
+      <p class="ayuda-campo">Lo usaremos solo para responderte.</p>
+      <p class="error-campo" id="error-contacto" aria-live="polite"></p>
+    </div>
+
+    <div class="campo">
+      <label class="etiqueta" for="servicio">Qué necesitas</label>
+      <select class="entrada" id="servicio" name="servicio" required>
+        <option value="">Selecciona una opción</option>
+        <option value="Mini ERP o módulos">Mini ERP o módulos</option>
+        <option value="Automatización de procesos">Automatización de procesos</option>
+        <option value="Página web">Página web</option>
+        <option value="App dedicada o web">App dedicada o web</option>
+        <option value="Aún no lo tengo claro">Aún no lo tengo claro</option>
+      </select>
+      <p class="error-campo" id="error-servicio" aria-live="polite"></p>
+    </div>
+
+    <div class="campo campo-completo">
+      <label class="etiqueta" for="mensaje">Cuéntanos sobre tu operación</label>
+      <textarea
+        class="entrada entrada-area"
+        id="mensaje"
+        name="mensaje"
+        rows="5"
+        required
+        maxlength="1200"
+        placeholder="Por ejemplo: llevo mi inventario en Excel y quiero controlar ventas y stock."
+      ></textarea>
+      <p class="error-campo" id="error-mensaje" aria-live="polite"></p>
+    </div>
+
+    <p class="aviso-privacidad">
+      Al enviar, la información se usa solo para atender tu consulta. No se comparte con terceros.
+    </p>
+
+    <div class="acciones-formulario">
+      <button class="boton boton-primario" type="submit" id="boton-enviar">
+        <span class="texto-boton">Enviar consulta</span>
+      </button>
+      <Boton href={enlaceWhatsapp()} variante="secundario" externo>
+        Escribir por WhatsApp
+      </Boton>
+    </div>
+
+    <p class="estado-formulario" id="estado-formulario" role="status" aria-live="polite"></p>
+  </form>
+</div>
+
+<script>
+  const formulario = document.getElementById("formulario-contacto");
+
+  function obtenerValor(form: HTMLFormElement, nombre: string): string {
+    const campo = form.elements.namedItem(nombre);
+    if (campo instanceof HTMLInputElement || campo instanceof HTMLTextAreaElement || campo instanceof HTMLSelectElement) {
+      return campo.value.trim();
+    }
+    return "";
+  }
+
+  function mostrarError(id: string, mensaje: string): void {
+    const elemento = document.getElementById(id);
+    if (elemento) elemento.textContent = mensaje;
+  }
+
+  function limpiarErrores(): void {
+    ["error-nombre", "error-contacto", "error-servicio", "error-mensaje"].forEach((id) => mostrarError(id, ""));
+  }
+
+  function esContactoValido(valor: string): boolean {
+    const correo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const telefono = /^[+]?[\d\s-]{7,15}$/;
+    return correo.test(valor) || telefono.test(valor);
+  }
+
+  function armarMensajeWhatsapp(datos: { nombre: string; contacto: string; servicio: string; mensaje: string }): string {
+    return [
+      "Hola, soy " + datos.nombre + ".",
+      "Servicio de interés: " + datos.servicio + ".",
+      "Contacto: " + datos.contacto + ".",
+      "Detalle: " + datos.mensaje,
+    ].join("\n");
+  }
+
+  if (formulario instanceof HTMLFormElement) {
+    formulario.addEventListener("submit", async (evento) => {
+      evento.preventDefault();
+      limpiarErrores();
+
+      const datos = {
+        nombre: obtenerValor(formulario, "nombre"),
+        contacto: obtenerValor(formulario, "contacto"),
+        servicio: obtenerValor(formulario, "servicio"),
+        mensaje: obtenerValor(formulario, "mensaje"),
+      };
+
+      let valido = true;
+      if (datos.nombre.length < 2) {
+        mostrarError("error-nombre", "Escribe tu nombre.");
+        valido = false;
+      }
+      if (!esContactoValido(datos.contacto)) {
+        mostrarError("error-contacto", "Escribe un correo o un número de WhatsApp válido.");
+        valido = false;
+      }
+      if (!datos.servicio) {
+        mostrarError("error-servicio", "Selecciona el servicio que necesitas.");
+        valido = false;
+      }
+      if (datos.mensaje.length < 10) {
+        mostrarError("error-mensaje", "Cuéntanos un poco más para poder ayudarte (mínimo 10 caracteres).");
+        valido = false;
+      }
+      if (!valido) return;
+
+      const boton = document.getElementById("boton-enviar");
+      const estado = document.getElementById("estado-formulario");
+      const endpoint = formulario.dataset.endpoint || "";
+      const whatsapp = formulario.dataset.whatsapp || "51955791570";
+
+      if (boton instanceof HTMLButtonElement) {
+        boton.disabled = true;
+        boton.setAttribute("aria-busy", "true");
+        boton.querySelector(".texto-boton")!.textContent = "Enviando...";
+      }
+      if (estado) {
+        estado.textContent = "";
+        estado.className = "estado-formulario";
+      }
+
+      try {
+        if (endpoint) {
+          const respuesta = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ ...datos, origen: "Web Systems Solutions" }),
+          });
+          if (!respuesta.ok) throw new Error("Error al enviar");
+          if (estado) {
+            estado.textContent = "Listo. Recibimos tu consulta y te responderemos pronto.";
+            estado.classList.add("exito");
+          }
+          formulario.reset();
+        } else {
+          const url = `https://wa.me/${whatsapp}?text=${encodeURIComponent(armarMensajeWhatsapp(datos))}`;
+          window.open(url, "_blank", "noopener,noreferrer");
+          if (estado) {
+            estado.textContent = "Se abrió WhatsApp con tu mensaje listo para enviar.";
+            estado.classList.add("exito");
+          }
+          formulario.reset();
+        }
+      } catch {
+        if (estado) {
+          estado.textContent = "No se pudo enviar. Intenta de nuevo o escríbenos por WhatsApp.";
+          estado.classList.add("error");
+        }
+      } finally {
+        if (boton instanceof HTMLButtonElement) {
+          boton.disabled = false;
+          boton.removeAttribute("aria-busy");
+          boton.querySelector(".texto-boton")!.textContent = "Enviar consulta";
+        }
+      }
+    });
+  }
+</script>
+
+<style>
+  .formulario-contenedor {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-8);
+  }
+
+  .formulario {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4) var(--space-6);
+  }
+
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .campo-completo {
+    grid-column: 1 / -1;
+  }
+
+  .etiqueta {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .entrada {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.96rem;
+    line-height: 1.4;
+    min-height: 46px;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .entrada::placeholder {
+    color: color-mix(in srgb, var(--text-muted) 75%, transparent);
+  }
+
+  .entrada:hover {
+    border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+  }
+
+  .entrada:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+  }
+
+  .entrada-area {
+    min-height: 140px;
+    resize: vertical;
+  }
+
+  .ayuda-campo {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .error-campo {
+    min-height: 1.2em;
+    font-size: 0.82rem;
+    color: var(--danger);
+  }
+
+  .error-campo:empty {
+    min-height: 0;
+  }
+
+  .aviso-privacidad {
+    grid-column: 1 / -1;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    max-width: var(--ancho-lectura);
+  }
+
+  .acciones-formulario {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    align-items: center;
+    padding-top: var(--space-2);
+  }
+
+  .estado-formulario {
+    grid-column: 1 / -1;
+    min-height: 1.2em;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+
+  .estado-formulario:empty {
+    min-height: 0;
+  }
+
+  .estado-formulario.exito {
+    color: var(--success);
+    font-weight: 500;
+  }
+
+  .estado-formulario.error {
+    color: var(--danger);
+  }
+
+  /* Reutiliza estilo del botón global para el submit nativo */
+  .boton {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 12px 22px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition:
+      background-color 0.18s ease,
+      border-color 0.18s ease,
+      color 0.18s ease,
+      transform 0.18s ease;
+  }
+
+  .boton:hover {
+    transform: translateY(-1px);
+  }
+
+  .boton:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .boton-primario {
+    background: var(--primary);
+    color: var(--primary-contrast);
+    border-color: var(--primary);
+  }
+
+  .boton-primario:hover:not(:disabled) {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+  }
+
+  @media (max-width: 760px) {
+    .formulario {
+      grid-template-columns: 1fr;
+    }
+    .formulario-contenedor {
+      padding: var(--space-6);
+    }
+  }
+</style>

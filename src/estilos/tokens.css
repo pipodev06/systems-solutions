@@ -1,0 +1,92 @@
+/* Paleta A "Petróleo técnico" para Systems Solutions. */
+:root {
+  /* Superficies */
+  --bg: #f6f8f8;
+  --surface: #ffffff;
+  --surface-2: #edf2f2;
+  --border: #d3dddc;
+
+  /* Texto */
+  --text: #172322;
+  --text-muted: #566766;
+
+  /* Acento */
+  --primary: #0f6f6c;
+  --primary-hover: #0b5856;
+  --primary-contrast: #ffffff;
+  --primary-soft: #e1f1f0;
+
+  /* Semánticos */
+  --success: #17804d;
+  --warning: #a15c00;
+  --danger: #c22f3d;
+  --info: #1668b8;
+
+  /* Tipografía */
+  --font-ui: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+
+  /* Espaciado (escala de 4 px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* Forma y elevación */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --shadow-sm: 0 1px 2px rgb(16 24 40 / 0.06);
+  --shadow-md: 0 4px 12px rgb(16 24 40 / 0.1);
+
+  /* Ancho */
+  --ancho-contenedor: min(100% - 2rem, 92vw);
+  --ancho-lectura: 72ch;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101716;
+    --surface: #172120;
+    --surface-2: #1f2b2a;
+    --border: #31403e;
+    --text: #e7eeed;
+    --text-muted: #a3b5b2;
+    --primary: #5bc9c4;
+    --primary-hover: #86dbd7;
+    --primary-contrast: #102120;
+    --primary-soft: #173332;
+    --success: #4cc38a;
+    --warning: #f0a84a;
+    --danger: #f2707c;
+    --info: #62b0f5;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-md: 0 4px 12px rgb(0 0 0 / 0.5);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #101716;
+  --surface: #172120;
+  --surface-2: #1f2b2a;
+  --border: #31403e;
+  --text: #e7eeed;
+  --text-muted: #a3b5b2;
+  --primary: #5bc9c4;
+  --primary-hover: #86dbd7;
+  --primary-contrast: #102120;
+  --primary-soft: #173332;
+  --success: #4cc38a;
+  --warning: #f0a84a;
+  --danger: #f2707c;
+  --info: #62b0f5;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.5);
+  color-scheme: dark;
+}

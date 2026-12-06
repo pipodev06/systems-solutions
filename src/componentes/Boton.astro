@@ -1,0 +1,105 @@
+---
+interface Props {
+  href?: string;
+  variante?: "primario" | "secundario" | "enlace";
+  tipo?: "button" | "submit";
+  clase?: string;
+  externo?: boolean;
+  id?: string;
+}
+
+const {
+  href,
+  variante = "primario",
+  tipo = "button",
+  clase = "",
+  externo = false,
+  id,
+} = Astro.props;
+
+const clases = `boton boton-${variante} ${clase}`.trim();
+const rel = externo ? "noopener noreferrer" : undefined;
+const target = externo ? "_blank" : undefined;
+---
+
+{href ? (
+  <a class={clases} href={href} rel={rel} target={target} id={id}>
+    <slot />
+  </a>
+) : (
+  <button class={clases} type={tipo} id={id}>
+    <slot />
+  </button>
+)}
+
+<style>
+  .boton {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 12px 22px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    transition:
+      background-color 0.18s ease,
+      border-color 0.18s ease,
+      color 0.18s ease,
+      transform 0.18s ease;
+    white-space: nowrap;
+  }
+
+  .boton:hover {
+    transform: translateY(-1px);
+  }
+
+  .boton:active {
+    transform: translateY(0);
+  }
+
+  .boton:disabled,
+  .boton[aria-busy="true"] {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .boton-primario {
+    background: var(--primary);
+    color: var(--primary-contrast);
+    border-color: var(--primary);
+  }
+
+  .boton-primario:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    color: var(--primary-contrast);
+  }
+
+  .boton-secundario {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border);
+  }
+
+  .boton-secundario:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  .boton-enlace {
+    padding-inline: 0;
+    border: none;
+    background: transparent;
+    color: var(--primary);
+    justify-content: flex-start;
+  }
+
+  .boton-enlace:hover {
+    color: var(--primary-hover);
+  }
+</style>

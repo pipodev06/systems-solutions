@@ -1,0 +1,47 @@
+---
+interface Props {
+  titulo: string;
+  problema: string;
+  solucion: string;
+}
+
+const { titulo, problema, solucion } = Astro.props;
+---
+
+<article class="bloque-solucion">
+  <h3 class="titulo-solucion">{titulo}</h3>
+  <p class="linea"><span class="clave">Situación:</span> {problema}</p>
+  <p class="linea"><span class="clave">Solución:</span> {solucion}</p>
+</article>
+
+<style>
+  .bloque-solucion {
+    padding: var(--space-6);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+
+  .titulo-solucion {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--text);
+    margin-bottom: var(--space-4);
+  }
+
+  .linea {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: var(--space-3);
+    max-width: 60ch;
+  }
+
+  .linea:last-child {
+    margin-bottom: 0;
+  }
+
+  .clave {
+    color: var(--text);
+    font-weight: 600;
+  }
+</style>

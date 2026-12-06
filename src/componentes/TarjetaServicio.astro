@@ -1,0 +1,133 @@
+---
+import type { Servicio } from "../datos/servicios";
+
+interface Props {
+  servicio: Servicio;
+}
+
+const { servicio } = Astro.props;
+---
+
+<article class:list={["tarjeta-servicio", { destacada: servicio.destacado }]}>
+  <div class="cabecera-tarjeta">
+    <p class="tipo-servicio">{servicio.destacado ? "Servicio principal" : "Servicio"}</p>
+    <h3 class="nombre-servicio">{servicio.nombre}</h3>
+    <p class="resumen-servicio">{servicio.resumen}</p>
+  </div>
+
+  <div class="bloque">
+    <p class="etiqueta-bloque">Para quién es</p>
+    <p class="texto-bloque">{servicio.paraQuien}</p>
+  </div>
+
+  <div class="bloque">
+    <p class="etiqueta-bloque">Qué incluye</p>
+    <ul class="lista-incluye">
+      {servicio.incluye.map((item) => (
+        <li class="item-incluye">
+          <span class="marca-item" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none">
+              <path d="M3 8.5 6.2 11.5 13 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <p class="resultado">
+    <span class="resultado-etiqueta">Resultado:</span> {servicio.resultado}
+  </p>
+</article>
+
+<style>
+  .tarjeta-servicio {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-8);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    height: 100%;
+  }
+
+  .tarjeta-servicio.destacada {
+    border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+    background: linear-gradient(180deg, var(--primary-soft) 0%, var(--surface) 38%);
+  }
+
+  .tipo-servicio {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--primary);
+    margin-bottom: var(--space-3);
+  }
+
+  .nombre-servicio {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-bottom: var(--space-3);
+    color: var(--text);
+  }
+
+  .resumen-servicio {
+    color: var(--text-muted);
+    max-width: 60ch;
+  }
+
+  .etiqueta-bloque {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: var(--space-2);
+  }
+
+  .texto-bloque {
+    color: var(--text-muted);
+    font-size: 0.96rem;
+  }
+
+  .lista-incluye {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .item-incluye {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  .marca-item {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-radius: 999px;
+    margin-top: 1px;
+  }
+
+  .resultado {
+    margin-top: auto;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  .resultado-etiqueta {
+    color: var(--text);
+    font-weight: 600;
+  }
+</style>

@@ -1,0 +1,72 @@
+---
+interface Props {
+  pregunta: string;
+  respuesta: string;
+}
+
+const { pregunta, respuesta } = Astro.props;
+---
+
+<details class="pregunta">
+  <summary class="pregunta-encabezado">
+    <span class="pregunta-texto">{pregunta}</span>
+    <span class="indicador" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+        <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </span>
+  </summary>
+  <div class="respuesta">
+    <p>{respuesta}</p>
+  </div>
+</details>
+
+<style>
+  .pregunta {
+    border-bottom: 1px solid var(--border);
+    padding-block: var(--space-2);
+  }
+
+  .pregunta-encabezado {
+    list-style: none;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-6);
+    padding-block: var(--space-4);
+    cursor: pointer;
+    color: var(--text);
+  }
+
+  .pregunta-encabezado::-webkit-details-marker {
+    display: none;
+  }
+
+  .pregunta-texto {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .indicador {
+    flex-shrink: 0;
+    color: var(--text-muted);
+    margin-top: 2px;
+    transition: transform 0.2s ease;
+  }
+
+  .pregunta[open] .indicador {
+    transform: rotate(45deg);
+  }
+
+  .respuesta {
+    padding: 0 3rem var(--space-6) 0;
+    color: var(--text-muted);
+    max-width: var(--ancho-lectura);
+  }
+
+  .pregunta-encabezado:hover .pregunta-texto {
+    color: var(--primary);
+  }
+</style>

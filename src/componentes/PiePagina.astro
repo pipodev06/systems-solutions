@@ -1,0 +1,127 @@
+---
+import { sitio } from "../datos/sitio";
+import { enlaceWhatsapp } from "../lib/enlaces";
+import { servicios } from "../datos/servicios";
+
+const anio = new Date().getFullYear();
+---
+
+<footer class="pie">
+  <div class="contenedor rejilla-pie">
+    <div class="columna-marca">
+      <p class="nombre-pie">{sitio.nombre}</p>
+      <p class="descripcion-pie">
+        Sistemas y soluciones tecnológicas para ordenar la operación de tu negocio.
+      </p>
+    </div>
+
+    <div class="columna">
+      <p class="titulo-columna">Servicios</p>
+      <ul class="lista-pie">
+        {servicios.map((servicio) => (
+          <li><a class="enlace-pie" href={`#${servicio.id}`}>{servicio.nombre}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="columna">
+      <p class="titulo-columna">Contacto</p>
+      <ul class="lista-pie">
+        <li>
+          <a class="enlace-pie" href={enlaceWhatsapp()} target="_blank" rel="noopener noreferrer">
+            WhatsApp: +51 {sitio.telefono}
+          </a>
+        </li>
+        <li><a class="enlace-pie" href={`mailto:${sitio.correo}`}>{sitio.correo}</a></li>
+        <li><a class="enlace-pie" href="#contacto">Formulario de consulta</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="contenedor base-pie">
+    <p>© {anio} {sitio.nombre}. Todos los derechos reservados.</p>
+    <p class="nota-base">Hecho para trabajar claro y crecer por etapas.</p>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    padding-top: var(--space-16);
+    padding-bottom: var(--space-8);
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .rejilla-pie {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 0.7fr));
+    gap: var(--space-12);
+    padding-bottom: var(--space-8);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nombre-pie {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: var(--space-3);
+  }
+
+  .descripcion-pie {
+    color: var(--text-muted);
+    max-width: 38ch;
+    font-size: 0.95rem;
+  }
+
+  .titulo-columna {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: var(--space-4);
+  }
+
+  .lista-pie {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .enlace-pie {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.93rem;
+  }
+
+  .enlace-pie:hover {
+    color: var(--primary);
+  }
+
+  .base-pie {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-top: var(--space-6);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 860px) {
+    .rejilla-pie {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-8);
+    }
+    .columna-marca {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .rejilla-pie {
+      grid-template-columns: 1fr;
+    }
+    .base-pie {
+      flex-direction: column;
+    }
+  }
+</style>
