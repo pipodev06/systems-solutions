@@ -1,84 +1,48 @@
 ---
 import DisenoBase from "../diseños/DisenoBase.astro";
 import Cabecera from "../componentes/Cabecera.astro";
+import HeroInicio from "../componentes/HeroInicio.astro";
+import MarquesinaTecnologias from "../componentes/MarquesinaTecnologias.astro";
+import CarruselServicios from "../componentes/CarruselServicios.astro";
+import ProcesoSlides from "../componentes/ProcesoSlides.astro";
+import RazonesBento from "../componentes/RazonesBento.astro";
 import Boton from "../componentes/Boton.astro";
-import TarjetaServicio from "../componentes/TarjetaServicio.astro";
-import PasoProceso from "../componentes/PasoProceso.astro";
 import BloqueSolucion from "../componentes/BloqueSolucion.astro";
 import PreguntaFrecuente from "../componentes/PreguntaFrecuente.astro";
 import FormularioContacto from "../componentes/FormularioContacto.astro";
 import PiePagina from "../componentes/PiePagina.astro";
-import { servicios } from "../datos/servicios";
 import { preguntas } from "../datos/preguntas";
 import { sitio } from "../datos/sitio";
 import { enlaceWhatsapp } from "../lib/enlaces";
 
-const pasos = [
-  {
-    numero: "01",
-    titulo: "Diagnóstico",
-    descripcion:
-      "Revisamos cómo trabajas hoy, qué te quita tiempo y qué información necesitas tener clara.",
-  },
-  {
-    numero: "02",
-    titulo: "Propuesta clara",
-    descripcion:
-      "Definimos el alcance, las etapas y el costo. Sabes qué se va a construir antes de empezar.",
-  },
-  {
-    numero: "03",
-    titulo: "Desarrollo por entregas",
-    descripcion:
-      "Construimos en partes utilizables. Empiezas por lo más importante y validamos sobre tu operación real.",
-  },
-  {
-    numero: "04",
-    titulo: "Entrega y soporte",
-    descripcion:
-      "Dejamos la solución funcionando, con documentación básica y acompañamiento inicial para tu equipo.",
-  },
-];
-
 const soluciones = [
   {
     titulo: "Control de ventas e inventario",
-    problema: "Llevas registros en hojas sueltas y no sabes con certeza qué hay en stock ni cuánto vendiste.",
-    solucion: "Un mini ERP con módulos de ventas e inventario que centraliza los datos y genera reportes confiables.",
+    problema:
+      "Llevas registros en hojas sueltas y no sabes con certeza qué hay en stock ni cuánto vendiste.",
+    solucion:
+      "Un mini ERP con módulos de ventas e inventario que centraliza los datos y genera reportes confiables.",
   },
   {
     titulo: "Reportes y tareas automáticas",
-    problema: "Tu equipo pierde horas copiando datos, armando reportes o enviando la misma información cada día.",
-    solucion: "Automatización de esos flujos para que los reportes y avisos se generen solos, con menos errores.",
+    problema:
+      "Tu equipo pierde horas copiando datos, armando reportes o enviando la misma información cada día.",
+    solucion:
+      "Automatización de esos flujos para que los reportes y avisos se generen solos, con menos errores.",
   },
   {
     titulo: "Presencia web que genera contactos",
-    problema: "Tus clientes no encuentran información clara de lo que ofreces ni una forma directa de escribirte.",
-    solucion: "Una página web rápida, ordenada y orientada a que te contacten por el canal correcto.",
+    problema:
+      "Tus clientes no encuentran información clara de lo que ofreces ni una forma directa de escribirte.",
+    solucion:
+      "Una página web rápida, ordenada y orientada a que te contacten por el canal correcto.",
   },
   {
     titulo: "Herramienta interna a medida",
-    problema: "Tu operación tiene un flujo propio que no encaja en un software genérico ni en una hoja de cálculo.",
-    solucion: "Una app web pensada para ese proceso, con las pantallas y permisos que tu equipo realmente usa.",
-  },
-];
-
-const razones = [
-  {
-    titulo: "Alcance claro",
-    descripcion: "Defines qué se construye, cuánto tarda y cuánto cuesta antes de iniciar.",
-  },
-  {
-    titulo: "Entregas por etapas",
-    descripcion: "Recibes partes funcionales primero, sin esperar a que todo esté terminado.",
-  },
-  {
-    titulo: "Código y documentación",
-    descripcion: "La solución queda en tus manos, con lo necesario para entenderla y mantenerla.",
-  },
-  {
-    titulo: "Soporte cercano",
-    descripcion: "Acompañamiento al entregar y un canal directo para resolver dudas o ajustes.",
+    problema:
+      "Tu operación tiene un flujo propio que no encaja en un software genérico ni en una hoja de cálculo.",
+    solucion:
+      "Una app web pensada para ese proceso, con las pantallas y permisos que tu equipo realmente usa.",
   },
 ];
 ---
@@ -87,194 +51,101 @@ const razones = [
   <Cabecera />
 
   <main id="inicio">
-    <section class="hero">
-      <div class="contenedor rejilla-hero">
-        <div class="hero-contenido">
-          <p class="etiqueta-seccion">Sistemas para negocios en crecimiento</p>
-          <h1 class="titulo-hero">
-            Sistemas que ordenan
-            <span class="acento">tu operación</span>
-          </h1>
-          <p class="bajada-hero">
-            En <strong>{sitio.nombre}</strong> desarrollamos mini ERP y módulos a medida, automatizamos procesos
-            y creamos páginas web y aplicaciones para que tu equipo trabaje con información clara y menos esfuerzo manual.
-          </p>
-          <div class="acciones-hero">
-            <Boton href={enlaceWhatsapp()} externo>Hablar por WhatsApp</Boton>
-            <Boton href="#servicios" variante="secundario">Ver servicios</Boton>
-          </div>
-          <ul class="puntos-hero">
-            <li class="punto-hero">
-              <span class="punto-marca" aria-hidden="true"></span>
-              <span>Mini ERP y automatización como foco</span>
-            </li>
-            <li class="punto-hero">
-              <span class="punto-marca" aria-hidden="true"></span>
-              <span>Entregas por etapas, sin sorpresas</span>
-            </li>
-            <li class="punto-hero">
-              <span class="punto-marca" aria-hidden="true"></span>
-              <span>Soluciones a la medida de tu operación</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="hero-visual" aria-hidden="true">
-          <div class="panel">
-            <div class="panel-barra">
-              <div class="panel-puntos"><span></span><span></span><span></span></div>
-              <p class="panel-titulo">Panel de operación</p>
-            </div>
-            <div class="panel-cuerpo">
-              <div class="panel-modulos">
-                <div class="modulo activo">
-                  <p class="modulo-nombre">Inventario</p>
-                  <p class="modulo-valor">128</p>
-                  <p class="modulo-nota">productos al día</p>
-                </div>
-                <div class="modulo">
-                  <p class="modulo-nombre">Ventas</p>
-                  <p class="modulo-valor">S/ 4,820</p>
-                  <p class="modulo-nota">registradas hoy</p>
-                </div>
-                <div class="modulo">
-                  <p class="modulo-nombre">Reportes</p>
-                  <p class="modulo-valor modulo-valor-ok">Listo</p>
-                  <p class="modulo-nota">generado automático</p>
-                </div>
-              </div>
-              <div class="panel-flujo">
-                <p class="flujo-etiqueta">Flujo automatizado</p>
-                <div class="flujo-pasos">
-                  <span class="flujo-nodo">Venta</span>
-                  <span class="flujo-linea"></span>
-                  <span class="flujo-nodo">Stock</span>
-                  <span class="flujo-linea"></span>
-                  <span class="flujo-nodo flujo-nodo-final">Reporte</span>
-                </div>
-              </div>
-              <div class="panel-lista">
-                <div class="fila-lista">
-                  <span class="fila-nombre">Ingreso de mercadería</span>
-                  <span class="fila-estado">Registrado</span>
-                </div>
-                <div class="fila-lista">
-                  <span class="fila-nombre">Alerta de stock bajo</span>
-                  <span class="fila-estado fila-estado-aviso">Automática</span>
-                </div>
-                <div class="fila-lista">
-                  <span class="fila-nombre">Resumen del día</span>
-                  <span class="fila-estado">Enviado</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="seccion" id="servicios">
-      <div class="contenedor">
-        <p class="etiqueta-seccion">Servicios</p>
-        <h2 class="titulo-seccion ancho">Lo que podemos construir para tu negocio</h2>
-        <p class="intro-seccion">
-          Nos enfocamos en sistemas que resuelven problemas reales de operación: controlar información, reducir trabajo manual
-          y tener herramientas que se ajusten a la forma en que trabajas.
-        </p>
-        <div class="rejilla-servicios">
-          {servicios.map((servicio) => (
-            <div id={servicio.id}>
-              <TarjetaServicio servicio={servicio} />
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>    <section class="seccion seccion-suave" id="proceso">
-      <div class="contenedor rejilla-proceso">
-        <div>
-          <p class="etiqueta-seccion">Cómo trabajamos</p>
-          <h2 class="titulo-seccion">Un proceso claro, de principio a fin</h2>
-          <p class="intro-seccion intro-proceso">
-            La idea es que sepas qué va a pasar en cada etapa. Trabajamos con alcance definido y entregas que puedes usar,
-            no con promesas vagas.
-          </p>
-          <div class="nota-proceso">
-            <p class="nota-titulo">Lo que recibes en cada proyecto</p>
-            <p class="nota-texto">Alcance definido, avances visibles, documentación básica y un canal directo de comunicación.</p>
-          </div>
-        </div>
-        <ol class="lista-pasos">
-          {pasos.map((paso) => (
-            <PasoProceso numero={paso.numero} titulo={paso.titulo} descripcion={paso.descripcion} />
-          ))}
-        </ol>
-      </div>
-    </section>
+    <HeroInicio />
+    <MarquesinaTecnologias />
+    <CarruselServicios />
+    <ProcesoSlides />
 
     <section class="seccion" id="soluciones">
       <div class="contenedor">
-        <p class="etiqueta-seccion">Soluciones por necesidad</p>
-        <h2 class="titulo-seccion ancho">Problemas comunes, soluciones concretas</h2>
-        <p class="intro-seccion">
-          Cada negocio es distinto, pero hay necesidades que se repiten. Estos son algunos casos donde una solución a medida
-          marca la diferencia.
-        </p>
+        <div data-revelar>
+          <p class="etiqueta-seccion">Soluciones por necesidad</p>
+          <h2 class="titulo-seccion ancho">
+            Problemas comunes, soluciones concretas
+          </h2>
+          <p class="intro-seccion">
+            Cada negocio es distinto, pero hay necesidades que se repiten. Estos
+            son algunos casos donde una solución a medida marca la diferencia.
+          </p>
+        </div>
         <div class="rejilla-soluciones">
-          {soluciones.map((item) => (
-            <BloqueSolucion titulo={item.titulo} problema={item.problema} solucion={item.solucion} />
-          ))}
+          {
+            soluciones.map((item, i) => (
+              <div
+                class="celda-solucion"
+                data-revelar
+                style={`--retraso: ${i}`}
+              >
+                <BloqueSolucion
+                  titulo={item.titulo}
+                  problema={item.problema}
+                  solucion={item.solucion}
+                />
+              </div>
+            ))
+          }
         </div>
       </div>
     </section>
 
-    <section class="seccion seccion-suave">
-      <div class="contenedor">
-        <p class="etiqueta-seccion">Por qué Systems Solutions</p>
-        <h2 class="titulo-seccion ancho">Trabajo ordenado para resultados útiles</h2>
-        <div class="rejilla-razones">
-          {razones.map((razon) => (
-            <article class="razon">
-              <h3 class="razon-titulo">{razon.titulo}</h3>
-              <p class="razon-descripcion">{razon.descripcion}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
+    <RazonesBento />
 
     <section class="seccion" id="preguntas">
       <div class="contenedor rejilla-preguntas">
-        <div>
+        <div data-revelar>
           <p class="etiqueta-seccion">Preguntas frecuentes</p>
           <h2 class="titulo-seccion">Lo que suele importar antes de empezar</h2>
           <p class="intro-seccion intro-preguntas">
-            Si tu caso es distinto, puedes contarnos cómo trabajas y te orientamos sin compromiso.
+            Si tu caso es distinto, puedes contarnos cómo trabajas y te
+            orientamos sin compromiso.
           </p>
-          <Boton href={enlaceWhatsapp()} variante="secundario" externo>Resolver una duda por WhatsApp</Boton>
+          <Boton href={enlaceWhatsapp()} variante="secundario" externo
+            >Resolver una duda por WhatsApp</Boton
+          >
         </div>
         <div class="lista-preguntas">
-          {preguntas.map((item) => (
-            <PreguntaFrecuente pregunta={item.pregunta} respuesta={item.respuesta} />
-          ))}
+          {
+            preguntas.map((item, i) => (
+              <div data-revelar style={`--retraso: ${i}`}>
+                <PreguntaFrecuente
+                  pregunta={item.pregunta}
+                  respuesta={item.respuesta}
+                />
+              </div>
+            ))
+          }
         </div>
       </div>
     </section>
 
     <section class="seccion seccion-contacto" id="contacto">
       <div class="contenedor rejilla-contacto">
-        <div class="contacto-info">
+        <div class="contacto-info" data-revelar>
           <p class="etiqueta-seccion">Contacto</p>
           <h2 class="titulo-seccion ancho">Cuéntanos qué necesitas ordenar</h2>
           <p class="intro-seccion">
-            Describe tu operación y te responderemos con una propuesta clara: qué conviene hacer, por dónde empezar y cuánto
-            tomaría.
+            Describe tu operación y te responderemos con una propuesta clara:
+            qué conviene hacer, por dónde empezar y cuánto tomaría.
           </p>
           <div class="canales">
-            <a class="canal" href={enlaceWhatsapp()} target="_blank" rel="noopener noreferrer">
+            <a
+              class="canal"
+              href={enlaceWhatsapp()}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <span class="canal-icono" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
-                  <path d="M7 8h7a3 3 0 0 1 0 6H9l-3 3v-3.2A4.8 4.8 0 0 1 7 8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-                  <path d="M10 5h7a3 3 0 0 1 3 3v.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  <path
+                    d="M7 8h7a3 3 0 0 1 0 6H9l-3 3v-3.2A4.8 4.8 0 0 1 7 8Z"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linejoin="round"></path>
+                  <path
+                    d="M10 5h7a3 3 0 0 1 3 3v.5"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"></path>
                 </svg>
               </span>
               <span>
@@ -285,19 +156,32 @@ const razones = [
             <div class="canal">
               <span class="canal-icono" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
-                  <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-                  <circle cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="1.6"/>
+                  <path
+                    d="M12 7v5l3 2"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"></path>
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="7.5"
+                    stroke="currentColor"
+                    stroke-width="1.6"></circle>
                 </svg>
               </span>
               <span>
                 <span class="canal-nombre">Respuesta</span>
-                <span class="canal-valor">Te contactamos para entender tu caso</span>
+                <span class="canal-valor"
+                  >Te contactamos para entender tu caso</span
+                >
               </span>
             </div>
           </div>
         </div>
 
-        <FormularioContacto />
+        <div class="envoltura-formulario" data-revelar style="--retraso: 1">
+          <FormularioContacto />
+        </div>
       </div>
     </section>
   </main>
@@ -306,305 +190,6 @@ const razones = [
 </DisenoBase>
 
 <style>
-  .hero {
-    padding-top: calc(var(--space-16) + var(--space-4));
-    padding-bottom: var(--space-16);
-    border-bottom: 1px solid var(--border);
-    background:
-      radial-gradient(ellipse 60% 50% at 85% 20%, var(--primary-soft), transparent 70%),
-      linear-gradient(180deg, var(--bg) 0%, var(--surface) 100%);
-    overflow: clip;
-  }
-
-  .rejilla-hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: var(--space-12);
-    align-items: end;
-  }
-
-  .titulo-hero {
-    font-family: var(--font-display);
-    font-size: clamp(2.2rem, 4.8vw, 3.8rem);
-    line-height: 1.08;
-    letter-spacing: -0.03em;
-    color: var(--text);
-    margin-bottom: var(--space-6);
-    max-width: 11ch;
-  }
-
-  .acento {
-    color: var(--primary);
-  }
-
-  .bajada-hero {
-    font-size: 1.1rem;
-    color: var(--text-muted);
-    max-width: 60ch;
-    margin-bottom: var(--space-8);
-  }
-
-  .bajada-hero strong {
-    color: var(--text);
-    font-weight: 600;
-  }
-
-  .acciones-hero {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-4);
-    margin-bottom: var(--space-8);
-  }
-
-  .puntos-hero {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
-
-  .punto-hero {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    color: var(--text-muted);
-    font-size: 0.94rem;
-  }
-
-  .punto-marca {
-    width: 7px;
-    height: 7px;
-    border-radius: 999px;
-    background: var(--primary);
-    flex-shrink: 0;
-  }
-
-  /* Panel visual */
-  .hero-visual {
-    padding: var(--space-4);
-  }
-
-  .panel {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    box-shadow: var(--shadow-md);
-    overflow: hidden;
-    transform: rotate(-1.2deg);
-    transform-origin: center;
-  }
-
-  .panel-barra {
-    display: flex;
-    align-items: center;
-    gap: var(--space-4);
-    padding: 14px 18px;
-    border-bottom: 1px solid var(--border);
-    background: var(--surface-2);
-  }
-
-  .panel-puntos {
-    display: flex;
-    gap: 6px;
-  }
-
-  .panel-puntos span {
-    width: 9px;
-    height: 9px;
-    border-radius: 999px;
-    background: var(--border);
-  }
-
-  .panel-titulo {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--text-muted);
-  }
-
-  .panel-cuerpo {
-    padding: var(--space-6);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
-  }
-
-  .panel-modulos {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-4);
-  }
-
-  .modulo {
-    padding: var(--space-4);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    background: var(--bg);
-  }
-
-  .modulo.activo {
-    background: var(--primary-soft);
-    border-color: color-mix(in srgb, var(--primary) 25%, var(--border));
-  }
-
-  .modulo-nombre {
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    margin-bottom: var(--space-2);
-  }
-
-  .modulo-valor {
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 2px;
-  }
-
-  .modulo-valor-ok {
-    color: var(--primary);
-    font-size: 1.05rem;
-  }
-
-  .modulo-nota {
-    font-size: 0.72rem;
-    color: var(--text-muted);
-  }
-
-  .panel-flujo {
-    padding: var(--space-4);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    background: var(--bg);
-  }
-
-  .flujo-etiqueta {
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    margin-bottom: var(--space-3);
-  }
-
-  .flujo-pasos {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    flex-wrap: wrap;
-  }
-
-  .flujo-nodo {
-    padding: 6px 14px;
-    font-size: 0.8rem;
-    font-weight: 500;
-    color: var(--text);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-  }
-
-  .flujo-nodo-final {
-    background: var(--primary-soft);
-    border-color: color-mix(in srgb, var(--primary) 30%, var(--border));
-    color: var(--primary);
-    font-weight: 600;
-  }
-
-  .flujo-linea {
-    flex: 1;
-    min-width: 18px;
-    height: 1px;
-    background: var(--border);
-    position: relative;
-  }
-
-  .flujo-linea::after {
-    content: "";
-    position: absolute;
-    right: -1px;
-    top: -3px;
-    width: 7px;
-    height: 7px;
-    border-top: 1px solid var(--text-muted);
-    border-right: 1px solid var(--text-muted);
-    transform: rotate(45deg);
-  }
-
-  .panel-lista {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .fila-lista {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--space-4);
-    padding: 10px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 0.82rem;
-  }
-
-  .fila-lista:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
-  }
-
-  .fila-nombre {
-    color: var(--text-muted);
-  }
-
-  .fila-estado {
-    color: var(--success);
-    font-weight: 500;
-  }
-
-  .fila-estado-aviso {
-    color: var(--primary);
-  }
-
-  /* Servicios */
-  .rejilla-servicios {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-6);
-  }
-
-  /* Proceso */
-  .rejilla-proceso {
-    display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    gap: var(--space-16);
-    align-items: start;
-  }
-
-  .intro-proceso {
-    margin-bottom: var(--space-8);
-  }
-
-  .nota-proceso {
-    padding: var(--space-6);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--primary);
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-    max-width: 52ch;
-  }
-
-  .nota-titulo {
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: var(--space-2);
-    font-size: 0.95rem;
-  }
-
-  .nota-texto {
-    color: var(--text-muted);
-    font-size: 0.92rem;
-  }
-
-  .lista-pasos {
-    margin: 0;
-    padding: 0;
-  }
-
   /* Soluciones */
   .rejilla-soluciones {
     display: grid;
@@ -612,30 +197,12 @@ const razones = [
     gap: var(--space-6);
   }
 
-  /* Razones */
-  .rejilla-razones {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-8);
-    padding-top: var(--space-4);
-    border-top: 1px solid var(--border);
+  .celda-solucion {
+    height: 100%;
   }
 
-  .razon {
-    padding-top: var(--space-4);
-  }
-
-  .razon-titulo {
-    font-family: var(--font-display);
-    font-size: 1.05rem;
-    color: var(--text);
-    margin-bottom: var(--space-2);
-  }
-
-  .razon-descripcion {
-    color: var(--text-muted);
-    font-size: 0.94rem;
-    max-width: 28ch;
+  :global(.celda-solucion .bloque-solucion) {
+    height: 100%;
   }
 
   /* Preguntas */
@@ -652,8 +219,16 @@ const razones = [
 
   /* Contacto */
   .seccion-contacto {
-    background: var(--surface-2);
+    position: relative;
+    background:
+      radial-gradient(
+        ellipse 50% 60% at 90% 10%,
+        var(--primary-soft),
+        transparent 70%
+      ),
+      var(--surface-2);
     border-top: 1px solid var(--border);
+    overflow: clip;
   }
 
   .rejilla-contacto {
@@ -707,76 +282,23 @@ const razones = [
     font-size: 0.9rem;
   }
 
-  /* Entrada suave */
-  .hero-contenido {
-    animation: aparecer 0.7s ease-out both;
-  }
-
-  .hero-visual {
-    animation: aparecer 0.7s ease-out 0.12s both;
-  }
-
-  @keyframes aparecer {
-    from {
-      opacity: 0;
-      transform: translateY(14px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
   @media (max-width: 1100px) {
-    .rejilla-soluciones,
-    .rejilla-razones {
+    .rejilla-soluciones {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
   @media (max-width: 960px) {
-    .rejilla-hero,
-    .rejilla-proceso,
     .rejilla-preguntas,
     .rejilla-contacto {
       grid-template-columns: 1fr;
       gap: var(--space-8);
     }
-
-    .hero {
-      padding-top: var(--space-12);
-    }
-
-    .titulo-hero {
-      max-width: 14ch;
-    }
-
-    .panel {
-      transform: none;
-    }
-
-    .hero-visual {
-      padding: 0;
-    }
   }
 
   @media (max-width: 700px) {
-    .rejilla-servicios,
-    .rejilla-soluciones,
-    .rejilla-razones {
+    .rejilla-soluciones {
       grid-template-columns: 1fr;
-    }
-
-    .panel-modulos {
-      grid-template-columns: 1fr;
-    }
-
-    .flujo-linea {
-      display: none;
-    }
-
-    .flujo-pasos {
-      gap: var(--space-2);
     }
   }
 </style>

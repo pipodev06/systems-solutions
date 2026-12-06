@@ -1,0 +1,370 @@
+---
+const pasos = [
+  {
+    numero: "01",
+    titulo: "Diagnóstico",
+    descripcion:
+      "Revisamos cómo trabajas hoy, qué te quita tiempo y qué información necesitas tener clara.",
+    detalle: "Entendemos tu operación real antes de proponer nada.",
+  },
+  {
+    numero: "02",
+    titulo: "Propuesta clara",
+    descripcion:
+      "Definimos el alcance, las etapas y el costo. Sabes qué se va a construir antes de empezar.",
+    detalle: "Sin alcances ambiguos ni costos que aparecen después.",
+  },
+  {
+    numero: "03",
+    titulo: "Desarrollo por entregas",
+    descripcion:
+      "Construimos en partes utilizables. Empiezas por lo más importante y validamos sobre tu operación real.",
+    detalle: "Cada entrega queda funcionando y lista para usar.",
+  },
+  {
+    numero: "04",
+    titulo: "Entrega y soporte",
+    descripcion:
+      "Dejamos la solución funcionando, con documentación básica y acompañamiento inicial para tu equipo.",
+    detalle: "Tu equipo queda con lo necesario para seguir avanzando.",
+  },
+];
+
+const total = pasos.length;
+---
+
+<section class="proceso" id="proceso">
+  <div class="contenedor proceso-encabezado" data-revelar>
+    <div>
+      <p class="etiqueta-seccion">Cómo trabajamos</p>
+      <h2 class="titulo-seccion">Un proceso claro, de principio a fin</h2>
+      <p class="intro-seccion intro-proceso">
+        La idea es que sepas qué va a pasar en cada etapa. Trabajamos con
+        alcance definido y entregas que puedes usar, no con promesas vagas.
+      </p>
+    </div>
+    <div class="nota-proceso">
+      <p class="nota-titulo">Lo que recibes en cada proyecto</p>
+      <p class="nota-texto">
+        Alcance definido, avances visibles, documentación básica y un canal
+        directo de comunicación.
+      </p>
+    </div>
+  </div>
+
+  <div class="proceso-escenario" data-proceso>
+    <div class="proceso-pista" data-pista-proceso>
+      {
+        pasos.map((paso) => (
+          <article class="panel-paso">
+            <span class="panel-numero" aria-hidden="true">
+              {paso.numero}
+            </span>
+            <p class="panel-etapa">Etapa {paso.numero}</p>
+            <h3 class="panel-titulo">{paso.titulo}</h3>
+            <p class="panel-descripcion">{paso.descripcion}</p>
+            <p class="panel-detalle">{paso.detalle}</p>
+            <span class="panel-linea" aria-hidden="true" />
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="proceso-progreso" aria-hidden="true">
+      <p class="progreso-texto">
+        Etapa <span data-paso-actual>01</span> / {
+          String(total).padStart(2, "0")
+        }
+      </p>
+      <div class="progreso-riel">
+        <span class="progreso-barra" data-progreso-proceso></span>
+      </div>
+      <p class="progreso-ayuda">Desliza para avanzar</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap, ScrollTrigger } from "../lib/movimiento";
+
+  const escenario = document.querySelector<HTMLElement>("[data-proceso]");
+
+  if (escenario) {
+    const pista = escenario.querySelector<HTMLElement>("[data-pista-proceso]");
+    const barra = escenario.querySelector<HTMLElement>(
+      "[data-progreso-proceso]",
+    );
+    const pasoActual =
+      escenario.querySelector<HTMLElement>("[data-paso-actual]");
+
+    if (pista) {
+      const paneles = Array.from(
+        pista.querySelectorAll<HTMLElement>(".panel-paso"),
+      );
+      const totalPasos = Math.max(1, paneles.length);
+      const mm = gsap.matchMedia();
+
+      mm.add(
+        "(min-width: 1000px) and (prefers-reduced-motion: no-preference)",
+        () => {
+          const distancia = () =>
+            Math.max(0, pista.scrollWidth - window.innerWidth);
+
+          const animacion = gsap.to(pista, {
+            x: () => -distancia(),
+            ease: "none",
+            scrollTrigger: {
+              trigger: escenario,
+              start: "top top",
+              end: () => `+=${distancia()}`,
+              pin: true,
+              scrub: 1,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+              onUpdate: (self) => {
+                if (barra) {
+                  barra.style.transform = `scaleX(${self.progress})`;
+                }
+                if (pasoActual) {
+                  const activo = Math.min(
+                    totalPasos,
+                    Math.floor(self.progress * totalPasos) + 1,
+                  );
+                  pasoActual.textContent = String(activo).padStart(2, "0");
+                }
+              },
+            },
+          });
+
+          ScrollTrigger.refresh();
+
+          return () => {
+            animacion.scrollTrigger?.kill();
+            animacion.kill();
+          };
+        },
+      );
+
+      window.addEventListener("resize", () => ScrollTrigger.refresh());
+    }
+  }
+</script>
+
+<style>
+  .proceso {
+    background: var(--surface-2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: clip;
+  }
+
+  .proceso-encabezado {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: var(--space-12);
+    align-items: end;
+    padding-block: var(--space-16) var(--space-12);
+  }
+
+  .intro-proceso {
+    margin-bottom: 0;
+  }
+
+  .nota-proceso {
+    padding: var(--space-6);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    max-width: 52ch;
+  }
+
+  .nota-titulo {
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: var(--space-2);
+    font-size: 0.95rem;
+  }
+
+  .nota-texto {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+
+  /* Base: vertical */
+  .proceso-escenario {
+    position: relative;
+  }
+
+  .proceso-pista {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    width: min(92vw, 720px);
+    margin-inline: auto;
+    padding-bottom: var(--space-16);
+  }
+
+  .panel-paso {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-8);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .panel-numero {
+    position: absolute;
+    top: -0.2em;
+    right: var(--space-4);
+    font-family: var(--font-display);
+    font-size: clamp(6rem, 14vw, 11rem);
+    font-weight: 700;
+    line-height: 1;
+    color: color-mix(in srgb, var(--primary) 10%, transparent);
+    letter-spacing: -0.05em;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .panel-etapa {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+
+  .panel-titulo {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    max-width: 18ch;
+  }
+
+  .panel-descripcion {
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 48ch;
+  }
+
+  .panel-detalle {
+    margin-top: auto;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 500;
+    max-width: 46ch;
+  }
+
+  .panel-linea {
+    position: absolute;
+    left: 0;
+    top: var(--space-8);
+    bottom: var(--space-8);
+    width: 3px;
+    border-radius: 999px;
+    background: linear-gradient(
+      180deg,
+      var(--primary),
+      color-mix(in srgb, var(--primary) 10%, transparent)
+    );
+    opacity: 0.55;
+  }
+
+  .proceso-progreso {
+    display: none;
+  }
+
+  /* Escritorio con movimiento: pista horizontal fijada */
+  @media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+    :global(html.js) .proceso-escenario {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    :global(html.js) .proceso-pista {
+      flex-direction: row;
+      gap: 3vw;
+      align-items: stretch;
+      width: max-content;
+      padding: 0 8vw 0 8vw;
+    }
+
+    :global(html.js) .panel-paso {
+      flex: 0 0 auto;
+      width: clamp(440px, 52vw, 700px);
+      min-height: 54vh;
+      justify-content: center;
+      box-shadow: 0 30px 60px -40px
+        color-mix(in srgb, var(--text) 30%, transparent);
+    }
+
+    :global(html.js) .panel-titulo {
+      font-size: clamp(1.8rem, 2.6vw, 2.4rem);
+    }
+
+    :global(html.js) .proceso-progreso {
+      display: grid;
+      grid-template-columns: auto minmax(120px, 280px) auto;
+      align-items: center;
+      gap: var(--space-4);
+      position: absolute;
+      left: 8vw;
+      right: 8vw;
+      bottom: 4vh;
+      z-index: 2;
+    }
+
+    .progreso-texto {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .progreso-riel {
+      height: 2px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progreso-barra {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: var(--primary);
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+      will-change: transform;
+    }
+
+    .progreso-ayuda {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+  }
+
+  @media (max-width: 999px) {
+    .proceso-encabezado {
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+      padding-block: var(--space-12) var(--space-8);
+    }
+  }
+</style>

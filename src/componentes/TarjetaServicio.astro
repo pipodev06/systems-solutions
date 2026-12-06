@@ -10,7 +10,9 @@ const { servicio } = Astro.props;
 
 <article class:list={["tarjeta-servicio", { destacada: servicio.destacado }]}>
   <div class="cabecera-tarjeta">
-    <p class="tipo-servicio">{servicio.destacado ? "Servicio principal" : "Servicio"}</p>
+    <p class="tipo-servicio">
+      {servicio.destacado ? "Servicio principal" : "Servicio"}
+    </p>
     <h3 class="nombre-servicio">{servicio.nombre}</h3>
     <p class="resumen-servicio">{servicio.resumen}</p>
   </div>
@@ -23,21 +25,30 @@ const { servicio } = Astro.props;
   <div class="bloque">
     <p class="etiqueta-bloque">Qué incluye</p>
     <ul class="lista-incluye">
-      {servicio.incluye.map((item) => (
-        <li class="item-incluye">
-          <span class="marca-item" aria-hidden="true">
-            <svg viewBox="0 0 16 16" width="14" height="14" fill="none">
-              <path d="M3 8.5 6.2 11.5 13 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-          <span>{item}</span>
-        </li>
-      ))}
+      {
+        servicio.incluye.map((item) => (
+          <li class="item-incluye">
+            <span class="marca-item" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none">
+                <path
+                  d="M3 8.5 6.2 11.5 13 4.5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <span>{item}</span>
+          </li>
+        ))
+      }
     </ul>
   </div>
 
   <p class="resultado">
-    <span class="resultado-etiqueta">Resultado:</span> {servicio.resultado}
+    <span class="resultado-etiqueta">Resultado:</span>
+    {servicio.resultado}
   </p>
 </article>
 
@@ -55,7 +66,11 @@ const { servicio } = Astro.props;
 
   .tarjeta-servicio.destacada {
     border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
-    background: linear-gradient(180deg, var(--primary-soft) 0%, var(--surface) 38%);
+    background: linear-gradient(
+      180deg,
+      var(--primary-soft) 0%,
+      var(--surface) 38%
+    );
   }
 
   .tipo-servicio {

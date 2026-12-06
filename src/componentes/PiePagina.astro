@@ -11,16 +11,23 @@ const anio = new Date().getFullYear();
     <div class="columna-marca">
       <p class="nombre-pie">{sitio.nombre}</p>
       <p class="descripcion-pie">
-        Sistemas y soluciones tecnológicas para ordenar la operación de tu negocio.
+        Sistemas y soluciones tecnológicas para ordenar la operación de tu
+        negocio.
       </p>
     </div>
 
     <div class="columna">
       <p class="titulo-columna">Servicios</p>
       <ul class="lista-pie">
-        {servicios.map((servicio) => (
-          <li><a class="enlace-pie" href={`#${servicio.id}`}>{servicio.nombre}</a></li>
-        ))}
+        {
+          servicios.map((servicio) => (
+            <li>
+              <a class="enlace-pie" href={`#${servicio.id}`}>
+                {servicio.nombre}
+              </a>
+            </li>
+          ))
+        }
       </ul>
     </div>
 
@@ -28,12 +35,23 @@ const anio = new Date().getFullYear();
       <p class="titulo-columna">Contacto</p>
       <ul class="lista-pie">
         <li>
-          <a class="enlace-pie" href={enlaceWhatsapp()} target="_blank" rel="noopener noreferrer">
+          <a
+            class="enlace-pie"
+            href={enlaceWhatsapp()}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             WhatsApp: +51 {sitio.telefono}
           </a>
         </li>
-        <li><a class="enlace-pie" href={`mailto:${sitio.correo}`}>{sitio.correo}</a></li>
-        <li><a class="enlace-pie" href="#contacto">Formulario de consulta</a></li>
+        <li>
+          <a class="enlace-pie" href={`mailto:${sitio.correo}`}
+            >{sitio.correo}</a
+          >
+        </li>
+        <li>
+          <a class="enlace-pie" href="#contacto">Formulario de consulta</a>
+        </li>
       </ul>
     </div>
   </div>

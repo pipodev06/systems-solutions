@@ -20,17 +20,27 @@ const {
 const clases = `boton boton-${variante} ${clase}`.trim();
 const rel = externo ? "noopener noreferrer" : undefined;
 const target = externo ? "_blank" : undefined;
+const magnetico = variante === "primario" ? true : undefined;
 ---
 
-{href ? (
-  <a class={clases} href={href} rel={rel} target={target} id={id}>
-    <slot />
-  </a>
-) : (
-  <button class={clases} type={tipo} id={id}>
-    <slot />
-  </button>
-)}
+{
+  href ? (
+    <a
+      class={clases}
+      href={href}
+      rel={rel}
+      target={target}
+      id={id}
+      data-magnetico={magnetico}
+    >
+      <slot />
+    </a>
+  ) : (
+    <button class={clases} type={tipo} id={id} data-magnetico={magnetico}>
+      <slot />
+    </button>
+  )
+}
 
 <style>
   .boton {

@@ -1,6 +1,8 @@
 import { sitio } from "../datos/sitio";
 
-export function enlaceWhatsapp(mensaje: string = sitio.mensajeWhatsapp): string {
+export function enlaceWhatsapp(
+  mensaje: string = sitio.mensajeWhatsapp,
+): string {
   return `https://wa.me/${sitio.whatsapp}?text=${encodeURIComponent(mensaje)}`;
 }
 

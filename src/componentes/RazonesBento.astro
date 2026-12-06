@@ -1,0 +1,320 @@
+---
+const razones = [
+  {
+    titulo: "Alcance claro",
+    descripcion:
+      "Defines qué se construye, cuánto tarda y cuánto cuesta antes de iniciar.",
+  },
+  {
+    titulo: "Entregas por etapas",
+    descripcion:
+      "Recibes partes funcionales primero, sin esperar a que todo esté terminado.",
+  },
+  {
+    titulo: "Código y documentación",
+    descripcion:
+      "La solución queda en tus manos, con lo necesario para entenderla y mantenerla.",
+  },
+  {
+    titulo: "Soporte cercano",
+    descripcion:
+      "Acompañamiento al entregar y un canal directo para resolver dudas o ajustes.",
+  },
+];
+---
+
+<section class="seccion seccion-razones">
+  <div class="contenedor">
+    <div class="encabezado-razones" data-revelar>
+      <div>
+        <p class="etiqueta-seccion">Por qué Systems Solutions</p>
+        <h2 class="titulo-seccion ancho">
+          Trabajo ordenado para resultados útiles
+        </h2>
+      </div>
+      <p class="nota-razones">
+        Menos improvisación y más entregas que puedes verificar.
+      </p>
+    </div>
+
+    <div class="bento">
+      <article class="bento-tarjeta bento-grande" data-revelar>
+        <span class="bento-numero" aria-hidden="true">01</span>
+        <div class="bento-contenido">
+          <h3 class="bento-titulo">{razones[0].titulo}</h3>
+          <p class="bento-texto">{razones[0].descripcion}</p>
+        </div>
+        <div class="bento-flujo" aria-hidden="true">
+          <span class="flujo-chip">Diagnóstico</span>
+          <span class="flujo-conector"><span></span></span>
+          <span class="flujo-chip">Propuesta</span>
+          <span class="flujo-conector"><span></span></span>
+          <span class="flujo-chip flujo-chip-activo">Entrega</span>
+        </div>
+      </article>
+
+      <article class="bento-tarjeta" data-revelar style="--retraso: 1">
+        <span class="bento-numero" aria-hidden="true">02</span>
+        <h3 class="bento-titulo">{razones[1].titulo}</h3>
+        <p class="bento-texto">{razones[1].descripcion}</p>
+      </article>
+
+      <article class="bento-tarjeta" data-revelar style="--retraso: 2">
+        <span class="bento-numero" aria-hidden="true">03</span>
+        <h3 class="bento-titulo">{razones[2].titulo}</h3>
+        <p class="bento-texto">{razones[2].descripcion}</p>
+      </article>
+
+      <article
+        class="bento-tarjeta bento-ancha"
+        data-revelar
+        style="--retraso: 3"
+      >
+        <span class="bento-numero" aria-hidden="true">04</span>
+        <div>
+          <h3 class="bento-titulo">{razones[3].titulo}</h3>
+          <p class="bento-texto">{razones[3].descripcion}</p>
+        </div>
+        <span class="bento-pulso" aria-hidden="true">
+          <span></span>
+          Canal abierto
+        </span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .seccion-razones {
+    background: var(--surface-2);
+  }
+
+  .encabezado-razones {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-8);
+    margin-bottom: var(--space-12);
+  }
+
+  .nota-razones {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    max-width: 30ch;
+    text-align: right;
+  }
+
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: minmax(170px, auto);
+    gap: var(--space-4);
+  }
+
+  .bento-tarjeta {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.3s ease,
+      translate 0.3s var(--ease-salida);
+  }
+
+  .bento-tarjeta:hover {
+    border-color: color-mix(in srgb, var(--primary) 32%, var(--border));
+    box-shadow: 0 22px 44px -32px
+      color-mix(in srgb, var(--primary) 45%, transparent);
+    translate: 0 -3px;
+  }
+
+  .bento-grande {
+    grid-column: span 2;
+    grid-row: span 2;
+    justify-content: space-between;
+    background:
+      radial-gradient(
+        ellipse 70% 90% at 100% 0%,
+        color-mix(in srgb, var(--primary) 14%, transparent),
+        transparent 70%
+      ),
+      var(--surface);
+  }
+
+  .bento-ancha {
+    grid-column: span 2;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-6);
+  }
+
+  .bento-numero {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+  }
+
+  .bento-titulo {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    line-height: 1.25;
+    color: var(--text);
+    margin-bottom: var(--space-2);
+    max-width: 22ch;
+  }
+
+  .bento-grande .bento-titulo {
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    max-width: 16ch;
+  }
+
+  .bento-texto {
+    color: var(--text-muted);
+    font-size: 0.94rem;
+    max-width: 40ch;
+  }
+
+  .bento-flujo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+    padding-top: var(--space-4);
+  }
+
+  .flujo-chip {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .flujo-chip-activo {
+    border-color: color-mix(in srgb, var(--primary) 32%, var(--border));
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .flujo-conector {
+    flex: 1;
+    min-width: 20px;
+    height: 1px;
+    background: var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .flujo-conector span {
+    position: absolute;
+    inset: 0;
+    background: var(--primary);
+    transform-origin: 0 50%;
+    animation: dibujar-conector 4.5s var(--ease-salida) infinite;
+  }
+
+  .flujo-conector:last-of-type span {
+    animation-delay: 0.6s;
+  }
+
+  @keyframes dibujar-conector {
+    0% {
+      transform: scaleX(0);
+    }
+    35%,
+    100% {
+      transform: scaleX(1);
+    }
+  }
+
+  .bento-pulso {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 0.76rem;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .bento-pulso span {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--primary);
+    animation: pulso-punto 2.2s ease-out infinite;
+  }
+
+  @keyframes pulso-punto {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 45%, transparent);
+    }
+    70% {
+      box-shadow: 0 0 0 6px transparent;
+    }
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+
+  @media (max-width: 1000px) {
+    .bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bento-grande {
+      grid-column: span 2;
+      grid-row: auto;
+      min-height: 240px;
+    }
+
+    .bento-ancha {
+      grid-column: span 2;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .encabezado-razones {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-4);
+    }
+
+    .nota-razones {
+      text-align: left;
+    }
+
+    .bento {
+      grid-template-columns: 1fr;
+    }
+
+    .bento-grande,
+    .bento-ancha {
+      grid-column: auto;
+    }
+
+    .bento-ancha {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

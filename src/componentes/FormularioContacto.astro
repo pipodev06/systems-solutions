@@ -28,10 +28,10 @@ import { enlaceWhatsapp } from "../lib/enlaces";
     </div>
 
     <div class="campo">
-      <label class="etiqueta" for="contacto">Correo o WhatsApp</label>
+      <label class="etiqueta" for="contacto-cliente">Correo o WhatsApp</label>
       <input
         class="entrada"
-        id="contacto"
+        id="contacto-cliente"
         name="contacto"
         type="text"
         autocomplete="email"
@@ -48,7 +48,9 @@ import { enlaceWhatsapp } from "../lib/enlaces";
       <select class="entrada" id="servicio" name="servicio" required>
         <option value="">Selecciona una opción</option>
         <option value="Mini ERP o módulos">Mini ERP o módulos</option>
-        <option value="Automatización de procesos">Automatización de procesos</option>
+        <option value="Automatización de procesos"
+          >Automatización de procesos</option
+        >
         <option value="Página web">Página web</option>
         <option value="App dedicada o web">App dedicada o web</option>
         <option value="Aún no lo tengo claro">Aún no lo tengo claro</option>
@@ -71,11 +73,17 @@ import { enlaceWhatsapp } from "../lib/enlaces";
     </div>
 
     <p class="aviso-privacidad">
-      Al enviar, la información se usa solo para atender tu consulta. No se comparte con terceros.
+      Al enviar, la información se usa solo para atender tu consulta. No se
+      comparte con terceros.
     </p>
 
     <div class="acciones-formulario">
-      <button class="boton boton-primario" type="submit" id="boton-enviar">
+      <button
+        class="boton boton-primario"
+        type="submit"
+        id="boton-enviar"
+        data-magnetico
+      >
         <span class="texto-boton">Enviar consulta</span>
       </button>
       <Boton href={enlaceWhatsapp()} variante="secundario" externo>
@@ -83,7 +91,13 @@ import { enlaceWhatsapp } from "../lib/enlaces";
       </Boton>
     </div>
 
-    <p class="estado-formulario" id="estado-formulario" role="status" aria-live="polite"></p>
+    <p
+      class="estado-formulario"
+      id="estado-formulario"
+      role="status"
+      aria-live="polite"
+    >
+    </p>
   </form>
 </div>
 
@@ -92,7 +106,11 @@ import { enlaceWhatsapp } from "../lib/enlaces";
 
   function obtenerValor(form: HTMLFormElement, nombre: string): string {
     const campo = form.elements.namedItem(nombre);
-    if (campo instanceof HTMLInputElement || campo instanceof HTMLTextAreaElement || campo instanceof HTMLSelectElement) {
+    if (
+      campo instanceof HTMLInputElement ||
+      campo instanceof HTMLTextAreaElement ||
+      campo instanceof HTMLSelectElement
+    ) {
       return campo.value.trim();
     }
     return "";
@@ -104,7 +122,12 @@ import { enlaceWhatsapp } from "../lib/enlaces";
   }
 
   function limpiarErrores(): void {
-    ["error-nombre", "error-contacto", "error-servicio", "error-mensaje"].forEach((id) => mostrarError(id, ""));
+    [
+      "error-nombre",
+      "error-contacto",
+      "error-servicio",
+      "error-mensaje",
+    ].forEach((id) => mostrarError(id, ""));
   }
 
   function esContactoValido(valor: string): boolean {
@@ -113,7 +136,12 @@ import { enlaceWhatsapp } from "../lib/enlaces";
     return correo.test(valor) || telefono.test(valor);
   }
 
-  function armarMensajeWhatsapp(datos: { nombre: string; contacto: string; servicio: string; mensaje: string }): string {
+  function armarMensajeWhatsapp(datos: {
+    nombre: string;
+    contacto: string;
+    servicio: string;
+    mensaje: string;
+  }): string {
     return [
       "Hola, soy " + datos.nombre + ".",
       "Servicio de interés: " + datos.servicio + ".",
@@ -140,7 +168,10 @@ import { enlaceWhatsapp } from "../lib/enlaces";
         valido = false;
       }
       if (!esContactoValido(datos.contacto)) {
-        mostrarError("error-contacto", "Escribe un correo o un número de WhatsApp válido.");
+        mostrarError(
+          "error-contacto",
+          "Escribe un correo o un número de WhatsApp válido.",
+        );
         valido = false;
       }
       if (!datos.servicio) {
@@ -148,7 +179,10 @@ import { enlaceWhatsapp } from "../lib/enlaces";
         valido = false;
       }
       if (datos.mensaje.length < 10) {
-        mostrarError("error-mensaje", "Cuéntanos un poco más para poder ayudarte (mínimo 10 caracteres).");
+        mostrarError(
+          "error-mensaje",
+          "Cuéntanos un poco más para poder ayudarte (mínimo 10 caracteres).",
+        );
         valido = false;
       }
       if (!valido) return;
@@ -172,12 +206,16 @@ import { enlaceWhatsapp } from "../lib/enlaces";
         if (endpoint) {
           const respuesta = await fetch(endpoint, {
             method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
             body: JSON.stringify({ ...datos, origen: "Web Systems Solutions" }),
           });
           if (!respuesta.ok) throw new Error("Error al enviar");
           if (estado) {
-            estado.textContent = "Listo. Recibimos tu consulta y te responderemos pronto.";
+            estado.textContent =
+              "Listo. Recibimos tu consulta y te responderemos pronto.";
             estado.classList.add("exito");
           }
           formulario.reset();
@@ -185,14 +223,16 @@ import { enlaceWhatsapp } from "../lib/enlaces";
           const url = `https://wa.me/${whatsapp}?text=${encodeURIComponent(armarMensajeWhatsapp(datos))}`;
           window.open(url, "_blank", "noopener,noreferrer");
           if (estado) {
-            estado.textContent = "Se abrió WhatsApp con tu mensaje listo para enviar.";
+            estado.textContent =
+              "Se abrió WhatsApp con tu mensaje listo para enviar.";
             estado.classList.add("exito");
           }
           formulario.reset();
         }
       } catch {
         if (estado) {
-          estado.textContent = "No se pudo enviar. Intenta de nuevo o escríbenos por WhatsApp.";
+          estado.textContent =
+            "No se pudo enviar. Intenta de nuevo o escríbenos por WhatsApp.";
           estado.classList.add("error");
         }
       } finally {
@@ -246,7 +286,9 @@ import { enlaceWhatsapp } from "../lib/enlaces";
     font-size: 0.96rem;
     line-height: 1.4;
     min-height: 46px;
-    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    transition:
+      border-color 0.18s ease,
+      box-shadow 0.18s ease;
   }
 
   .entrada::placeholder {
@@ -313,6 +355,18 @@ import { enlaceWhatsapp } from "../lib/enlaces";
   .estado-formulario.exito {
     color: var(--success);
     font-weight: 500;
+    animation: aparecer-exito 0.45s var(--ease-salida) both;
+  }
+
+  @keyframes aparecer-exito {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   .estado-formulario.error {

@@ -10,6 +10,28 @@ html {
   scroll-behavior: smooth;
 }
 
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+[id] {
+  scroll-margin-top: 96px;
+}
+
+::selection {
+  background: var(--primary-soft);
+  color: var(--text);
+}
+
 body {
   margin: 0;
   font-family: var(--font-ui);
@@ -135,4 +157,24 @@ button {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .js [data-revelar] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Aparición de bloques con scroll */
+.js [data-revelar] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity var(--dur-lenta) var(--ease-salida),
+    transform var(--dur-lenta) var(--ease-salida);
+  transition-delay: calc(var(--retraso, 0) * 80ms);
+}
+
+.js [data-revelar].es-visible {
+  opacity: 1;
+  transform: none;
 }
