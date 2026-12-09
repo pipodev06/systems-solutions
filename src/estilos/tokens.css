@@ -1,4 +1,4 @@
-/* Paleta clara "petróleo técnico" para Systems Solutions. */
+/* Paleta "petróleo técnico" para Systems Solutions. */
 :root {
   color-scheme: light;
 
@@ -75,4 +75,40 @@
   --ancho-contenedor: 92vw;
   --ancho-maximo: 2000px;
   --ancho-lectura: 68ch;
+}
+
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+
+  --bg: #101a19;
+  --surface: #162120;
+  --surface-2: #1b2928;
+  --surface-3: #213332;
+  --border: #29403e;
+  --border-fuerte: #3a5a57;
+
+  --text: #ecf4f3;
+  --text-muted: #a8bcba;
+  --text-suave: #829796;
+
+  --primary: #3db8b2;
+  --primary-hover: #5dccc6;
+  --primary-contrast: #072221;
+  --primary-soft: #152c2b;
+  --primary-borde: #2b5a58;
+
+  --oscuro: #0a1413;
+  --oscuro-2: #0f1f1e;
+  --oscuro-texto: #ecf4f3;
+  --oscuro-muted: #a8bcba;
+  --oscuro-borde: #29403e;
+
+  --success: #3ecf87;
+  --warning: #f0b45c;
+  --danger: #f06a76;
+  --info: #6ab4f5;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.2);
+  --shadow-md: 0 10px 30px -18px rgb(0 0 0 / 0.45);
+  --shadow-lg: 0 30px 70px -40px rgb(0 0 0 / 0.55);
 }
