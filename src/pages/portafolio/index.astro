@@ -1,0 +1,171 @@
+---
+import DisenoBase from "../../diseños/DisenoBase.astro";
+import EncabezadoPagina from "../../componentes/EncabezadoPagina.astro";
+import TarjetaCaso from "../../componentes/TarjetaCaso.astro";
+import SeccionCta from "../../componentes/SeccionCta.astro";
+import { casos } from "../../datos/portafolio";
+
+const descripcion =
+  "Casos ilustrativos de sistemas, automatizaciones, páginas web y aplicaciones construidas para resolver problemas de operación.";
+
+const categorias = Array.from(new Set(casos.map((caso) => caso.categoria)));
+---
+
+<DisenoBase
+  titulo="Portafolio"
+  descripcion={descripcion}
+  rutaActiva="/portafolio"
+>
+  <EncabezadoPagina
+    etiqueta="Portafolio"
+    titulo="Ejemplos del tipo de trabajo que hacemos"
+    intro="Los siguientes casos son ilustrativos: muestran cómo se traduce un problema de operación en una solución concreta. No representan clientes reales ni incluyen datos de terceros."
+    migas={[{ etiqueta: "Inicio", href: "/" }, { etiqueta: "Portafolio" }]}
+  >
+    <div class="aviso">
+      <span class="aviso-icono" aria-hidden="true">i</span>
+      <p>
+        <strong>Casos de ejemplo.</strong> Sirven para explicar el enfoque de trabajo.
+        Cada proyecto real se define según la operación de cada negocio.
+      </p>
+    </div>
+  </EncabezadoPagina>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <div
+        class="filtros"
+        role="group"
+        aria-label="Filtrar casos por categoría"
+      >
+        <button class="filtro activo" type="button" data-filtro="todos">
+          Todos
+        </button>
+        {
+          categorias.map((categoria) => (
+            <button class="filtro" type="button" data-filtro={categoria}>
+              {categoria}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="rejilla-casos" data-rejilla-casos>
+        {casos.map((caso, i) => <TarjetaCaso caso={caso} indice={i} />)}
+      </div>
+
+      <p class="sin-resultados" data-sin-resultados hidden>
+        No hay casos en esta categoría por ahora.
+      </p>
+    </div>
+  </section>
+
+  <SeccionCta
+    titulo="¿Tu caso se parece a alguno de estos?"
+    texto="Cuéntanos cómo trabajas y te proponemos un punto de partida realista, con alcance y tiempos claros."
+  />
+</DisenoBase>
+
+<script>
+  const filtros = document.querySelectorAll<HTMLButtonElement>("[data-filtro]");
+  const rejilla = document.querySelector<HTMLElement>("[data-rejilla-casos]");
+  const sinResultados = document.querySelector<HTMLElement>(
+    "[data-sin-resultados]",
+  );
+
+  if (filtros.length > 0 && rejilla) {
+    const tarjetas = Array.from(
+      rejilla.querySelectorAll<HTMLElement>("[data-categoria]"),
+    );
+
+    const aplicarFiltro = (categoria: string) => {
+      let visibles = 0;
+
+      tarjetas.forEach((tarjeta) => {
+        const coincide =
+          categoria === "todos" || tarjeta.dataset.categoria === categoria;
+        tarjeta.hidden = !coincide;
+        if (coincide) visibles += 1;
+      });
+
+      if (sinResultados) sinResultados.hidden = visibles > 0;
+    };
+
+    filtros.forEach((boton) => {
+      boton.addEventListener("click", () => {
+        filtros.forEach((item) => {
+          item.classList.toggle("activo", item === boton);
+          item.setAttribute("aria-pressed", String(item === boton));
+        });
+        aplicarFiltro(boton.dataset.filtro ?? "todos");
+      });
+    });
+
+    filtros.forEach((boton) => {
+      boton.setAttribute(
+        "aria-pressed",
+        String(boton.classList.contains("activo")),
+      );
+    });
+  }
+</script>
+
+<style>
+  .filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-8);
+  }
+
+  .filtro {
+    padding: 8px 16px;
+    border: 1px solid var(--border-fuerte);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 0.86rem;
+    font-weight: 500;
+    transition:
+      border-color var(--dur-rapida) ease,
+      background-color var(--dur-rapida) ease,
+      color var(--dur-rapida) ease;
+  }
+
+  .filtro:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .filtro.activo {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-contrast);
+  }
+
+  .rejilla-casos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .sin-resultados {
+    padding: var(--space-8);
+    text-align: center;
+    color: var(--text-muted);
+    border: 1px dashed var(--border-fuerte);
+    border-radius: var(--radius-md);
+  }
+
+  @media (max-width: 1100px) {
+    .rejilla-casos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 700px) {
+    .rejilla-casos {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

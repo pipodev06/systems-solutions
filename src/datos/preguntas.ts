@@ -34,4 +34,14 @@ export const preguntas: Pregunta[] = [
     respuesta:
       "Se cotiza según el alcance. Primero revisamos tu necesidad, luego te enviamos una propuesta clara con lo que incluye, los tiempos y el costo, sin compromisos.",
   },
+  {
+    pregunta: "¿Atienden negocios fuera de Lima?",
+    respuesta:
+      "Sí. El trabajo se coordina de forma remota en todo el Perú. Las reuniones, la revisión de avances y la entrega se organizan por los canales que ya uses.",
+  },
+  {
+    pregunta: "¿Cómo empiezo si no tengo todo definido?",
+    respuesta:
+      "Escríbenos con lo que sí sabes: cómo trabajas hoy y qué te gustaría ordenar. Con eso hacemos una primera revisión y te proponemos un punto de partida concreto.",
+  },
 ];

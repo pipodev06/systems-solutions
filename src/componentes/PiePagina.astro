@@ -1,18 +1,53 @@
 ---
+import { enlacesLegales, navegacionPrincipal } from "../datos/navegacion";
+import { servicios } from "../datos/servicios";
 import { sitio } from "../datos/sitio";
 import { enlaceWhatsapp } from "../lib/enlaces";
-import { servicios } from "../datos/servicios";
 
 const anio = new Date().getFullYear();
+const enlacesEmpresa = navegacionPrincipal.filter(
+  (item) => item.href !== "/servicios" && item.href !== "/",
+);
 ---
 
 <footer class="pie">
   <div class="contenedor rejilla-pie">
     <div class="columna-marca">
-      <p class="nombre-pie">{sitio.nombre}</p>
-      <p class="descripcion-pie">
-        Sistemas y soluciones tecnológicas para ordenar la operación de tu
-        negocio.
+      <a
+        class="marca-pie"
+        href="/"
+        aria-label={`${sitio.nombre}, ir al inicio`}
+      >
+        <span class="marca-pie-simbolo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+            <rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor"
+            ></rect>
+            <rect
+              x="13"
+              y="3"
+              width="8"
+              height="8"
+              rx="2"
+              fill="currentColor"
+              opacity="0.4"></rect>
+            <rect
+              x="3"
+              y="13"
+              width="8"
+              height="8"
+              rx="2"
+              fill="currentColor"
+              opacity="0.4"></rect>
+            <rect x="13" y="13" width="8" height="8" rx="2" fill="currentColor"
+            ></rect>
+          </svg>
+        </span>
+        <span>{sitio.nombre}</span>
+      </a>
+      <p class="descripcion-pie">{sitio.descripcionCorta}</p>
+      <p class="atencion-pie">
+        <span class="punto-vivo" aria-hidden="true"></span>
+        {sitio.atencion}
       </p>
     </div>
 
@@ -22,8 +57,23 @@ const anio = new Date().getFullYear();
         {
           servicios.map((servicio) => (
             <li>
-              <a class="enlace-pie" href={`#${servicio.id}`}>
+              <a class="enlace-pie" href={`/servicios/${servicio.id}`}>
                 {servicio.nombre}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="columna">
+      <p class="titulo-columna">Empresa</p>
+      <ul class="lista-pie">
+        {
+          enlacesEmpresa.map((item) => (
+            <li>
+              <a class="enlace-pie" href={item.href}>
+                {item.etiqueta}
               </a>
             </li>
           ))
@@ -41,7 +91,7 @@ const anio = new Date().getFullYear();
             target="_blank"
             rel="noopener noreferrer"
           >
-            WhatsApp: +51 {sitio.telefono}
+            WhatsApp +51 {sitio.telefono}
           </a>
         </li>
         <li>
@@ -50,7 +100,7 @@ const anio = new Date().getFullYear();
           >
         </li>
         <li>
-          <a class="enlace-pie" href="#contacto">Formulario de consulta</a>
+          <a class="enlace-pie" href="/contacto">Formulario de consulta</a>
         </li>
       </ul>
     </div>
@@ -58,7 +108,15 @@ const anio = new Date().getFullYear();
 
   <div class="contenedor base-pie">
     <p>© {anio} {sitio.nombre}. Todos los derechos reservados.</p>
-    <p class="nota-base">Hecho para trabajar claro y crecer por etapas.</p>
+    <ul class="enlaces-legales">
+      {
+        enlacesLegales.map((enlace) => (
+          <li>
+            <a href={enlace.href}>{enlace.etiqueta}</a>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </footer>
 
@@ -66,36 +124,71 @@ const anio = new Date().getFullYear();
   .pie {
     padding-top: var(--space-16);
     padding-bottom: var(--space-8);
-    border-top: 1px solid var(--border);
-    background: var(--surface);
+    background: var(--oscuro);
+    color: var(--oscuro-texto);
   }
 
   .rejilla-pie {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 0.7fr));
-    gap: var(--space-12);
-    padding-bottom: var(--space-8);
-    border-bottom: 1px solid var(--border);
+    grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 0.75fr));
+    gap: var(--space-10);
+    padding-bottom: var(--space-12);
+    border-bottom: 1px solid var(--oscuro-borde);
   }
 
-  .nombre-pie {
+  .marca-pie {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--oscuro-texto);
+    text-decoration: none;
     font-family: var(--font-display);
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     font-weight: 700;
-    color: var(--text);
-    margin-bottom: var(--space-3);
+    letter-spacing: -0.02em;
+    margin-bottom: var(--space-4);
+  }
+
+  .marca-pie-simbolo {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--oscuro-texto) 8%, transparent);
+    border: 1px solid var(--oscuro-borde);
+    color: var(--oscuro-texto);
   }
 
   .descripcion-pie {
-    color: var(--text-muted);
-    max-width: 38ch;
+    color: var(--oscuro-muted);
+    max-width: 36ch;
     font-size: 0.95rem;
+    margin-bottom: var(--space-4);
+  }
+
+  .atencion-pie {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.82rem;
+    color: var(--oscuro-muted);
+  }
+
+  .punto-vivo {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: #4cc38a;
+    box-shadow: 0 0 0 4px rgb(76 195 138 / 0.14);
   }
 
   .titulo-columna {
-    font-size: 0.88rem;
+    font-size: 0.8rem;
     font-weight: 600;
-    color: var(--text);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--oscuro-texto);
     margin-bottom: var(--space-4);
   }
 
@@ -106,13 +199,15 @@ const anio = new Date().getFullYear();
   }
 
   .enlace-pie {
-    color: var(--text-muted);
+    color: var(--oscuro-muted);
     text-decoration: none;
-    font-size: 0.93rem;
+    font-size: 0.92rem;
+    overflow-wrap: anywhere;
+    transition: color var(--dur-rapida) ease;
   }
 
   .enlace-pie:hover {
-    color: var(--primary);
+    color: var(--oscuro-texto);
   }
 
   .base-pie {
@@ -120,15 +215,30 @@ const anio = new Date().getFullYear();
     justify-content: space-between;
     gap: var(--space-4);
     padding-top: var(--space-6);
-    color: var(--text-muted);
-    font-size: 0.85rem;
+    color: var(--oscuro-muted);
+    font-size: 0.84rem;
   }
 
-  @media (max-width: 860px) {
+  .enlaces-legales {
+    display: flex;
+    gap: var(--space-5);
+  }
+
+  .enlaces-legales a {
+    color: var(--oscuro-muted);
+    text-decoration: none;
+  }
+
+  .enlaces-legales a:hover {
+    color: var(--oscuro-texto);
+  }
+
+  @media (max-width: 980px) {
     .rejilla-pie {
       grid-template-columns: 1fr 1fr;
       gap: var(--space-8);
     }
+
     .columna-marca {
       grid-column: 1 / -1;
     }
@@ -138,6 +248,7 @@ const anio = new Date().getFullYear();
     .rejilla-pie {
       grid-template-columns: 1fr;
     }
+
     .base-pie {
       flex-direction: column;
     }

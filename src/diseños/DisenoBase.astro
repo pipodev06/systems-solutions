@@ -1,16 +1,46 @@
 ---
 import "../estilos/global.css";
+import Cabecera from "../componentes/Cabecera.astro";
+import PiePagina from "../componentes/PiePagina.astro";
 import { sitio } from "../datos/sitio";
+import { enlaceWhatsapp } from "../lib/enlaces";
 
 interface Props {
   titulo?: string;
   descripcion?: string;
+  rutaActiva?: string;
+  noindex?: boolean;
 }
 
 const {
-  titulo = sitio.nombre + " | Sistemas y automatización para tu operación",
+  titulo = "Sistemas y automatización para tu operación",
   descripcion = sitio.descripcion,
+  rutaActiva = "/",
+  noindex = false,
 } = Astro.props;
+
+const tituloCompleto = `${titulo} · ${sitio.nombre}`;
+const base = Astro.site ?? new URL(Astro.url.origin);
+const urlCanonica = new URL(Astro.url.pathname, base).toString();
+const datosEstructurados = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: sitio.nombre,
+  description: sitio.descripcion,
+  url: base.toString(),
+  email: sitio.correo,
+  telephone: `+51${sitio.telefono}`,
+  areaServed: {
+    "@type": "Country",
+    name: sitio.pais,
+  },
+  knowsAbout: [
+    "Mini ERP",
+    "Automatización de procesos",
+    "Páginas web",
+    "Aplicaciones web a medida",
+  ],
+};
 ---
 
 <!doctype html>
@@ -19,13 +49,33 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={descripcion} />
-    <meta name="theme-color" content="#0f6f6c" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="robots"
+      content={noindex ? "noindex, follow" : "index, follow"}
+    />
+    <link rel="canonical" href={urlCanonica} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content={sitio.nombre} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={urlCanonica} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <title>{tituloCompleto}</title>
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(datosEstructurados)}
     />
     <script is:inline>
       document.documentElement.classList.add("js");
@@ -35,10 +85,36 @@ const {
         }
       }, 4000);
     </script>
-    <title>{titulo}</title>
   </head>
   <body>
-    <slot />
+    <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+    <Cabecera rutaActiva={rutaActiva} />
+
+    <main id="contenido">
+      <slot />
+    </main>
+
+    <PiePagina />
+
+    <a
+      class="whatsapp-flotante"
+      href={enlaceWhatsapp()}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Escribir por WhatsApp"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        width="24"
+        height="24"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path
+          d="M12.04 2.25a9.7 9.7 0 0 0-8.3 14.72L2.5 21.7l4.86-1.22a9.7 9.7 0 1 0 4.68-18.23Zm0 1.8a7.9 7.9 0 0 1 0 15.8 7.9 7.9 0 0 1-4.03-1.1l-.3-.18-2.86.72.74-2.78-.2-.31a7.9 7.9 0 0 1 6.65-12.15Zm-3.2 4.2c-.18 0-.47.07-.72.34-.25.27-.94.92-.94 2.24s.96 2.6 1.1 2.78c.13.18 1.88 3 4.62 4.08 2.28.9 2.74.72 3.24.67.5-.04 1.6-.65 1.82-1.28.23-.63.23-1.17.16-1.28-.06-.11-.24-.18-.5-.31-.26-.14-1.6-.8-1.85-.89-.25-.09-.43-.14-.61.14-.18.27-.7.9-.86 1.08-.16.18-.32.2-.58.07-.26-.14-1.12-.42-2.13-1.32-.79-.7-1.32-1.57-1.48-1.83-.16-.27-.02-.41.11-.55.12-.11.27-.31.4-.47.13-.16.17-.27.26-.45.09-.18.04-.34-.02-.47-.06-.14-.58-1.46-.8-1.99-.2-.5-.41-.44-.57-.45h-.5Z"
+        ></path>
+      </svg>
+    </a>
 
     <script>
       import { iniciarAplicacion } from "../lib/movimiento";
@@ -46,3 +122,40 @@ const {
     </script>
   </body>
 </html>
+
+<style>
+  .whatsapp-flotante {
+    position: fixed;
+    right: clamp(16px, 2.4vw, 28px);
+    bottom: clamp(16px, 2.4vw, 28px);
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 999px;
+    background: var(--primary);
+    color: var(--primary-contrast);
+    box-shadow: 0 14px 34px -14px rgb(15 111 108 / 0.7);
+    transition:
+      transform var(--dur-media) var(--ease-salida),
+      background-color var(--dur-rapida) ease;
+  }
+
+  .whatsapp-flotante:hover {
+    background: var(--primary-hover);
+    color: var(--primary-contrast);
+    transform: translateY(-3px);
+  }
+
+  @media (max-width: 640px) {
+    .whatsapp-flotante {
+      width: 50px;
+      height: 50px;
+    }
+
+    body {
+      padding-bottom: 0;
+    }
+  }
+</style>

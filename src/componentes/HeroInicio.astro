@@ -1,121 +1,109 @@
 ---
 import Boton from "./Boton.astro";
 import { sitio } from "../datos/sitio";
-import { enlaceWhatsapp } from "../lib/enlaces";
 ---
 
-<section class="hero" data-hero>
-  <canvas class="hero-lienzo" data-red-nodos aria-hidden="true"></canvas>
+<section class="hero">
   <div class="contenedor rejilla-hero">
     <div class="hero-contenido">
-      <p class="etiqueta-seccion" data-entrada>
-        Sistemas para negocios en crecimiento
+      <p class="etiqueta-hero">
+        <span class="punto" aria-hidden="true"></span>
+        Sistemas a medida · {sitio.pais}
       </p>
-      <h1 class="titulo-hero" data-titulo-hero>
-        <span class="linea-titulo">
-          <span class="palabra">Sistemas</span>
-          <span class="palabra">que</span>
-          <span class="palabra">ordenan</span>
-        </span>
-        <span class="linea-titulo">
-          <span class="palabra acento">tu</span>
-          <span class="palabra acento">operación</span>
-        </span>
+
+      <h1 class="titulo-hero">
+        Sistemas que <span class="acento">ordenan</span> tu operación
       </h1>
-      <p class="bajada-hero" data-entrada>
-        En <strong>{sitio.nombre}</strong> desarrollamos mini ERP y módulos a medida,
-        automatizamos procesos y creamos páginas web y aplicaciones para que tu equipo
-        trabaje con información clara y menos esfuerzo manual.
+
+      <p class="bajada-hero">
+        En <strong>{sitio.nombre}</strong> desarrollamos mini ERP, automatizamos procesos
+        y creamos páginas web y aplicaciones para que tu equipo trabaje con información
+        clara y menos esfuerzo manual.
       </p>
-      <div class="acciones-hero" data-entrada>
-        <Boton href={enlaceWhatsapp()} externo>Hablar por WhatsApp</Boton>
-        <Boton href="#servicios" variante="secundario">Ver servicios</Boton>
+
+      <div class="acciones-hero">
+        <Boton href="/contacto">Cuéntanos tu proyecto</Boton>
+        <Boton href="/servicios" variante="secundario">Ver servicios</Boton>
       </div>
-      <ul class="puntos-hero" data-entrada>
-        <li class="punto-hero">
-          <span class="punto-marca" aria-hidden="true"></span>
-          <span>Mini ERP y automatización como foco</span>
+
+      <ul class="puntos-hero">
+        <li>
+          <span class="punto-etiqueta">Enfoque</span>
+          <span class="punto-texto">Sistemas a medida</span>
         </li>
-        <li class="punto-hero">
-          <span class="punto-marca" aria-hidden="true"></span>
-          <span>Entregas por etapas, sin sorpresas</span>
+        <li>
+          <span class="punto-etiqueta">Modalidad</span>
+          <span class="punto-texto">Remota en todo el Perú</span>
         </li>
-        <li class="punto-hero">
-          <span class="punto-marca" aria-hidden="true"></span>
-          <span>Soluciones a la medida de tu operación</span>
+        <li>
+          <span class="punto-etiqueta">Entrega</span>
+          <span class="punto-texto">Por etapas</span>
         </li>
       </ul>
-      <a class="pista-scroll" href="#servicios" data-entrada>
-        <span class="pista-linea" aria-hidden="true"></span>
-        <span>Desliza para explorar</span>
-      </a>
     </div>
 
-    <div class="escena-hero" data-escena-panel data-entrada>
-      <div class="escena-resplandor" aria-hidden="true"></div>
+    <div class="escena-hero" aria-hidden="true">
+      <div class="panel">
+        <div class="panel-barra">
+          <span class="panel-puntos"><i></i><i></i><i></i></span>
+          <span class="panel-titulo">Panel de operación</span>
+          <span class="panel-etiqueta">Vista de ejemplo</span>
+        </div>
 
-      <div class="panel-flotante">
-        <div class="panel" data-panel>
-          <div class="panel-barra">
-            <div class="panel-puntos" aria-hidden="true">
-              <span></span><span></span><span></span>
+        <div class="panel-cuerpo">
+          <div class="panel-tarjetas">
+            <div class="mini-tarjeta">
+              <span class="mini-nombre">Ventas de hoy</span>
+              <span class="mini-valor">S/ 4,820</span>
+              <span class="mini-nota">18 registros</span>
             </div>
-            <p class="panel-titulo">Panel de operación</p>
-            <span class="panel-vivo" aria-hidden="true"></span>
+            <div class="mini-tarjeta">
+              <span class="mini-nombre">Productos</span>
+              <span class="mini-valor">128</span>
+              <span class="mini-nota">en stock</span>
+            </div>
+            <div class="mini-tarjeta mini-tarjeta-acento">
+              <span class="mini-nombre">Stock bajo</span>
+              <span class="mini-valor">7</span>
+              <span class="mini-nota">por reponer</span>
+            </div>
           </div>
-          <div class="panel-cuerpo">
-            <div class="panel-modulos" data-modulos>
-              <div class="modulo activo" data-modulo>
-                <p class="modulo-nombre">Inventario</p>
-                <p class="modulo-valor">128</p>
-                <p class="modulo-nota">productos al día</p>
-              </div>
-              <div class="modulo" data-modulo>
-                <p class="modulo-nombre">Ventas</p>
-                <p class="modulo-valor">S/ 4,820</p>
-                <p class="modulo-nota">registradas hoy</p>
-              </div>
-              <div class="modulo" data-modulo>
-                <p class="modulo-nombre">Reportes</p>
-                <p class="modulo-valor modulo-valor-ok">Listo</p>
-                <p class="modulo-nota">generado automático</p>
-              </div>
+
+          <div class="panel-flujo">
+            <span class="flujo-titulo">Flujo automatizado</span>
+            <div class="flujo">
+              <span class="nodo">Venta</span>
+              <span class="linea"></span>
+              <span class="nodo">Stock</span>
+              <span class="linea"></span>
+              <span class="nodo nodo-final">Reporte</span>
             </div>
-            <div class="panel-flujo">
-              <p class="flujo-etiqueta">Flujo automatizado</p>
-              <div class="flujo-pasos">
-                <span class="flujo-nodo">Venta</span>
-                <span class="flujo-linea" aria-hidden="true"></span>
-                <span class="flujo-nodo">Stock</span>
-                <span class="flujo-linea" aria-hidden="true"></span>
-                <span class="flujo-nodo flujo-nodo-final">Reporte</span>
-              </div>
+          </div>
+
+          <div class="panel-lista">
+            <div class="fila">
+              <span class="fila-nombre">Ingreso de mercadería</span>
+              <span class="estado">Registrado</span>
             </div>
-            <div class="panel-lista">
-              <div class="fila-lista">
-                <span class="fila-nombre">Ingreso de mercadería</span>
-                <span class="fila-estado">Registrado</span>
-              </div>
-              <div class="fila-lista">
-                <span class="fila-nombre">Alerta de stock bajo</span>
-                <span class="fila-estado fila-estado-aviso">Automática</span>
-              </div>
-              <div class="fila-lista">
-                <span class="fila-nombre">Resumen del día</span>
-                <span class="fila-estado">Enviado</span>
-              </div>
+            <div class="fila">
+              <span class="fila-nombre">Alerta de stock bajo</span>
+              <span class="estado estado-aviso">Automática</span>
+            </div>
+            <div class="fila">
+              <span class="fila-nombre">Resumen del día</span>
+              <span class="estado">Enviado</span>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="chip chip-arriba" aria-hidden="true">
+      <div class="chip-flotante chip-arriba">
         <span class="chip-pulso"></span>
-        Stock sincronizado
+        Datos en un solo lugar
       </div>
-      <div class="chip chip-abajo" aria-hidden="true">
+      <div class="chip-flotante chip-abajo">
         <span class="chip-check">
-          <svg viewBox="0 0 16 16" width="12" height="12" fill="none">
+          <svg viewBox="0 0 16 16" width="11" height="11" fill="none">
             <path
               d="M3 8.5 6.2 11.5 13 4.5"
               stroke="currentColor"
@@ -124,216 +112,90 @@ import { enlaceWhatsapp } from "../lib/enlaces";
               stroke-linejoin="round"></path>
           </svg>
         </span>
-        Reporte enviado
+        Reporte listo
       </div>
     </div>
   </div>
 </section>
 
-<script>
-  import { gsap, menosMovimiento, punteroFino } from "../lib/movimiento";
-  import { iniciarRedNodos } from "../scripts/red-nodos";
-
-  const hero = document.querySelector<HTMLElement>("[data-hero]");
-
-  if (hero) {
-    const lienzo = hero.querySelector<HTMLCanvasElement>("[data-red-nodos]");
-
-    if (lienzo) {
-      const arrancarParticulas = () => {
-        void iniciarRedNodos(lienzo);
-      };
-
-      if (typeof window.requestIdleCallback === "function") {
-        window.requestIdleCallback(arrancarParticulas, { timeout: 2500 });
-      } else {
-        window.setTimeout(arrancarParticulas, 900);
-      }
-    }
-
-    if (!menosMovimiento()) {
-      const palabras = hero.querySelectorAll<HTMLElement>(".palabra");
-      const bloques = hero.querySelectorAll<HTMLElement>("[data-entrada]");
-
-      const entrada = gsap.timeline({ defaults: { ease: "power3.out" } });
-      entrada
-        .from(palabras, { yPercent: 118, duration: 0.9, stagger: 0.055 }, 0.1)
-        .from(
-          bloques,
-          { y: 20, opacity: 0, duration: 0.7, stagger: 0.09 },
-          0.4,
-        );
-    }
-
-    if (punteroFino() && !menosMovimiento()) {
-      const escena = hero.querySelector<HTMLElement>("[data-escena-panel]");
-      const panel = hero.querySelector<HTMLElement>("[data-panel]");
-
-      if (escena && panel) {
-        gsap.set(panel, { transformPerspective: 1200, rotate: -1.2 });
-        const inclinarX = gsap.quickTo(panel, "rotationX", {
-          duration: 0.7,
-          ease: "power3.out",
-        });
-        const inclinarY = gsap.quickTo(panel, "rotationY", {
-          duration: 0.7,
-          ease: "power3.out",
-        });
-
-        escena.addEventListener("pointermove", (evento) => {
-          const caja = escena.getBoundingClientRect();
-          const x = (evento.clientX - caja.left) / caja.width - 0.5;
-          const y = (evento.clientY - caja.top) / caja.height - 0.5;
-          inclinarY(x * 10);
-          inclinarX(y * -8);
-        });
-
-        escena.addEventListener("pointerleave", () => {
-          inclinarY(0);
-          inclinarX(0);
-        });
-      }
-    }
-
-    const modulos = Array.from(
-      hero.querySelectorAll<HTMLElement>("[data-modulo]"),
-    );
-
-    if (modulos.length > 1 && !menosMovimiento()) {
-      let indiceModulo = 0;
-      let intervalo = 0;
-
-      const avanzarModulo = () => {
-        modulos.forEach((modulo, i) =>
-          modulo.classList.toggle("activo", i === indiceModulo),
-        );
-        indiceModulo = (indiceModulo + 1) % modulos.length;
-      };
-
-      const detener = () => {
-        if (intervalo !== 0) {
-          window.clearInterval(intervalo);
-          intervalo = 0;
-        }
-      };
-
-      const iniciar = () => {
-        detener();
-        intervalo = window.setInterval(avanzarModulo, 2800);
-      };
-
-      const observador = new IntersectionObserver(
-        (entradas) => {
-          if (entradas[0]?.isIntersecting) iniciar();
-          else detener();
-        },
-        { threshold: 0 },
-      );
-      observador.observe(hero);
-
-      document.addEventListener("visibilitychange", () => {
-        if (document.hidden) detener();
-        else iniciar();
-      });
-    }
-  }
-</script>
-
 <style>
   .hero {
     position: relative;
-    isolation: isolate;
     overflow: clip;
-    padding-top: clamp(2rem, 6vh, 4.5rem);
-    padding-bottom: clamp(3rem, 8vh, 6rem);
-    border-bottom: 1px solid var(--border);
+    padding-top: clamp(2.5rem, 6vw, 5rem);
+    padding-bottom: clamp(3.5rem, 8vw, 6.5rem);
     background:
       radial-gradient(
-        ellipse 55% 48% at 84% 16%,
+        ellipse 48% 62% at 92% 12%,
         var(--primary-soft),
-        transparent 70%
+        transparent 68%
       ),
       radial-gradient(
-        ellipse 45% 45% at 6% 92%,
-        color-mix(in srgb, var(--primary) 9%, transparent),
+        ellipse 36% 46% at 4% 94%,
+        color-mix(in srgb, var(--primary) 7%, transparent),
         transparent 70%
       ),
-      linear-gradient(180deg, var(--bg) 0%, var(--surface) 100%);
+      var(--bg);
   }
 
   .hero::before {
     content: "";
     position: absolute;
     inset: 0;
-    z-index: 0;
     pointer-events: none;
     background-image:
-      linear-gradient(
-        to right,
-        color-mix(in srgb, var(--border) 62%, transparent) 1px,
-        transparent 1px
-      ),
-      linear-gradient(
-        to bottom,
-        color-mix(in srgb, var(--border) 62%, transparent) 1px,
-        transparent 1px
-      );
-    background-size: 68px 68px;
+      linear-gradient(to right, var(--border) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+    background-size: 72px 72px;
+    opacity: 0.5;
     mask-image: radial-gradient(
-      ellipse 72% 74% at 52% 42%,
-      #000 26%,
-      transparent 78%
+      ellipse 72% 80% at 55% 45%,
+      #000 20%,
+      transparent 76%
     );
-    opacity: 0.55;
-  }
-
-  .hero-lienzo {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    opacity: 0.85;
-    mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
-  }
-
-  .hero .contenedor {
-    position: relative;
-    z-index: 2;
   }
 
   .rejilla-hero {
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-    gap: clamp(2.5rem, 5vw, 4.5rem);
+    gap: clamp(2.5rem, 5vw, 5rem);
     align-items: center;
-    min-height: clamp(480px, calc(100svh - 72px - 6rem), 760px);
   }
 
-  .hero-contenido {
-    position: relative;
+  .etiqueta-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--surface) 86%, transparent);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--text-muted);
+    margin-bottom: var(--space-6);
+  }
+
+  .punto {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--success);
+    box-shadow: 0 0 0 4px rgb(23 128 77 / 0.12);
   }
 
   .titulo-hero {
     font-family: var(--font-display);
-    font-size: clamp(2.2rem, 4.1vw, 3.7rem);
-    line-height: 1.06;
-    letter-spacing: -0.03em;
+    font-size: clamp(2.6rem, 5.2vw, 4.8rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.05em;
     color: var(--text);
+    max-width: 14ch;
     margin-bottom: var(--space-6);
-    max-width: 15ch;
-  }
-
-  .linea-titulo {
-    display: block;
-    overflow: hidden;
-    padding-bottom: 0.08em;
-    margin-bottom: -0.08em;
-  }
-
-  .palabra {
-    display: inline-block;
+    text-wrap: balance;
   }
 
   .acento {
@@ -341,9 +203,10 @@ import { enlaceWhatsapp } from "../lib/enlaces";
   }
 
   .bajada-hero {
-    font-size: 1.1rem;
+    font-size: clamp(1.02rem, 1.3vw, 1.15rem);
+    line-height: 1.7;
     color: var(--text-muted);
-    max-width: 58ch;
+    max-width: 56ch;
     margin-bottom: var(--space-8);
   }
 
@@ -355,237 +218,145 @@ import { enlaceWhatsapp } from "../lib/enlaces";
   .acciones-hero {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-4);
-    margin-bottom: var(--space-8);
+    gap: var(--space-3);
+    margin-bottom: var(--space-10);
   }
 
   .puntos-hero {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border);
+  }
+
+  .puntos-hero li {
     display: flex;
     flex-direction: column;
-    gap: var(--space-3);
+    gap: 2px;
+    padding-left: var(--space-4);
+    border-left: 2px solid var(--border-fuerte);
   }
 
-  .punto-hero {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    color: var(--text-muted);
-    font-size: 0.94rem;
+  .puntos-hero li:first-child {
+    padding-left: 0;
+    border-left: none;
   }
 
-  .punto-marca {
-    width: 7px;
-    height: 7px;
-    border-radius: 999px;
-    background: var(--primary);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 14%, transparent);
-    flex-shrink: 0;
-  }
-
-  .pista-scroll {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-3);
-    margin-top: var(--space-8);
-    color: var(--text-muted);
-    text-decoration: none;
-    font-size: 0.82rem;
-    letter-spacing: 0.04em;
+  .punto-etiqueta {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
+    color: var(--text-suave);
   }
 
-  .pista-scroll:hover {
-    color: var(--primary);
+  .punto-texto {
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 600;
   }
 
-  .pista-linea {
-    position: relative;
-    width: 42px;
-    height: 1px;
-    background: var(--border);
-    overflow: hidden;
-  }
-
-  .pista-linea::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--primary);
-    transform-origin: 0 50%;
-    animation: recorrer-linea 2.4s var(--ease-salida) infinite;
-  }
-
-  @keyframes recorrer-linea {
-    0% {
-      transform: scaleX(0);
-      transform-origin: 0 50%;
-    }
-    50% {
-      transform: scaleX(1);
-      transform-origin: 0 50%;
-    }
-    51% {
-      transform-origin: 100% 50%;
-    }
-    100% {
-      transform: scaleX(0);
-      transform-origin: 100% 50%;
-    }
-  }
-
-  /* Escena del panel */
+  /* Panel ilustrativo */
   .escena-hero {
     position: relative;
-    perspective: 1400px;
     padding: var(--space-4);
   }
 
-  .escena-resplandor {
-    position: absolute;
-    inset: 6% 2% 10%;
-    border-radius: 50%;
-    background: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--primary) 24%, transparent),
-      transparent 66%
-    );
-    filter: blur(46px);
-    z-index: 0;
-    pointer-events: none;
-  }
-
-  .panel-flotante {
+  .panel {
     position: relative;
     z-index: 1;
-    animation: flotar 9s ease-in-out infinite alternate;
-    transform-style: preserve-3d;
-  }
-
-  @keyframes flotar {
-    from {
-      transform: translateY(-6px);
-    }
-    to {
-      transform: translateY(8px);
-    }
-  }
-
-  .panel {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 16px;
-    box-shadow:
-      0 24px 60px -24px color-mix(in srgb, var(--text) 30%, transparent),
-      0 2px 6px rgb(16 24 40 / 0.08);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
     overflow: hidden;
-    transform: rotate(-1.2deg);
-    transform-origin: center;
-    will-change: transform;
   }
 
   .panel-barra {
     display: flex;
     align-items: center;
-    gap: var(--space-4);
+    gap: var(--space-3);
     padding: 14px 18px;
     border-bottom: 1px solid var(--border);
-    background: color-mix(in srgb, var(--surface-2) 80%, transparent);
+    background: var(--surface-2);
   }
 
   .panel-puntos {
     display: flex;
-    gap: 6px;
+    gap: 5px;
   }
 
-  .panel-puntos span {
-    width: 9px;
-    height: 9px;
+  .panel-puntos i {
+    width: 8px;
+    height: 8px;
     border-radius: 999px;
-    background: var(--border);
+    background: var(--border-fuerte);
   }
 
   .panel-titulo {
     font-size: 0.8rem;
     font-weight: 600;
-    color: var(--text-muted);
+    color: var(--text);
   }
 
-  .panel-vivo {
+  .panel-etiqueta {
     margin-left: auto;
-    width: 8px;
-    height: 8px;
-    border-radius: 999px;
-    background: var(--success);
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--success) 45%, transparent);
-    animation: latido 2.4s ease-out infinite;
-  }
-
-  @keyframes latido {
-    0% {
-      box-shadow: 0 0 0 0 color-mix(in srgb, var(--success) 45%, transparent);
-    }
-    70% {
-      box-shadow: 0 0 0 7px transparent;
-    }
-    100% {
-      box-shadow: 0 0 0 0 transparent;
-    }
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-suave);
   }
 
   .panel-cuerpo {
-    padding: var(--space-6);
+    padding: var(--space-5);
     display: flex;
     flex-direction: column;
-    gap: var(--space-5, 20px);
+    gap: var(--space-4);
   }
 
-  .panel-modulos {
+  .panel-tarjetas {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-3);
   }
 
-  .modulo {
-    padding: var(--space-3) var(--space-3);
+  .mini-tarjeta {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-3);
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     background: var(--bg);
-    transition:
-      background-color 0.4s ease,
-      border-color 0.4s ease,
-      box-shadow 0.4s ease;
   }
 
-  .modulo.activo {
+  .mini-tarjeta-acento {
     background: var(--primary-soft);
-    border-color: color-mix(in srgb, var(--primary) 28%, var(--border));
-    box-shadow: inset 0 0 0 1px
-      color-mix(in srgb, var(--primary) 18%, transparent);
+    border-color: var(--primary-borde);
   }
 
-  .modulo-nombre {
-    font-size: 0.74rem;
+  .mini-nombre {
+    font-size: 0.68rem;
     font-weight: 600;
     color: var(--text-muted);
     margin-bottom: var(--space-2);
   }
 
-  .modulo-valor {
+  .mini-valor {
     font-family: var(--font-display);
-    font-size: 1.2rem;
+    font-size: 1.22rem;
     font-weight: 700;
+    letter-spacing: -0.02em;
     color: var(--text);
-    margin-bottom: 2px;
+    line-height: 1.1;
   }
 
-  .modulo-valor-ok {
-    color: var(--primary);
-    font-size: 1rem;
-  }
-
-  .modulo-nota {
-    font-size: 0.7rem;
-    color: var(--text-muted);
+  .mini-nota {
+    margin-top: 2px;
+    font-size: 0.66rem;
+    color: var(--text-suave);
   }
 
   .panel-flujo {
@@ -595,54 +366,55 @@ import { enlaceWhatsapp } from "../lib/enlaces";
     background: var(--bg);
   }
 
-  .flujo-etiqueta {
-    font-size: 0.74rem;
+  .flujo-titulo {
+    display: block;
+    font-size: 0.68rem;
     font-weight: 600;
     color: var(--text-muted);
     margin-bottom: var(--space-3);
   }
 
-  .flujo-pasos {
+  .flujo {
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    flex-wrap: wrap;
   }
 
-  .flujo-nodo {
-    padding: 6px 14px;
-    font-size: 0.78rem;
-    font-weight: 500;
-    color: var(--text);
-    background: var(--surface);
+  .nodo {
+    padding: 6px 12px;
     border: 1px solid var(--border);
     border-radius: 999px;
+    background: var(--surface);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
   }
 
-  .flujo-nodo-final {
+  .nodo-final {
     background: var(--primary-soft);
-    border-color: color-mix(in srgb, var(--primary) 30%, var(--border));
+    border-color: var(--primary-borde);
     color: var(--primary);
     font-weight: 600;
   }
 
-  .flujo-linea {
+  .linea {
     flex: 1;
-    min-width: 18px;
+    min-width: 14px;
     height: 1px;
-    background: var(--border);
+    background: var(--border-fuerte);
     position: relative;
   }
 
-  .flujo-linea::after {
+  .linea::after {
     content: "";
     position: absolute;
     right: -1px;
     top: -3px;
-    width: 7px;
-    height: 7px;
-    border-top: 1px solid var(--text-muted);
-    border-right: 1px solid var(--text-muted);
+    width: 6px;
+    height: 6px;
+    border-top: 1px solid var(--text-suave);
+    border-right: 1px solid var(--text-suave);
     transform: rotate(45deg);
   }
 
@@ -651,16 +423,16 @@ import { enlaceWhatsapp } from "../lib/enlaces";
     flex-direction: column;
   }
 
-  .fila-lista {
+  .fila {
     display: flex;
     justify-content: space-between;
     gap: var(--space-4);
-    padding: 10px 0;
+    padding: 9px 0;
     border-bottom: 1px solid var(--border);
-    font-size: 0.8rem;
+    font-size: 0.76rem;
   }
 
-  .fila-lista:last-child {
+  .fila:last-child {
     border-bottom: none;
     padding-bottom: 0;
   }
@@ -669,49 +441,47 @@ import { enlaceWhatsapp } from "../lib/enlaces";
     color: var(--text-muted);
   }
 
-  .fila-estado {
+  .estado {
     color: var(--success);
     font-weight: 500;
   }
 
-  .fila-estado-aviso {
+  .estado-aviso {
     color: var(--primary);
   }
 
-  .chip {
+  .chip-flotante {
     position: absolute;
     z-index: 2;
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
     padding: 8px 14px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--text);
-    background: color-mix(in srgb, var(--surface) 92%, transparent);
     border: 1px solid var(--border);
     border-radius: 999px;
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
     box-shadow: var(--shadow-md);
     backdrop-filter: blur(8px);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--text);
   }
 
   .chip-arriba {
-    top: 2%;
-    left: -2%;
-    animation: flotar-chip 7s ease-in-out infinite alternate;
+    top: 0;
+    left: 0;
   }
 
   .chip-abajo {
-    right: -1%;
-    bottom: 3%;
-    animation: flotar-chip 8s ease-in-out 0.8s infinite alternate-reverse;
+    right: 0;
+    bottom: 0;
   }
 
   .chip-pulso {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 999px;
-    background: var(--success);
+    background: var(--primary);
   }
 
   .chip-check {
@@ -724,28 +494,9 @@ import { enlaceWhatsapp } from "../lib/enlaces";
     color: var(--primary);
   }
 
-  @keyframes flotar-chip {
-    from {
-      transform: translateY(-4px);
-    }
-    to {
-      transform: translateY(6px);
-    }
-  }
-
-  @media (max-width: 1080px) {
-    .chip-arriba {
-      left: 0;
-    }
-    .chip-abajo {
-      right: 0;
-    }
-  }
-
-  @media (max-width: 960px) {
+  @media (max-width: 980px) {
     .rejilla-hero {
       grid-template-columns: 1fr;
-      min-height: 0;
     }
 
     .titulo-hero {
@@ -753,46 +504,41 @@ import { enlaceWhatsapp } from "../lib/enlaces";
     }
 
     .escena-hero {
-      padding: var(--space-2) 0 var(--space-6);
       max-width: 640px;
       width: 100%;
       margin-inline: auto;
-    }
-
-    .panel {
-      transform: none;
-    }
-
-    .chip-arriba {
-      top: -2%;
-      left: 2%;
-    }
-
-    .chip-abajo {
-      right: 2%;
-      bottom: 0;
+      padding: var(--space-2) 0 var(--space-6);
     }
   }
 
-  @media (max-width: 700px) {
-    .panel-modulos {
+  @media (max-width: 600px) {
+    .panel-tarjetas {
       grid-template-columns: 1fr;
     }
 
-    .flujo-linea {
+    .linea {
       display: none;
     }
 
-    .panel-cuerpo {
-      padding: var(--space-4);
-    }
-
-    .chip {
+    .chip-flotante {
       display: none;
     }
 
-    .pista-scroll {
-      display: none;
+    .puntos-hero {
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+
+    .puntos-hero li {
+      padding-left: 0;
+      padding-top: var(--space-3);
+      border-left: none;
+      border-top: 1px solid var(--border);
+    }
+
+    .puntos-hero li:first-child {
+      padding-top: 0;
+      border-top: none;
     }
   }
 </style>

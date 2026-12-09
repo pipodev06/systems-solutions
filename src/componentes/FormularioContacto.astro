@@ -1,10 +1,20 @@
 ---
 import Boton from "./Boton.astro";
+import { servicios } from "../datos/servicios";
 import { sitio } from "../datos/sitio";
 import { enlaceWhatsapp } from "../lib/enlaces";
 ---
 
 <div class="formulario-contenedor">
+  <div class="formulario-cabecera">
+    <p class="formulario-etiqueta">Formulario de consulta</p>
+    <h2 class="formulario-titulo">Cuéntanos qué necesitas</h2>
+    <p class="formulario-texto">
+      Completa los datos y te responderemos con una propuesta inicial. Si
+      prefieres, también puedes escribirnos por WhatsApp.
+    </p>
+  </div>
+
   <form
     class="formulario"
     id="formulario-contacto"
@@ -23,6 +33,7 @@ import { enlaceWhatsapp } from "../lib/enlaces";
         required
         maxlength="80"
         placeholder="Tu nombre"
+        aria-describedby="error-nombre"
       />
       <p class="error-campo" id="error-nombre" aria-live="polite"></p>
     </div>
@@ -38,24 +49,44 @@ import { enlaceWhatsapp } from "../lib/enlaces";
         required
         maxlength="120"
         placeholder="correo@ejemplo.com o 999 999 999"
+        aria-describedby="error-contacto"
       />
-      <p class="ayuda-campo">Lo usaremos solo para responderte.</p>
       <p class="error-campo" id="error-contacto" aria-live="polite"></p>
     </div>
 
     <div class="campo">
-      <label class="etiqueta" for="servicio">Qué necesitas</label>
-      <select class="entrada" id="servicio" name="servicio" required>
+      <label class="etiqueta" for="servicio">Servicio de interés</label>
+      <select
+        class="entrada"
+        id="servicio"
+        name="servicio"
+        required
+        aria-describedby="error-servicio"
+      >
         <option value="">Selecciona una opción</option>
-        <option value="Mini ERP o módulos">Mini ERP o módulos</option>
-        <option value="Automatización de procesos"
-          >Automatización de procesos</option
-        >
-        <option value="Página web">Página web</option>
-        <option value="App dedicada o web">App dedicada o web</option>
+        {
+          servicios.map((servicio) => (
+            <option value={servicio.nombre} data-id={servicio.id}>
+              {servicio.nombre}
+            </option>
+          ))
+        }
         <option value="Aún no lo tengo claro">Aún no lo tengo claro</option>
       </select>
       <p class="error-campo" id="error-servicio" aria-live="polite"></p>
+    </div>
+
+    <div class="campo">
+      <label class="etiqueta" for="ciudad">Ciudad o distrito</label>
+      <input
+        class="entrada"
+        id="ciudad"
+        name="ciudad"
+        type="text"
+        autocomplete="address-level2"
+        maxlength="80"
+        placeholder="Opcional"
+      />
     </div>
 
     <div class="campo campo-completo">
@@ -68,24 +99,28 @@ import { enlaceWhatsapp } from "../lib/enlaces";
         required
         maxlength="1200"
         placeholder="Por ejemplo: llevo mi inventario en Excel y quiero controlar ventas y stock."
-      ></textarea>
+        aria-describedby="error-mensaje"></textarea>
       <p class="error-campo" id="error-mensaje" aria-live="polite"></p>
     </div>
 
-    <p class="aviso-privacidad">
-      Al enviar, la información se usa solo para atender tu consulta. No se
-      comparte con terceros.
+    <label class="consentimiento campo-completo">
+      <input type="checkbox" id="privacidad" name="privacidad" required />
+      <span>
+        He leído y acepto la
+        <a href="/privacidad" target="_blank" rel="noopener noreferrer"
+          >política de privacidad</a
+        >. Usaremos tus datos solo para responder a esta consulta.
+      </span>
+    </label>
+    <p
+      class="error-campo campo-completo"
+      id="error-privacidad"
+      aria-live="polite"
+    >
     </p>
 
     <div class="acciones-formulario">
-      <button
-        class="boton boton-primario"
-        type="submit"
-        id="boton-enviar"
-        data-magnetico
-      >
-        <span class="texto-boton">Enviar consulta</span>
-      </button>
+      <Boton tipo="submit" id="boton-enviar">Enviar consulta</Boton>
       <Boton href={enlaceWhatsapp()} variante="secundario" externo>
         Escribir por WhatsApp
       </Boton>
@@ -127,6 +162,7 @@ import { enlaceWhatsapp } from "../lib/enlaces";
       "error-contacto",
       "error-servicio",
       "error-mensaje",
+      "error-privacidad",
     ].forEach((id) => mostrarError(id, ""));
   }
 
@@ -140,14 +176,34 @@ import { enlaceWhatsapp } from "../lib/enlaces";
     nombre: string;
     contacto: string;
     servicio: string;
+    ciudad: string;
     mensaje: string;
   }): string {
-    return [
+    const lineas = [
       "Hola, soy " + datos.nombre + ".",
       "Servicio de interés: " + datos.servicio + ".",
       "Contacto: " + datos.contacto + ".",
-      "Detalle: " + datos.mensaje,
-    ].join("\n");
+    ];
+    if (datos.ciudad) lineas.push("Ciudad: " + datos.ciudad + ".");
+    lineas.push("Detalle: " + datos.mensaje);
+    return lineas.join("\n");
+  }
+
+  // Preselecciona el servicio cuando se llega desde una ficha:
+  // /contacto?servicio=mini-erp
+  const parametroServicio = new URLSearchParams(window.location.search).get(
+    "servicio",
+  );
+  if (parametroServicio) {
+    const select = document.getElementById("servicio");
+    if (select instanceof HTMLSelectElement) {
+      const opcion = Array.from(select.options).find(
+        (item) =>
+          item.dataset.id === parametroServicio ||
+          item.value === parametroServicio,
+      );
+      if (opcion) select.value = opcion.value;
+    }
   }
 
   if (formulario instanceof HTMLFormElement) {
@@ -159,8 +215,15 @@ import { enlaceWhatsapp } from "../lib/enlaces";
         nombre: obtenerValor(formulario, "nombre"),
         contacto: obtenerValor(formulario, "contacto"),
         servicio: obtenerValor(formulario, "servicio"),
+        ciudad: obtenerValor(formulario, "ciudad"),
         mensaje: obtenerValor(formulario, "mensaje"),
       };
+
+      const aceptaPrivacidad =
+        formulario.elements.namedItem("privacidad") instanceof HTMLInputElement
+          ? (formulario.elements.namedItem("privacidad") as HTMLInputElement)
+              .checked
+          : false;
 
       let valido = true;
       if (datos.nombre.length < 2) {
@@ -185,6 +248,13 @@ import { enlaceWhatsapp } from "../lib/enlaces";
         );
         valido = false;
       }
+      if (!aceptaPrivacidad) {
+        mostrarError(
+          "error-privacidad",
+          "Debes aceptar la política de privacidad para continuar.",
+        );
+        valido = false;
+      }
       if (!valido) return;
 
       const boton = document.getElementById("boton-enviar");
@@ -195,7 +265,7 @@ import { enlaceWhatsapp } from "../lib/enlaces";
       if (boton instanceof HTMLButtonElement) {
         boton.disabled = true;
         boton.setAttribute("aria-busy", "true");
-        boton.querySelector(".texto-boton")!.textContent = "Enviando...";
+        boton.textContent = "Enviando...";
       }
       if (estado) {
         estado.textContent = "";
@@ -210,7 +280,11 @@ import { enlaceWhatsapp } from "../lib/enlaces";
               "Content-Type": "application/json",
               Accept: "application/json",
             },
-            body: JSON.stringify({ ...datos, origen: "Web Systems Solutions" }),
+            body: JSON.stringify({
+              ...datos,
+              consentimiento: true,
+              origen: "Web Systems Solutions",
+            }),
           });
           if (!respuesta.ok) throw new Error("Error al enviar");
           if (estado) {
@@ -239,7 +313,7 @@ import { enlaceWhatsapp } from "../lib/enlaces";
         if (boton instanceof HTMLButtonElement) {
           boton.disabled = false;
           boton.removeAttribute("aria-busy");
-          boton.querySelector(".texto-boton")!.textContent = "Enviar consulta";
+          boton.textContent = "Enviar consulta";
         }
       }
     });
@@ -248,16 +322,48 @@ import { enlaceWhatsapp } from "../lib/enlaces";
 
 <style>
   .formulario-contenedor {
+    padding: clamp(1.5rem, 4vw, 2.5rem);
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: var(--space-8);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .formulario-cabecera {
+    padding-bottom: var(--space-6);
+    margin-bottom: var(--space-6);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .formulario-etiqueta {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: var(--space-2);
+  }
+
+  .formulario-titulo {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: var(--space-2);
+  }
+
+  .formulario-texto {
+    font-size: 0.94rem;
+    color: var(--text-muted);
+    max-width: 58ch;
   }
 
   .formulario {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: var(--space-4) var(--space-6);
+    gap: var(--space-4) var(--space-5);
   }
 
   .campo {
@@ -271,7 +377,7 @@ import { enlaceWhatsapp } from "../lib/enlaces";
   }
 
   .etiqueta {
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 600;
     color: var(--text);
   }
@@ -279,24 +385,24 @@ import { enlaceWhatsapp } from "../lib/enlaces";
   .entrada {
     width: 100%;
     padding: 12px 14px;
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-fuerte);
     border-radius: var(--radius-sm);
     background: var(--bg);
     color: var(--text);
     font-size: 0.96rem;
     line-height: 1.4;
-    min-height: 46px;
+    min-height: 48px;
     transition:
-      border-color 0.18s ease,
-      box-shadow 0.18s ease;
+      border-color var(--dur-rapida) ease,
+      box-shadow var(--dur-rapida) ease;
   }
 
   .entrada::placeholder {
-    color: color-mix(in srgb, var(--text-muted) 75%, transparent);
+    color: color-mix(in srgb, var(--text-muted) 70%, transparent);
   }
 
   .entrada:hover {
-    border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+    border-color: color-mix(in srgb, var(--primary) 45%, var(--border-fuerte));
   }
 
   .entrada:focus {
@@ -306,18 +412,13 @@ import { enlaceWhatsapp } from "../lib/enlaces";
   }
 
   .entrada-area {
-    min-height: 140px;
+    min-height: 144px;
     resize: vertical;
   }
 
-  .ayuda-campo {
-    font-size: 0.82rem;
-    color: var(--text-muted);
-  }
-
   .error-campo {
-    min-height: 1.2em;
-    font-size: 0.82rem;
+    min-height: 1.1em;
+    font-size: 0.8rem;
     color: var(--danger);
   }
 
@@ -325,26 +426,41 @@ import { enlaceWhatsapp } from "../lib/enlaces";
     min-height: 0;
   }
 
-  .aviso-privacidad {
-    grid-column: 1 / -1;
-    font-size: 0.84rem;
+  .consentimiento {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+    font-size: 0.86rem;
     color: var(--text-muted);
-    max-width: var(--ancho-lectura);
+    cursor: pointer;
+  }
+
+  .consentimiento input {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--primary);
+    flex-shrink: 0;
+  }
+
+  .consentimiento a {
+    font-weight: 500;
   }
 
   .acciones-formulario {
     grid-column: 1 / -1;
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-4);
+    gap: var(--space-3);
     align-items: center;
-    padding-top: var(--space-2);
+    padding-top: var(--space-3);
   }
 
   .estado-formulario {
     grid-column: 1 / -1;
     min-height: 1.2em;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     color: var(--text-muted);
   }
 
@@ -355,70 +471,15 @@ import { enlaceWhatsapp } from "../lib/enlaces";
   .estado-formulario.exito {
     color: var(--success);
     font-weight: 500;
-    animation: aparecer-exito 0.45s var(--ease-salida) both;
-  }
-
-  @keyframes aparecer-exito {
-    from {
-      opacity: 0;
-      transform: translateY(6px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
   }
 
   .estado-formulario.error {
     color: var(--danger);
   }
 
-  /* Reutiliza estilo del botón global para el submit nativo */
-  .boton {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    padding: 12px 22px;
-    border-radius: var(--radius-sm);
-    border: 1px solid transparent;
-    font-size: 0.95rem;
-    font-weight: 600;
-    line-height: 1.2;
-    cursor: pointer;
-    transition:
-      background-color 0.18s ease,
-      border-color 0.18s ease,
-      color 0.18s ease,
-      transform 0.18s ease;
-  }
-
-  .boton:hover {
-    transform: translateY(-1px);
-  }
-
-  .boton:disabled {
-    opacity: 0.65;
-    cursor: not-allowed;
-    transform: none;
-  }
-
-  .boton-primario {
-    background: var(--primary);
-    color: var(--primary-contrast);
-    border-color: var(--primary);
-  }
-
-  .boton-primario:hover:not(:disabled) {
-    background: var(--primary-hover);
-    border-color: var(--primary-hover);
-  }
-
-  @media (max-width: 760px) {
+  @media (max-width: 720px) {
     .formulario {
       grid-template-columns: 1fr;
-    }
-    .formulario-contenedor {
-      padding: var(--space-6);
     }
   }
 </style>

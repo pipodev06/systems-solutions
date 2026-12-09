@@ -1,0 +1,134 @@
+---
+import DisenoBase from "../diseños/DisenoBase.astro";
+import EncabezadoPagina from "../componentes/EncabezadoPagina.astro";
+import { sitio } from "../datos/sitio";
+
+const descripcion =
+  "Política de privacidad de Systems Solutions: qué datos recopilamos a través del sitio y cómo los usamos.";
+---
+
+<DisenoBase
+  titulo="Política de privacidad"
+  descripcion={descripcion}
+  rutaActiva="/privacidad"
+>
+  <EncabezadoPagina
+    etiqueta="Legal"
+    titulo="Política de privacidad"
+    intro="Este documento explica qué información recopilamos cuando usas este sitio o nos escribes, para qué la usamos y cómo puedes ejercer tus derechos."
+    migas={[{ etiqueta: "Inicio", href: "/" }, { etiqueta: "Privacidad" }]}
+  />
+
+  <section class="seccion">
+    <div class="contenedor">
+      <div class="prosa">
+        <p class="actualizacion">Última actualización: diciembre de 2026.</p>
+
+        <h2>1. Responsable del tratamiento</h2>
+        <p>
+          El responsable de los datos recopilados a través de este sitio es
+          <strong>{sitio.nombre}</strong>. Para cualquier consulta relacionada
+          con privacidad puedes escribir a
+          <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a>.
+        </p>
+
+        <h2>2. Qué datos recopilamos</h2>
+        <p>
+          Recopilamos únicamente la información que nos proporcionas de forma
+          voluntaria, principalmente a través del formulario de contacto o de
+          los canales de comunicación publicados en el sitio:
+        </p>
+        <ul>
+          <li>Nombre o forma de identificarte.</li>
+          <li>Correo electrónico o número de WhatsApp.</li>
+          <li>Ciudad o distrito, cuando lo indicas.</li>
+          <li>Descripción de tu necesidad o proyecto.</li>
+          <li>El servicio de interés que seleccionas.</li>
+        </ul>
+        <p>
+          No solicitamos datos sensibles, información financiera ni documentos
+          de identidad para responder una consulta inicial.
+        </p>
+
+        <h2>3. Para qué usamos los datos</h2>
+        <p>Usamos la información que nos envías para:</p>
+        <ul>
+          <li>Responder a tu consulta y aclarar dudas puntuales.</li>
+          <li>Preparar una propuesta inicial ajustada a lo que necesitas.</li>
+          <li>
+            Coordinar reuniones, avances o entregas si decides trabajar con
+            nosotros.
+          </li>
+          <li>Mantener un registro básico de la conversación.</li>
+        </ul>
+        <p>
+          No usamos tus datos para enviarte publicidad no solicitada ni los
+          vendemos a terceros.
+        </p>
+
+        <h2>4. Base para el tratamiento</h2>
+        <p>
+          El tratamiento se basa en tu consentimiento, que otorgas al enviar el
+          formulario marcando la casilla correspondiente, y en el interés
+          legítimo de responder a una consulta que tú iniciaste.
+        </p>
+
+        <h2>5. Conservación</h2>
+        <p>
+          Conservamos la información mientras sea necesaria para atender tu
+          consulta o la relación profesional derivada de ella. Si nos pides
+          eliminarla antes, la borraremos salvo que exista una obligación legal
+          de conservarla.
+        </p>
+
+        <h2>6. Servicios de terceros</h2>
+        <p>
+          El sitio puede apoyarse en servicios externos para funcionar, como el
+          alojamiento web o la mensajería por WhatsApp. Al usar esos canales,
+          también se aplican sus propias políticas de privacidad. Te
+          recomendamos revisarlas si te preocupa el tratamiento de tus datos.
+        </p>
+
+        <h2>7. Tus derechos</h2>
+        <p>
+          Puedes solicitar el acceso, la corrección o la eliminación de los
+          datos que nos hayas proporcionado, así como retirar tu consentimiento.
+          Para hacerlo, escríbenos a
+          <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a> indicando tu solicitud.
+          Responderemos en un plazo razonable.
+        </p>
+
+        <h2>8. Seguridad</h2>
+        <p>
+          Aplicamos medidas razonables para proteger la información que
+          recibimos. Aun así, ningún medio de transmisión por internet es
+          completamente seguro, por lo que te pedimos no enviar datos sensibles
+          por canales abiertos.
+        </p>
+
+        <h2>9. Cambios en esta política</h2>
+        <p>
+          Podemos actualizar este documento para reflejar cambios en nuestras
+          prácticas o en la normativa aplicable. La versión vigente será siempre
+          la publicada en esta página.
+        </p>
+
+        <h2>10. Contacto</h2>
+        <p>
+          Si tienes preguntas sobre esta política, escríbenos a
+          <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a> o mediante nuestro
+          <a href="/contacto">formulario de contacto</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</DisenoBase>
+
+<style>
+  .actualizacion {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-suave);
+    margin-bottom: var(--space-8);
+  }
+</style>

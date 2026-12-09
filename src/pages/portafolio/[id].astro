@@ -1,0 +1,299 @@
+---
+import DisenoBase from "../../diseños/DisenoBase.astro";
+import EncabezadoPagina from "../../componentes/EncabezadoPagina.astro";
+import Boton from "../../componentes/Boton.astro";
+import MiniaturaCaso from "../../componentes/MiniaturaCaso.astro";
+import TarjetaCaso from "../../componentes/TarjetaCaso.astro";
+import SeccionCta from "../../componentes/SeccionCta.astro";
+import { casos, obtenerCaso, type CategoriaCaso } from "../../datos/portafolio";
+
+const servicioPorCategoria: Record<CategoriaCaso, string> = {
+  Sistemas: "mini-erp",
+  Automatización: "automatizacion",
+  Web: "paginas-web",
+  Apps: "apps",
+};
+
+export function getStaticPaths() {
+  return casos.map((caso) => ({
+    params: { id: caso.id },
+  }));
+}
+
+const { id } = Astro.params;
+// getStaticPaths garantiza que el id corresponde a un caso existente.
+const caso = obtenerCaso(id ?? "")!;
+const otrosCasos = casos.filter((item) => item.id !== caso.id).slice(0, 3);
+---
+
+<DisenoBase
+  titulo={caso.titulo}
+  descripcion={caso.resumen}
+  rutaActiva="/portafolio"
+>
+  <EncabezadoPagina
+    etiqueta={`Caso de ejemplo · ${caso.categoria}`}
+    titulo={caso.titulo}
+    intro={caso.resumen}
+    migas={[
+      { etiqueta: "Inicio", href: "/" },
+      { etiqueta: "Portafolio", href: "/portafolio" },
+      { etiqueta: caso.titulo },
+    ]}
+  >
+    <Boton href="/contacto">Quiero algo similar</Boton>
+    <Boton href="/portafolio" variante="secundario">Ver otros casos</Boton>
+  </EncabezadoPagina>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <figure class="portada-caso" data-revelar>
+        <MiniaturaCaso variante={caso.variante} titulo={caso.titulo} />
+        <figcaption>
+          Ilustración de referencia. No corresponde a una captura de un sistema
+          real.
+        </figcaption>
+      </figure>
+
+      <div class="rejilla-caso">
+        <div class="cuerpo-caso">
+          <div class="bloque-texto" data-revelar>
+            <p class="etiqueta-bloque">El problema</p>
+            <p>{caso.problema}</p>
+          </div>
+
+          <div class="bloque-texto" data-revelar>
+            <p class="etiqueta-bloque">La solución</p>
+            <p>{caso.solucion}</p>
+          </div>
+
+          <div class="bloque-texto" data-revelar>
+            <p class="etiqueta-bloque">Cómo se construyó</p>
+            <ul class="lista-marcas">
+              {caso.construccion.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+
+          <div class="bloque-resultado" data-revelar>
+            <p class="etiqueta-bloque">Resultado</p>
+            <p class="texto-resultado">{caso.resultado}</p>
+          </div>
+        </div>
+
+        <aside class="ficha-caso" data-revelar>
+          <div class="ficha-seccion">
+            <p class="ficha-etiqueta">Tipo de negocio</p>
+            <p class="ficha-valor">{caso.tipoNegocio}</p>
+          </div>
+          <div class="ficha-seccion">
+            <p class="ficha-etiqueta">Categoría</p>
+            <p class="ficha-valor">{caso.categoria}</p>
+          </div>
+          <div class="ficha-seccion">
+            <p class="ficha-etiqueta">Tecnologías</p>
+            <ul class="chips">
+              {
+                caso.stack.map((tecnologia) => (
+                  <li class="chip">{tecnologia}</li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="nota-ejemplo">
+            <p>
+              Este caso es un ejemplo ilustrativo. Los datos, clientes y
+              resultados de un proyecto real se definen con cada negocio.
+            </p>
+          </div>
+
+          <Boton
+            href={`/contacto?servicio=${servicioPorCategoria[caso.categoria]}`}
+            clase="ficha-boton"
+          >
+            Quiero algo así
+          </Boton>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion-suave">
+    <div class="contenedor">
+      <div class="encabezado-seccion" data-revelar>
+        <div>
+          <p class="etiqueta-seccion">Otros casos</p>
+          <h2 class="titulo-seccion">Sigue explorando</h2>
+        </div>
+        <a class="enlace-flecha" href="/portafolio">
+          Ver todos los casos
+          <svg
+            viewBox="0 0 20 20"
+            width="16"
+            height="16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M4 10h11M11 5.5 15.5 10 11 14.5"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </div>
+
+      <div class="rejilla-otros">
+        {otrosCasos.map((otro, i) => <TarjetaCaso caso={otro} indice={i} />)}
+      </div>
+    </div>
+  </section>
+
+  <SeccionCta />
+</DisenoBase>
+
+<style>
+  .portada-caso {
+    margin-bottom: var(--space-12);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--surface-2);
+  }
+
+  .portada-caso :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .portada-caso figcaption {
+    padding: var(--space-3) var(--space-5);
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem;
+    color: var(--text-suave);
+    background: var(--surface);
+  }
+
+  .rejilla-caso {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.6fr);
+    gap: var(--space-12);
+    align-items: start;
+  }
+
+  .cuerpo-caso {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .bloque-texto p {
+    color: var(--text-muted);
+    font-size: 1.02rem;
+    max-width: 68ch;
+  }
+
+  .etiqueta-bloque {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: var(--space-3);
+  }
+
+  .bloque-resultado {
+    padding: var(--space-6);
+    border: 1px solid var(--primary-borde);
+    border-radius: var(--radius-md);
+    background: var(--primary-soft);
+  }
+
+  .texto-resultado {
+    font-family: var(--font-display);
+    font-size: clamp(1.12rem, 1.8vw, 1.32rem);
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    max-width: 46ch;
+  }
+
+  .ficha-caso {
+    position: sticky;
+    top: 104px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding: var(--space-6);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface-2);
+  }
+
+  .ficha-seccion {
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ficha-seccion:last-of-type {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .ficha-etiqueta {
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-suave);
+    margin-bottom: var(--space-2);
+  }
+
+  .ficha-valor {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .nota-ejemplo {
+    padding: var(--space-4);
+    border: 1px dashed var(--border-fuerte);
+    border-radius: var(--radius-sm);
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    background: var(--surface);
+  }
+
+  .ficha-boton {
+    width: 100%;
+  }
+
+  .rejilla-otros {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  @media (max-width: 1000px) {
+    .rejilla-caso {
+      grid-template-columns: 1fr;
+    }
+
+    .ficha-caso {
+      position: static;
+    }
+
+    .rejilla-otros {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .rejilla-otros {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,584 @@
+---
+interface Props {
+  variante: "tablero" | "inventario" | "flujo" | "web" | "movil" | "catalogo";
+  titulo: string;
+}
+
+const { variante, titulo } = Astro.props;
+---
+
+<svg
+  class="miniatura"
+  viewBox="0 0 640 400"
+  role="img"
+  aria-label={`Vista ilustrativa del proyecto: ${titulo}`}
+>
+  <title>{titulo}</title>
+  <defs>
+    <linearGradient id={`fondo-${variante}`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f1f6f5"></stop>
+      <stop offset="1" stop-color="#e4eeec"></stop>
+    </linearGradient>
+    <linearGradient id={`acento-${variante}`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f6f6c"></stop>
+      <stop offset="1" stop-color="#164a47"></stop>
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="400" fill={`url(#fondo-${variante})`}></rect>
+  <circle cx="588" cy="52" r="92" fill="#d9e9e7" opacity="0.7"></circle>
+  <circle cx="54" cy="356" r="70" fill="#d9e9e7" opacity="0.55"></circle>
+
+  {
+    variante === "tablero" && (
+      <>
+        <rect
+          x="34"
+          y="34"
+          width="572"
+          height="332"
+          rx="18"
+          fill="#ffffff"
+          stroke="#dce6e4"
+        />
+        <path
+          d="M52 34h80v332H52a18 18 0 0 1-18-18V52a18 18 0 0 1 18-18Z"
+          fill={`url(#acento-${variante})`}
+        />
+        <circle cx="64" cy="60" r="7" fill="#8fd6cf" />
+        <rect
+          x="58"
+          y="92"
+          width="52"
+          height="7"
+          rx="3.5"
+          fill="#ffffff"
+          opacity="0.85"
+        />
+        <rect
+          x="58"
+          y="112"
+          width="38"
+          height="6"
+          rx="3"
+          fill="#ffffff"
+          opacity="0.45"
+        />
+        <rect
+          x="58"
+          y="140"
+          width="56"
+          height="24"
+          rx="7"
+          fill="#ffffff"
+          opacity="0.14"
+        />
+        <rect
+          x="58"
+          y="176"
+          width="44"
+          height="6"
+          rx="3"
+          fill="#ffffff"
+          opacity="0.35"
+        />
+        <rect
+          x="58"
+          y="194"
+          width="50"
+          height="6"
+          rx="3"
+          fill="#ffffff"
+          opacity="0.35"
+        />
+        <rect
+          x="58"
+          y="212"
+          width="36"
+          height="6"
+          rx="3"
+          fill="#ffffff"
+          opacity="0.35"
+        />
+        <rect x="166" y="58" width="150" height="10" rx="5" fill="#c8d7d5" />
+        <rect x="166" y="82" width="88" height="7" rx="3.5" fill="#e0e9e7" />
+        <rect
+          x="166"
+          y="112"
+          width="120"
+          height="62"
+          rx="12"
+          fill="#f3f8f7"
+          stroke="#dce6e4"
+        />
+        <rect
+          x="298"
+          y="112"
+          width="120"
+          height="62"
+          rx="12"
+          fill="#f3f8f7"
+          stroke="#dce6e4"
+        />
+        <rect
+          x="430"
+          y="112"
+          width="120"
+          height="62"
+          rx="12"
+          fill="#e8f3f2"
+          stroke="#b9dbd8"
+        />
+        <rect x="180" y="126" width="48" height="6" rx="3" fill="#a9bab8" />
+        <rect x="180" y="142" width="72" height="12" rx="6" fill="#101d1c" />
+        <rect x="312" y="126" width="42" height="6" rx="3" fill="#a9bab8" />
+        <rect x="312" y="142" width="58" height="12" rx="6" fill="#101d1c" />
+        <rect x="444" y="126" width="44" height="6" rx="3" fill="#0f6f6c" />
+        <rect x="444" y="142" width="64" height="12" rx="6" fill="#0f6f6c" />
+        <rect
+          x="166"
+          y="198"
+          width="384"
+          height="140"
+          rx="12"
+          fill="#ffffff"
+          stroke="#dce6e4"
+        />
+        <rect x="182" y="214" width="70" height="7" rx="3.5" fill="#a9bab8" />
+        <g fill="#0f6f6c">
+          <rect x="196" y="286" width="26" height="34" rx="5" opacity="0.35" />
+          <rect x="238" y="266" width="26" height="54" rx="5" opacity="0.5" />
+          <rect x="280" y="246" width="26" height="74" rx="5" opacity="0.7" />
+          <rect x="322" y="276" width="26" height="44" rx="5" opacity="0.45" />
+          <rect x="364" y="228" width="26" height="92" rx="5" />
+          <rect x="406" y="258" width="26" height="62" rx="5" opacity="0.6" />
+          <rect x="448" y="240" width="26" height="80" rx="5" opacity="0.8" />
+          <rect x="490" y="272" width="26" height="48" rx="5" opacity="0.4" />
+        </g>
+        <path d="M196 300h320" stroke="#e0e9e7" />
+      </>
+    )
+  }
+
+  {
+    variante === "inventario" && (
+      <>
+        <rect
+          x="34"
+          y="34"
+          width="572"
+          height="332"
+          rx="18"
+          fill="#ffffff"
+          stroke="#dce6e4"
+        />
+        <rect x="60" y="60" width="130" height="10" rx="5" fill="#c8d7d5" />
+        <rect x="60" y="84" width="84" height="7" rx="3.5" fill="#e0e9e7" />
+        <rect x="452" y="58" width="128" height="34" rx="10" fill="#0f6f6c" />
+        <rect x="474" y="72" width="84" height="6" rx="3" fill="#ffffff" />
+        <rect x="60" y="122" width="520" height="40" rx="8" fill="#f3f8f7" />
+        <g fill="#9fb2b0">
+          <rect x="76" y="137" width="86" height="7" rx="3.5" />
+          <rect x="238" y="137" width="58" height="7" rx="3.5" />
+          <rect x="362" y="137" width="52" height="7" rx="3.5" />
+          <rect x="484" y="137" width="60" height="7" rx="3.5" />
+        </g>
+        {[0, 1, 2, 3, 4].map((i) => (
+          <>
+            <rect
+              x="60"
+              y={174 + i * 34}
+              width="520"
+              height="1"
+              fill="#e7eeed"
+            />
+            <rect
+              x="76"
+              y={188 + i * 34}
+              width={110 - i * 8}
+              height="7"
+              rx="3.5"
+              fill="#566967"
+            />
+            <rect
+              x="238"
+              y={188 + i * 34}
+              width="42"
+              height="7"
+              rx="3.5"
+              fill="#a9bab8"
+            />
+            <rect
+              x="362"
+              y={188 + i * 34}
+              width="34"
+              height="7"
+              rx="3.5"
+              fill="#101d1c"
+            />
+            <rect
+              x="472"
+              y={182 + i * 34}
+              width="82"
+              height="20"
+              rx="10"
+              fill={i === 1 || i === 3 ? "#fbe9e7" : "#e8f3f2"}
+            />
+            <rect
+              x="486"
+              y={189 + i * 34}
+              width="54"
+              height="6"
+              rx="3"
+              fill={i === 1 || i === 3 ? "#b4574c" : "#0f6f6c"}
+            />
+          </>
+        ))}
+      </>
+    )
+  }
+
+  {
+    variante === "flujo" && (
+      <>
+        <rect
+          x="34"
+          y="34"
+          width="572"
+          height="332"
+          rx="18"
+          fill="#ffffff"
+          stroke="#dce6e4"
+        />
+        <rect x="60" y="60" width="150" height="10" rx="5" fill="#c8d7d5" />
+        <rect x="60" y="84" width="96" height="7" rx="3.5" fill="#e0e9e7" />
+        <rect
+          x="92"
+          y="142"
+          width="140"
+          height="76"
+          rx="14"
+          fill="#f3f8f7"
+          stroke="#dce6e4"
+        />
+        <rect
+          x="250"
+          y="142"
+          width="140"
+          height="76"
+          rx="14"
+          fill="#f3f8f7"
+          stroke="#dce6e4"
+        />
+        <rect
+          x="408"
+          y="142"
+          width="140"
+          height="76"
+          rx="14"
+          fill="#e8f3f2"
+          stroke="#b9dbd8"
+        />
+        <circle cx="114" cy="170" r="10" fill="#dfe9e7" />
+        <rect x="134" y="164" width="62" height="7" rx="3.5" fill="#566967" />
+        <rect x="112" y="190" width="90" height="6" rx="3" fill="#c0cecc" />
+        <circle cx="272" cy="170" r="10" fill="#dfe9e7" />
+        <rect x="292" y="164" width="58" height="7" rx="3.5" fill="#566967" />
+        <rect x="270" y="190" width="86" height="6" rx="3" fill="#c0cecc" />
+        <circle cx="430" cy="170" r="10" fill="#0f6f6c" />
+        <rect x="450" y="164" width="62" height="7" rx="3.5" fill="#0f6f6c" />
+        <rect x="428" y="190" width="86" height="6" rx="3" fill="#7fbfba" />
+        <path
+          d="M232 180h18M390 180h18"
+          stroke="#b9c9c7"
+          stroke-width="2"
+          stroke-dasharray="4 4"
+        />
+        <path
+          d="M242 175l6 5-6 5M400 175l6 5-6 5"
+          stroke="#9fb2b0"
+          stroke-width="2"
+          fill="none"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <rect
+          x="92"
+          y="254"
+          width="456"
+          height="76"
+          rx="14"
+          fill="#f8fbfa"
+          stroke="#e2ebe9"
+        />
+        <circle cx="120" cy="284" r="12" fill="#e8f3f2" />
+        <path
+          d="M114 284l4 4 7-8"
+          stroke="#0f6f6c"
+          stroke-width="2"
+          fill="none"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <rect x="144" y="274" width="170" height="7" rx="3.5" fill="#566967" />
+        <rect x="144" y="292" width="230" height="6" rx="3" fill="#c0cecc" />
+        <rect x="462" y="274" width="66" height="22" rx="11" fill="#e8f3f2" />
+        <rect x="476" y="282" width="38" height="6" rx="3" fill="#0f6f6c" />
+      </>
+    )
+  }
+
+  {
+    variante === "web" && (
+      <>
+        <rect
+          x="34"
+          y="34"
+          width="572"
+          height="332"
+          rx="18"
+          fill="#ffffff"
+          stroke="#dce6e4"
+        />
+        <rect x="34" y="34" width="572" height="42" rx="18" fill="#f3f8f7" />
+        <circle cx="62" cy="55" r="5" fill="#c8d7d5" />
+        <circle cx="80" cy="55" r="5" fill="#c8d7d5" />
+        <circle cx="98" cy="55" r="5" fill="#c8d7d5" />
+        <rect x="196" y="48" width="248" height="15" rx="7.5" fill="#e0e9e7" />
+        <rect x="66" y="104" width="250" height="16" rx="8" fill="#c8d7d5" />
+        <rect x="66" y="132" width="190" height="16" rx="8" fill="#101d1c" />
+        <rect x="66" y="172" width="230" height="7" rx="3.5" fill="#c0cecc" />
+        <rect x="66" y="190" width="204" height="7" rx="3.5" fill="#d6e2e0" />
+        <rect x="66" y="226" width="112" height="32" rx="16" fill="#0f6f6c" />
+        <rect x="86" y="239" width="72" height="6" rx="3" fill="#ffffff" />
+        <rect
+          x="368"
+          y="98"
+          width="204"
+          height="160"
+          rx="14"
+          fill="#e8f3f2"
+          stroke="#b9dbd8"
+        />
+        <rect
+          x="386"
+          y="116"
+          width="168"
+          height="86"
+          rx="10"
+          fill="#ffffff"
+          opacity="0.7"
+        />
+        <circle cx="470" cy="159" r="23" fill="#0f6f6c" opacity="0.25" />
+        <rect x="386" y="216" width="110" height="7" rx="3.5" fill="#0f6f6c" />
+        <rect x="386" y="232" width="80" height="6" rx="3" fill="#7fbfba" />
+        <rect
+          x="66"
+          y="292"
+          width="152"
+          height="46"
+          rx="12"
+          fill="#f3f8f7"
+          stroke="#dce6e4"
+        />
+        <rect
+          x="230"
+          y="292"
+          width="152"
+          height="46"
+          rx="12"
+          fill="#f3f8f7"
+          stroke="#dce6e4"
+        />
+        <rect
+          x="394"
+          y="292"
+          width="152"
+          height="46"
+          rx="12"
+          fill="#f3f8f7"
+          stroke="#dce6e4"
+        />
+      </>
+    )
+  }
+
+  {
+    variante === "movil" && (
+      <>
+        <rect
+          x="34"
+          y="34"
+          width="572"
+          height="332"
+          rx="18"
+          fill="#ffffff"
+          stroke="#dce6e4"
+        />
+        <rect x="58" y="58" width="160" height="10" rx="5" fill="#c8d7d5" />
+        <rect x="58" y="82" width="104" height="7" rx="3.5" fill="#e0e9e7" />
+        <rect
+          x="58"
+          y="120"
+          width="252"
+          height="218"
+          rx="16"
+          fill="#f3f8f7"
+          stroke="#dce6e4"
+        />
+        <rect
+          x="84"
+          y="142"
+          width="200"
+          height="52"
+          rx="10"
+          fill="#ffffff"
+          stroke="#e0e9e7"
+        />
+        <circle cx="108" cy="168" r="12" fill="#e8f3f2" />
+        <rect x="130" y="158" width="94" height="7" rx="3.5" fill="#566967" />
+        <rect x="130" y="174" width="70" height="6" rx="3" fill="#c0cecc" />
+        <rect
+          x="84"
+          y="206"
+          width="200"
+          height="52"
+          rx="10"
+          fill="#ffffff"
+          stroke="#e0e9e7"
+        />
+        <circle cx="108" cy="232" r="12" fill="#e8f3f2" />
+        <rect x="130" y="222" width="82" height="7" rx="3.5" fill="#566967" />
+        <rect x="130" y="238" width="62" height="6" rx="3" fill="#c0cecc" />
+        <rect
+          x="84"
+          y="270"
+          width="200"
+          height="52"
+          rx="10"
+          fill="#ffffff"
+          stroke="#e0e9e7"
+        />
+        <circle cx="108" cy="296" r="12" fill="#e8f3f2" />
+        <rect x="130" y="286" width="100" height="7" rx="3.5" fill="#566967" />
+        <rect x="130" y="302" width="56" height="6" rx="3" fill="#c0cecc" />
+        <rect x="352" y="74" width="170" height="300" rx="26" fill="#102a28" />
+        <rect x="364" y="88" width="146" height="272" rx="18" fill="#ffffff" />
+        <rect x="414" y="96" width="46" height="7" rx="3.5" fill="#c8d7d5" />
+        <rect x="380" y="122" width="114" height="14" rx="7" fill="#101d1c" />
+        <rect x="380" y="148" width="90" height="6" rx="3" fill="#c0cecc" />
+        <rect x="380" y="180" width="114" height="46" rx="10" fill="#e8f3f2" />
+        <rect x="394" y="192" width="64" height="7" rx="3.5" fill="#0f6f6c" />
+        <rect x="394" y="208" width="44" height="6" rx="3" fill="#7fbfba" />
+        <rect
+          x="380"
+          y="238"
+          width="114"
+          height="46"
+          rx="10"
+          fill="#f3f8f7"
+          stroke="#e0e9e7"
+        />
+        <rect x="394" y="250" width="58" height="7" rx="3.5" fill="#566967" />
+        <rect x="394" y="266" width="40" height="6" rx="3" fill="#c0cecc" />
+        <rect x="380" y="296" width="114" height="34" rx="17" fill="#0f6f6c" />
+        <rect x="414" y="309" width="46" height="7" rx="3.5" fill="#ffffff" />
+      </>
+    )
+  }
+
+  {
+    variante === "catalogo" && (
+      <>
+        <rect
+          x="34"
+          y="34"
+          width="572"
+          height="332"
+          rx="18"
+          fill="#ffffff"
+          stroke="#dce6e4"
+        />
+        <rect x="60" y="60" width="130" height="10" rx="5" fill="#c8d7d5" />
+        <rect x="60" y="84" width="180" height="7" rx="3.5" fill="#e0e9e7" />
+        <rect
+          x="382"
+          y="58"
+          width="198"
+          height="34"
+          rx="17"
+          fill="#f3f8f7"
+          stroke="#dce6e4"
+        />
+        <rect x="400" y="72" width="70" height="6" rx="3" fill="#a9bab8" />
+        {[0, 1, 2, 3, 4, 5].map((i) => {
+          const col = i % 3;
+          const fila = Math.floor(i / 3);
+          const x = 60 + col * 176;
+          const y = 120 + fila * 118;
+          return (
+            <>
+              <rect
+                x={x}
+                y={y}
+                width="152"
+                height="102"
+                rx="12"
+                fill="#f8fbfa"
+                stroke="#dfe9e7"
+              />
+              <rect
+                x={x + 12}
+                y={y + 12}
+                width="128"
+                height="42"
+                rx="8"
+                fill="#e8f3f2"
+              />
+              <circle
+                cx={x + 76}
+                cy={y + 33}
+                r="13"
+                fill="#0f6f6c"
+                opacity="0.22"
+              />
+              <rect
+                x={x + 12}
+                y={y + 64}
+                width="82"
+                height="7"
+                rx="3.5"
+                fill="#566967"
+              />
+              <rect
+                x={x + 12}
+                y={y + 80}
+                width="48"
+                height="8"
+                rx="4"
+                fill="#0f6f6c"
+              />
+              <rect
+                x={x + 108}
+                y={y + 76}
+                width="32"
+                height="16"
+                rx="8"
+                fill="#0f6f6c"
+              />
+            </>
+          );
+        })}
+      </>
+    )
+  }
+</svg>
+
+<style>
+  .miniatura {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+  }
+</style>

@@ -1,148 +1,173 @@
 ---
+import IconoServicio from "./IconoServicio.astro";
 import type { Servicio } from "../datos/servicios";
 
 interface Props {
   servicio: Servicio;
+  indice: number;
+  detallada?: boolean;
 }
 
-const { servicio } = Astro.props;
+const { servicio, indice, detallada = false } = Astro.props;
+const href = `/servicios/${servicio.id}`;
 ---
 
-<article class:list={["tarjeta-servicio", { destacada: servicio.destacado }]}>
-  <div class="cabecera-tarjeta">
-    <p class="tipo-servicio">
-      {servicio.destacado ? "Servicio principal" : "Servicio"}
-    </p>
-    <h3 class="nombre-servicio">{servicio.nombre}</h3>
-    <p class="resumen-servicio">{servicio.resumen}</p>
+<article class:list={["servicio", { detallada }]}>
+  <div class="servicio-cabecera">
+    <IconoServicio id={servicio.id} />
+    <span class="servicio-numero" aria-hidden="true">
+      {String(indice + 1).padStart(2, "0")}
+    </span>
   </div>
 
-  <div class="bloque">
-    <p class="etiqueta-bloque">Para quién es</p>
-    <p class="texto-bloque">{servicio.paraQuien}</p>
-  </div>
+  <h3 class="servicio-nombre">
+    <a href={href}>{servicio.nombre}</a>
+  </h3>
+  <p class="servicio-resumen">{servicio.resumen}</p>
 
-  <div class="bloque">
-    <p class="etiqueta-bloque">Qué incluye</p>
-    <ul class="lista-incluye">
-      {
-        servicio.incluye.map((item) => (
-          <li class="item-incluye">
-            <span class="marca-item" aria-hidden="true">
-              <svg viewBox="0 0 16 16" width="14" height="14" fill="none">
-                <path
-                  d="M3 8.5 6.2 11.5 13 4.5"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </span>
-            <span>{item}</span>
-          </li>
-        ))
-      }
-    </ul>
-  </div>
+  {
+    detallada && (
+      <>
+        <div class="servicio-bloque">
+          <p class="servicio-etiqueta">Para quién es</p>
+          <p class="servicio-para">{servicio.paraQuien}</p>
+        </div>
+        <ul class="lista-marcas servicio-lista">
+          {servicio.incluye.slice(0, 3).map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </>
+    )
+  }
 
-  <p class="resultado">
-    <span class="resultado-etiqueta">Resultado:</span>
-    {servicio.resultado}
-  </p>
+  <ul class="chips servicio-chips">
+    {servicio.etiquetas.map((etiqueta) => <li class="chip">{etiqueta}</li>)}
+  </ul>
+
+  <a class="enlace-flecha servicio-enlace" href={href}>
+    Ver servicio
+    <svg
+      viewBox="0 0 20 20"
+      width="16"
+      height="16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M4 10h11M11 5.5 15.5 10 11 14.5"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+    </svg>
+  </a>
 </article>
 
 <style>
-  .tarjeta-servicio {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: var(--space-8);
+  .servicio {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: var(--space-6);
     height: 100%;
+    padding: var(--space-6);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    transition:
+      border-color var(--dur-media) ease,
+      box-shadow var(--dur-media) ease,
+      transform var(--dur-media) var(--ease-salida);
   }
 
-  .tarjeta-servicio.destacada {
-    border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
-    background: linear-gradient(
-      180deg,
-      var(--primary-soft) 0%,
-      var(--surface) 38%
-    );
+  .servicio:hover {
+    border-color: var(--primary-borde);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-4px);
   }
 
-  .tipo-servicio {
-    font-size: 0.8rem;
+  .servicio-cabecera {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+
+  .servicio-numero {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    color: var(--primary);
-    margin-bottom: var(--space-3);
+    letter-spacing: 0.1em;
+    color: var(--text-suave);
+    padding-top: 4px;
   }
 
-  .nombre-servicio {
+  .servicio-nombre {
     font-family: var(--font-display);
-    font-size: 1.45rem;
+    font-size: 1.35rem;
     line-height: 1.2;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
+    color: var(--text);
     margin-bottom: var(--space-3);
-    color: var(--text);
+    max-width: 18ch;
   }
 
-  .resumen-servicio {
+  .servicio-nombre a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .servicio-nombre a:hover {
+    color: var(--primary);
+  }
+
+  .servicio-resumen {
     color: var(--text-muted);
-    max-width: 60ch;
+    font-size: 0.96rem;
+    margin-bottom: var(--space-5);
   }
 
-  .etiqueta-bloque {
-    font-size: 0.82rem;
+  .servicio-bloque {
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border);
+    margin-bottom: var(--space-5);
+  }
+
+  .servicio-etiqueta {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
     font-weight: 600;
-    color: var(--text);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--primary);
     margin-bottom: var(--space-2);
   }
 
-  .texto-bloque {
+  .servicio-para {
     color: var(--text-muted);
-    font-size: 0.96rem;
+    font-size: 0.92rem;
   }
 
-  .lista-incluye {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
+  .servicio-lista {
+    margin-bottom: var(--space-5);
   }
 
-  .item-incluye {
-    display: flex;
-    gap: var(--space-3);
-    align-items: flex-start;
-    color: var(--text-muted);
-    font-size: 0.95rem;
+  .servicio-lista li {
+    font-size: 0.9rem;
   }
 
-  .marca-item {
-    flex-shrink: 0;
-    width: 22px;
-    height: 22px;
-    display: grid;
-    place-items: center;
-    color: var(--primary);
-    background: var(--primary-soft);
-    border-radius: 999px;
-    margin-top: 1px;
-  }
-
-  .resultado {
+  .servicio-chips {
     margin-top: auto;
+    margin-bottom: var(--space-5);
+  }
+
+  .detallada .servicio-chips {
+    margin-top: 0;
+  }
+
+  .servicio-enlace {
     padding-top: var(--space-4);
     border-top: 1px solid var(--border);
-    color: var(--text-muted);
-    font-size: 0.95rem;
-  }
-
-  .resultado-etiqueta {
-    color: var(--text);
-    font-weight: 600;
   }
 </style>

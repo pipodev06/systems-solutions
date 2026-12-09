@@ -1,0 +1,366 @@
+---
+import DisenoBase from "../../diseños/DisenoBase.astro";
+import EncabezadoPagina from "../../componentes/EncabezadoPagina.astro";
+import Boton from "../../componentes/Boton.astro";
+import IconoServicio from "../../componentes/IconoServicio.astro";
+import ProcesoPasos from "../../componentes/ProcesoPasos.astro";
+import PreguntaFrecuente from "../../componentes/PreguntaFrecuente.astro";
+import SeccionCta from "../../componentes/SeccionCta.astro";
+import { servicios, obtenerServicio } from "../../datos/servicios";
+import { preguntas } from "../../datos/preguntas";
+
+export function getStaticPaths() {
+  return servicios.map((servicio) => ({
+    params: { id: servicio.id },
+  }));
+}
+
+const { id } = Astro.params;
+// getStaticPaths garantiza que el id corresponde a un servicio existente.
+const servicio = obtenerServicio(id ?? "")!;
+
+const otrosServicios = servicios.filter((item) => item.id !== servicio.id);
+const preguntasServicio = preguntas.slice(0, 4);
+const indice = servicios.findIndex((item) => item.id === servicio.id);
+---
+
+<DisenoBase
+  titulo={servicio.nombre}
+  descripcion={servicio.resumen}
+  rutaActiva="/servicios"
+>
+  <EncabezadoPagina
+    etiqueta={`Servicio ${String(indice + 1).padStart(2, "0")}`}
+    titulo={servicio.nombre}
+    intro={servicio.resumen}
+    migas={[
+      { etiqueta: "Inicio", href: "/" },
+      { etiqueta: "Servicios", href: "/servicios" },
+      { etiqueta: servicio.nombre },
+    ]}
+  >
+    <Boton href={`/contacto?servicio=${servicio.id}`}
+      >Cotizar este servicio</Boton
+    >
+    <Boton href="/servicios" variante="secundario">Ver otros servicios</Boton>
+  </EncabezadoPagina>
+
+  <section class="seccion">
+    <div class="contenedor rejilla-detalle">
+      <div class="detalle-principal">
+        <div class="bloque" data-revelar>
+          <div class="bloque-icono">
+            <IconoServicio id={servicio.id} tamano={26} />
+          </div>
+          <div>
+            <p class="bloque-etiqueta">Para quién es</p>
+            <p class="bloque-texto">{servicio.paraQuien}</p>
+          </div>
+        </div>
+
+        <div class="bloque-lista" data-revelar>
+          <h2 class="bloque-titulo">Qué incluye</h2>
+          <ul class="lista-marcas">
+            {servicio.incluye.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+
+        <div class="resultado" data-revelar>
+          <p class="resultado-etiqueta">Resultado esperado</p>
+          <p class="resultado-texto">{servicio.resultado}</p>
+        </div>
+
+        <div class="bloque-lista" data-revelar>
+          <h2 class="bloque-titulo">Tecnologías y enfoque</h2>
+          <ul class="chips">
+            {
+              servicio.etiquetas.map((etiqueta) => (
+                <li class="chip">{etiqueta}</li>
+              ))
+            }
+          </ul>
+          <p class="bloque-nota">
+            Elegimos las herramientas según el proyecto. No imponemos una
+            tecnología: buscamos la que mejor se adapte a tu operación, tu
+            presupuesto y lo que ya usas.
+          </p>
+        </div>
+      </div>
+
+      <aside class="detalle-lateral" data-revelar>
+        <div class="tarjeta-lateral">
+          <p class="lateral-etiqueta">Siguiente paso</p>
+          <p class="lateral-titulo">Cuéntanos cómo trabajas hoy</p>
+          <p class="lateral-texto">
+            Con una descripción breve de tu operación podemos decirte si este
+            servicio es el adecuado y por dónde conviene empezar.
+          </p>
+          <Boton
+            href={`/contacto?servicio=${servicio.id}`}
+            clase="lateral-boton"
+          >
+            Enviar consulta
+          </Boton>
+        </div>
+
+        <div class="tarjeta-lateral tarjeta-simple">
+          <p class="lateral-etiqueta">Otros servicios</p>
+          <ul class="lista-otros">
+            {
+              otrosServicios.map((item) => (
+                <li>
+                  <a href={`/servicios/${item.id}`}>
+                    <span>{item.nombre}</span>
+                    <svg
+                      viewBox="0 0 20 20"
+                      width="15"
+                      height="15"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M4 10h11M11 5.5 15.5 10 11 14.5"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <ProcesoPasos fondo />
+
+  <section class="seccion">
+    <div class="contenedor rejilla-preguntas">
+      <div data-revelar>
+        <p class="etiqueta-seccion">Preguntas frecuentes</p>
+        <h2 class="titulo-seccion">Antes de empezar</h2>
+        <p class="intro-seccion intro-preguntas">
+          Las dudas más comunes sobre tiempos, alcance y soporte.
+        </p>
+      </div>
+      <div class="lista-preguntas">
+        {
+          preguntasServicio.map((item, i) => (
+            <div data-revelar style={`--retraso: ${i}`}>
+              <PreguntaFrecuente
+                pregunta={item.pregunta}
+                respuesta={item.respuesta}
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <SeccionCta
+    titulo={`¿Necesitas ${servicio.nombre.toLowerCase()}?`}
+    texto="Escríbenos con lo que tienes en mente. Te respondemos con una propuesta inicial y sin compromiso."
+  />
+</DisenoBase>
+
+<style>
+  .rejilla-detalle {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(300px, 0.7fr);
+    gap: var(--space-12);
+    align-items: start;
+  }
+
+  .detalle-principal {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .bloque {
+    display: flex;
+    gap: var(--space-5);
+    padding: var(--space-6);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+
+  .bloque-icono {
+    flex-shrink: 0;
+  }
+
+  .bloque-etiqueta,
+  .resultado-etiqueta {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: var(--space-2);
+  }
+
+  .bloque-texto {
+    color: var(--text-muted);
+    font-size: 1rem;
+  }
+
+  .bloque-titulo {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: var(--space-4);
+  }
+
+  .bloque-nota {
+    margin-top: var(--space-5);
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    max-width: 64ch;
+  }
+
+  .resultado {
+    padding: var(--space-6);
+    border: 1px solid var(--primary-borde);
+    border-radius: var(--radius-md);
+    background: var(--primary-soft);
+  }
+
+  .resultado-texto {
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 2vw, 1.45rem);
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    max-width: 40ch;
+  }
+
+  .detalle-lateral {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    position: sticky;
+    top: 104px;
+  }
+
+  .tarjeta-lateral {
+    padding: var(--space-6);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--oscuro);
+    color: var(--oscuro-texto);
+  }
+
+  .tarjeta-simple {
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .lateral-etiqueta {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #7fd0ca;
+    margin-bottom: var(--space-3);
+  }
+
+  .tarjeta-simple .lateral-etiqueta {
+    color: var(--text-suave);
+  }
+
+  .lateral-titulo {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: var(--space-3);
+  }
+
+  .lateral-texto {
+    font-size: 0.92rem;
+    color: var(--oscuro-muted);
+    margin-bottom: var(--space-5);
+  }
+
+  .lateral-boton {
+    width: 100%;
+  }
+
+  .lista-otros {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lista-otros a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.94rem;
+    font-weight: 500;
+  }
+
+  .lista-otros li:first-child a {
+    padding-top: 0;
+  }
+
+  .lista-otros li:last-child a {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .lista-otros a svg {
+    color: var(--text-suave);
+    transition: transform var(--dur-media) var(--ease-salida);
+  }
+
+  .lista-otros a:hover {
+    color: var(--primary);
+  }
+
+  .lista-otros a:hover svg {
+    transform: translateX(3px);
+    color: var(--primary);
+  }
+
+  .rejilla-preguntas {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--space-16);
+    align-items: start;
+  }
+
+  .intro-preguntas {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 1000px) {
+    .rejilla-detalle {
+      grid-template-columns: 1fr;
+    }
+
+    .detalle-lateral {
+      position: static;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .rejilla-preguntas {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+    }
+  }
+</style>

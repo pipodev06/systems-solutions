@@ -1,0 +1,137 @@
+---
+import Boton from "./Boton.astro";
+import { sitio } from "../datos/sitio";
+import { enlaceWhatsapp } from "../lib/enlaces";
+
+interface Props {
+  etiqueta?: string;
+  titulo?: string;
+  texto?: string;
+}
+
+const {
+  etiqueta = "Siguiente paso",
+  titulo = "Cuéntanos qué necesitas ordenar",
+  texto = "Describe tu operación y te responderemos con una propuesta clara: qué conviene hacer, por dónde empezar y cuánto tomaría.",
+} = Astro.props;
+---
+
+<section class="cta">
+  <div class="contenedor cta-caja">
+    <div class="cta-contenido">
+      <p class="etiqueta-cta">{etiqueta}</p>
+      <h2 class="titulo-cta">{titulo}</h2>
+      <p class="texto-cta">{texto}</p>
+    </div>
+    <div class="cta-acciones">
+      <Boton href="/contacto" variante="claro">Enviar mi consulta</Boton>
+      <Boton href={enlaceWhatsapp()} variante="fantasma" externo>
+        Escribir por WhatsApp
+      </Boton>
+      <p class="nota-cta">
+        Respuesta directa de {sitio.nombre}. Sin compromiso.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    position: relative;
+    padding-block: clamp(4rem, 7vw, 6.5rem);
+    background: var(--oscuro);
+    color: var(--oscuro-texto);
+    overflow: clip;
+  }
+
+  .cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        ellipse 46% 70% at 88% 10%,
+        color-mix(in srgb, var(--primary) 42%, transparent),
+        transparent 70%
+      ),
+      linear-gradient(to right, var(--oscuro-borde) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--oscuro-borde) 1px, transparent 1px);
+    background-size:
+      auto,
+      68px 68px,
+      68px 68px;
+    opacity: 0.45;
+    mask-image: radial-gradient(
+      ellipse 70% 90% at 70% 40%,
+      #000 20%,
+      transparent 78%
+    );
+  }
+
+  .cta-caja {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+    gap: var(--space-12);
+    align-items: center;
+  }
+
+  .etiqueta-cta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #7fd0ca;
+    margin-bottom: var(--space-4);
+  }
+
+  .titulo-cta {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.8vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.04em;
+    color: var(--oscuro-texto);
+    max-width: 18ch;
+    margin-bottom: var(--space-4);
+    text-wrap: balance;
+  }
+
+  .texto-cta {
+    color: var(--oscuro-muted);
+    font-size: 1.02rem;
+    max-width: 58ch;
+  }
+
+  .cta-acciones {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .nota-cta {
+    font-size: 0.8rem;
+    color: var(--oscuro-muted);
+    margin-top: var(--space-2);
+  }
+
+  @media (max-width: 860px) {
+    .cta-caja {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+    }
+
+    .cta-acciones {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nota-cta {
+      width: 100%;
+    }
+  }
+</style>

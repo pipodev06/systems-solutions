@@ -1,0 +1,126 @@
+---
+import DisenoBase from "../diseños/DisenoBase.astro";
+import EncabezadoPagina from "../componentes/EncabezadoPagina.astro";
+import { sitio } from "../datos/sitio";
+
+const descripcion =
+  "Términos y condiciones de uso del sitio de Systems Solutions y de los servicios ofrecidos.";
+---
+
+<DisenoBase
+  titulo="Términos y condiciones"
+  descripcion={descripcion}
+  rutaActiva="/terminos"
+>
+  <EncabezadoPagina
+    etiqueta="Legal"
+    titulo="Términos y condiciones"
+    intro="Estas condiciones describen el uso de este sitio y los criterios generales bajo los cuales se ofrecen nuestros servicios. Cada proyecto se formaliza con una propuesta específica."
+    migas={[{ etiqueta: "Inicio", href: "/" }, { etiqueta: "Términos" }]}
+  />
+
+  <section class="seccion">
+    <div class="contenedor">
+      <div class="prosa">
+        <p class="actualizacion">Última actualización: diciembre de 2026.</p>
+
+        <h2>1. Uso del sitio</h2>
+        <p>
+          Este sitio pertenece a <strong>{sitio.nombre}</strong> y tiene fines informativos:
+          presentar nuestros servicios y facilitar el contacto con personas interesadas.
+          Al navegar por él aceptas estos términos.
+        </p>
+        <p>
+          Te comprometes a usar el sitio de forma lícita, sin intentar afectar
+          su funcionamiento, alterar su contenido o acceder a información que no
+          te corresponde.
+        </p>
+
+        <h2>2. Información publicada</h2>
+        <p>
+          El contenido del sitio se ofrece como referencia general. Los casos de
+          portafolio son ejemplos ilustrativos y no representan clientes reales,
+          salvo que se indique expresamente lo contrario.
+        </p>
+        <p>
+          La información de servicios, alcances y tiempos puede variar según el
+          proyecto. La versión definitiva es la que se detalla en la propuesta
+          enviada a cada cliente.
+        </p>
+
+        <h2>3. Propiedad intelectual</h2>
+        <p>
+          Los textos, marcas, gráficos y elementos de diseño de este sitio
+          pertenecen a {sitio.nombre} o se usan con autorización. No puedes reproducirlos
+          con fines comerciales sin nuestro consentimiento previo por escrito.
+        </p>
+        <p>
+          El software desarrollado para un cliente se rige por lo acordado en la
+          propuesta o contrato correspondiente.
+        </p>
+
+        <h2>4. Consultas y cotizaciones</h2>
+        <p>
+          Enviar una consulta a través del sitio no crea una relación
+          contractual ni obliga a ninguna de las partes. Las cotizaciones son
+          estimaciones basadas en la información que proporcionas y se confirman
+          tras revisar el alcance.
+        </p>
+
+        <h2>5. Servicios y entregas</h2>
+        <p>
+          El alcance, los plazos, el costo y las condiciones de soporte de cada
+          servicio se definen por escrito antes de iniciar. Cualquier cambio
+          posterior se coordina entre las partes.
+        </p>
+        <p>
+          Los plazos son estimados y pueden ajustarse por causas ajenas a
+          nuestro control, como demoras en la entrega de información o cambios
+          solicitados durante el desarrollo.
+        </p>
+
+        <h2>6. Responsabilidad</h2>
+        <p>
+          Trabajamos para que la información del sitio sea correcta y esté
+          actualizada, pero no garantizamos que esté libre de errores o
+          interrupciones. El uso del sitio es responsabilidad de quien lo
+          visita.
+        </p>
+        <p>
+          No respondemos por daños derivados del uso de enlaces externos o de
+          servicios de terceros a los que se acceda desde este sitio.
+        </p>
+
+        <h2>7. Enlaces externos</h2>
+        <p>
+          El sitio puede incluir enlaces a plataformas como WhatsApp u otros
+          servicios. No controlamos su contenido ni sus políticas y te
+          recomendamos revisarlas antes de usarlas.
+        </p>
+
+        <h2>8. Cambios en los términos</h2>
+        <p>
+          Podemos actualizar estos términos para reflejar cambios en el sitio o
+          en nuestros servicios. La versión vigente será siempre la publicada en
+          esta página.
+        </p>
+
+        <h2>9. Contacto</h2>
+        <p>
+          Si tienes dudas sobre estas condiciones, escríbenos a
+          <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a> o mediante nuestro
+          <a href="/contacto">formulario de contacto</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</DisenoBase>
+
+<style>
+  .actualizacion {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-suave);
+    margin-bottom: var(--space-8);
+  }
+</style>

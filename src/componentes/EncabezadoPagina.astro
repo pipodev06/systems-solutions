@@ -1,0 +1,166 @@
+---
+interface Miga {
+  etiqueta: string;
+  href?: string;
+}
+
+interface Props {
+  etiqueta?: string;
+  titulo: string;
+  intro?: string;
+  migas?: Miga[];
+}
+
+const { etiqueta, titulo, intro, migas = [] } = Astro.props;
+const tieneLateral = Astro.slots.has("lateral");
+---
+
+<section class="cabecera-pagina">
+  <div class="contenedor">
+    {
+      migas.length > 0 && (
+        <nav class="migas" aria-label="Ruta de navegación">
+          <ol>
+            {migas.map((miga, i) => (
+              <li>
+                {miga.href ? (
+                  <a href={miga.href}>{miga.etiqueta}</a>
+                ) : (
+                  <span aria-current="page">{miga.etiqueta}</span>
+                )}
+                {i < migas.length - 1 && (
+                  <span class="separador" aria-hidden="true">
+                    /
+                  </span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+
+    <div class:list={["rejilla-cabecera", { "con-lateral": tieneLateral }]}>
+      <div class="principal">
+        {etiqueta && <p class="etiqueta-seccion">{etiqueta}</p>}
+        <h1 class="titulo-pagina">{titulo}</h1>
+        {intro && <p class="intro-pagina">{intro}</p>}
+        <div class="acciones-pagina">
+          <slot />
+        </div>
+      </div>
+
+      {
+        tieneLateral && (
+          <aside class="lateral-pagina">
+            <slot name="lateral" />
+          </aside>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .cabecera-pagina {
+    position: relative;
+    padding-top: clamp(2.5rem, 5vw, 4.5rem);
+    padding-bottom: clamp(3rem, 6vw, 5.5rem);
+    border-bottom: 1px solid var(--border);
+    background:
+      radial-gradient(
+        ellipse 52% 60% at 92% 8%,
+        var(--primary-soft),
+        transparent 68%
+      ),
+      var(--bg);
+    overflow: clip;
+  }
+
+  .migas {
+    margin-bottom: var(--space-10);
+  }
+
+  .migas ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .migas li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .migas a {
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  .migas a:hover {
+    color: var(--primary);
+  }
+
+  .migas [aria-current="page"] {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .separador {
+    color: var(--border-fuerte);
+  }
+
+  .rejilla-cabecera {
+    display: grid;
+    gap: var(--space-10);
+    align-items: end;
+  }
+
+  .rejilla-cabecera.con-lateral {
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+  }
+
+  .titulo-pagina {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5.4vw, 4.6rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    color: var(--text);
+    max-width: 20ch;
+    margin-bottom: var(--space-6);
+    text-wrap: balance;
+  }
+
+  .intro-pagina {
+    font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+    line-height: 1.7;
+    color: var(--text-muted);
+    max-width: 64ch;
+    margin-bottom: var(--space-8);
+  }
+
+  .acciones-pagina {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+
+  .acciones-pagina:empty {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    .rejilla-cabecera.con-lateral {
+      grid-template-columns: 1fr;
+    }
+
+    .migas {
+      margin-bottom: var(--space-6);
+    }
+  }
+</style>

@@ -1,0 +1,257 @@
+---
+import DisenoBase from "../diseños/DisenoBase.astro";
+import EncabezadoPagina from "../componentes/EncabezadoPagina.astro";
+import FormularioContacto from "../componentes/FormularioContacto.astro";
+import PreguntaFrecuente from "../componentes/PreguntaFrecuente.astro";
+import { preguntas } from "../datos/preguntas";
+import { sitio } from "../datos/sitio";
+import { enlaceWhatsapp } from "../lib/enlaces";
+
+const descripcion =
+  "Escríbenos para contar tu necesidad. Respondemos con una propuesta inicial clara y sin compromiso.";
+
+const canales = [
+  {
+    titulo: "WhatsApp",
+    texto: "La forma más rápida de conversar y compartir detalles.",
+    valor: `+51 ${sitio.telefono}`,
+    href: enlaceWhatsapp(),
+    externo: true,
+  },
+  {
+    titulo: "Correo",
+    texto: "Para consultas más detalladas o documentos adjuntos.",
+    valor: sitio.correo,
+    href: `mailto:${sitio.correo}`,
+    externo: false,
+  },
+];
+---
+
+<DisenoBase titulo="Contacto" descripcion={descripcion} rutaActiva="/contacto">
+  <EncabezadoPagina
+    etiqueta="Contacto"
+    titulo="Cuéntanos qué necesitas ordenar"
+    intro="Describe tu situación con tus palabras: cómo trabajas hoy, qué te quita tiempo y qué te gustaría tener claro. Con eso podemos orientarte."
+    migas={[{ etiqueta: "Inicio", href: "/" }, { etiqueta: "Contacto" }]}
+  />
+
+  <section class="seccion">
+    <div class="contenedor rejilla-contacto">
+      <div class="columna-formulario">
+        <FormularioContacto />
+      </div>
+
+      <aside class="columna-info">
+        <div class="bloque-info" data-revelar>
+          <p class="info-etiqueta">Canales directos</p>
+          <ul class="lista-canales">
+            {
+              canales.map((canal) => (
+                <li class="canal">
+                  <p class="canal-titulo">{canal.titulo}</p>
+                  <p class="canal-texto">{canal.texto}</p>
+                  <a
+                    class="canal-enlace"
+                    href={canal.href}
+                    target={canal.externo ? "_blank" : undefined}
+                    rel={canal.externo ? "noopener noreferrer" : undefined}
+                  >
+                    {canal.valor}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="bloque-info bloque-oscuro" data-revelar>
+          <p class="info-etiqueta">Atención</p>
+          <p class="info-titulo">{sitio.atencion}</p>
+          <p class="info-texto">
+            Trabajamos de forma remota. Coordinamos reuniones, revisión de
+            avances y entrega por los canales que ya uses, con horarios
+            acordados según tu disponibilidad.
+          </p>
+        </div>
+
+        <div class="bloque-info" data-revelar>
+          <p class="info-etiqueta">Qué pasa después</p>
+          <ol class="lista-pasos-info">
+            <li>Revisamos lo que nos cuentas.</li>
+            <li>Te escribimos para aclarar dudas puntuales.</li>
+            <li>Recibes una propuesta inicial con alcance y siguiente paso.</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="seccion seccion-suave">
+    <div class="contenedor rejilla-preguntas">
+      <div data-revelar>
+        <p class="etiqueta-seccion">Preguntas frecuentes</p>
+        <h2 class="titulo-seccion">Antes de escribir</h2>
+        <p class="intro-seccion intro-preguntas">
+          Respuestas rápidas a las dudas más comunes.
+        </p>
+      </div>
+      <div class="lista-preguntas">
+        {
+          preguntas.map((item, i) => (
+            <div data-revelar style={`--retraso: ${i}`}>
+              <PreguntaFrecuente
+                pregunta={item.pregunta}
+                respuesta={item.respuesta}
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</DisenoBase>
+
+<style>
+  .rejilla-contacto {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .columna-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .bloque-info {
+    padding: var(--space-6);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+
+  .bloque-oscuro {
+    background: var(--oscuro);
+    border-color: var(--oscuro);
+    color: var(--oscuro-texto);
+  }
+
+  .info-etiqueta {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: var(--space-4);
+  }
+
+  .bloque-oscuro .info-etiqueta {
+    color: #7fd0ca;
+  }
+
+  .lista-canales {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .canal-titulo {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .canal-texto {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    margin-bottom: var(--space-2);
+  }
+
+  .canal-enlace {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--primary);
+    text-decoration: none;
+    word-break: break-word;
+  }
+
+  .canal-enlace:hover {
+    text-decoration: underline;
+  }
+
+  .info-titulo {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin-bottom: var(--space-2);
+  }
+
+  .info-texto {
+    font-size: 0.9rem;
+    color: var(--oscuro-muted);
+  }
+
+  .lista-pasos-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    counter-reset: paso-info;
+  }
+
+  .lista-pasos-info li {
+    position: relative;
+    padding-left: var(--space-8);
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    counter-increment: paso-info;
+  }
+
+  .lista-pasos-info li::before {
+    content: counter(paso-info);
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-borde);
+    color: var(--primary);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+  }
+
+  .rejilla-preguntas {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--space-16);
+    align-items: start;
+  }
+
+  .intro-preguntas {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 1000px) {
+    .rejilla-contacto {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .rejilla-preguntas {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+    }
+  }
+</style>

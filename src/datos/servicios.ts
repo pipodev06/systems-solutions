@@ -5,6 +5,7 @@ export type Servicio = {
   paraQuien: string;
   incluye: string[];
   resultado: string;
+  etiquetas: string[];
   destacado?: boolean;
 };
 
@@ -24,6 +25,7 @@ export const servicios: Servicio[] = [
     ],
     resultado:
       "Sabes qué tienes, qué vendiste y qué falta, con datos confiables y al día.",
+    etiquetas: ["Ventas", "Inventario", "Reportes"],
     destacado: true,
   },
   {
@@ -41,6 +43,7 @@ export const servicios: Servicio[] = [
     ],
     resultado:
       "Menos errores manuales, respuestas más rápidas y más tiempo para lo que sí importa.",
+    etiquetas: ["Integraciones", "Reportes", "Alertas"],
     destacado: true,
   },
   {
@@ -58,6 +61,7 @@ export const servicios: Servicio[] = [
     ],
     resultado:
       "Tus clientes entienden tu oferta y tienen un camino directo para escribirte.",
+    etiquetas: ["Diseño", "SEO base", "Formularios"],
   },
   {
     id: "apps",
@@ -74,5 +78,10 @@ export const servicios: Servicio[] = [
     ],
     resultado:
       "Tu equipo trabaja sobre una herramienta pensada para su forma real de operar.",
+    etiquetas: ["Web", "Paneles", "Permisos"],
   },
 ];
+
+export function obtenerServicio(id: string): Servicio | undefined {
+  return servicios.find((servicio) => servicio.id === id);
+}

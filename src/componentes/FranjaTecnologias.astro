@@ -1,0 +1,84 @@
+---
+const tecnologias = [
+  "Astro",
+  "TypeScript",
+  "PostgreSQL",
+  "Supabase",
+  "Node.js",
+  "Docker",
+];
+---
+
+<section class="franja" aria-label="Tecnologías que usamos">
+  <div class="contenedor franja-caja">
+    <p class="franja-etiqueta">Tecnologías que usamos</p>
+    <ul class="franja-lista">
+      {tecnologias.map((tecnologia) => <li>{tecnologia}</li>)}
+    </ul>
+    <p class="franja-nota">Elegimos la herramienta según el proyecto.</p>
+  </div>
+</section>
+
+<style>
+  .franja {
+    border-block: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+
+  .franja-caja {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    min-height: 76px;
+    padding-block: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  .franja-etiqueta {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .franja-lista {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-5);
+  }
+
+  .franja-lista li {
+    font-family: var(--font-display);
+    font-size: 0.94rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  .franja-lista li::after {
+    content: "·";
+    margin-left: var(--space-5);
+    color: var(--border-fuerte);
+  }
+
+  .franja-lista li:last-child::after {
+    display: none;
+  }
+
+  .franja-nota {
+    margin-left: auto;
+    font-size: 0.8rem;
+    color: var(--text-suave);
+  }
+
+  @media (max-width: 820px) {
+    .franja-nota {
+      margin-left: 0;
+      width: 100%;
+    }
+  }
+</style>

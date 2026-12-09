@@ -1,7 +1,7 @@
 ---
 interface Props {
   href?: string;
-  variante?: "primario" | "secundario" | "enlace";
+  variante?: "primario" | "secundario" | "claro" | "fantasma";
   tipo?: "button" | "submit";
   clase?: string;
   externo?: boolean;
@@ -20,23 +20,15 @@ const {
 const clases = `boton boton-${variante} ${clase}`.trim();
 const rel = externo ? "noopener noreferrer" : undefined;
 const target = externo ? "_blank" : undefined;
-const magnetico = variante === "primario" ? true : undefined;
 ---
 
 {
   href ? (
-    <a
-      class={clases}
-      href={href}
-      rel={rel}
-      target={target}
-      id={id}
-      data-magnetico={magnetico}
-    >
+    <a class={clases} href={href} rel={rel} target={target} id={id}>
       <slot />
     </a>
   ) : (
-    <button class={clases} type={tipo} id={id} data-magnetico={magnetico}>
+    <button class={clases} type={tipo} id={id}>
       <slot />
     </button>
   )
@@ -46,24 +38,26 @@ const magnetico = variante === "primario" ? true : undefined;
   .boton {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: var(--space-2);
-    padding: 12px 22px;
-    border-radius: var(--radius-sm);
+    min-height: 48px;
+    padding: 12px 24px;
+    border-radius: 999px;
     border: 1px solid transparent;
     font-size: 0.95rem;
     font-weight: 600;
     line-height: 1.2;
     text-decoration: none;
     transition:
-      background-color 0.18s ease,
-      border-color 0.18s ease,
-      color 0.18s ease,
-      transform 0.18s ease;
+      background-color var(--dur-rapida) ease,
+      border-color var(--dur-rapida) ease,
+      color var(--dur-rapida) ease,
+      transform var(--dur-media) var(--ease-salida);
     white-space: nowrap;
   }
 
   .boton:hover {
-    transform: translateY(-1px);
+    transform: translateY(-2px);
   }
 
   .boton:active {
@@ -90,9 +84,9 @@ const magnetico = variante === "primario" ? true : undefined;
   }
 
   .boton-secundario {
-    background: transparent;
+    background: var(--surface);
     color: var(--text);
-    border-color: var(--border);
+    border-color: var(--border-fuerte);
   }
 
   .boton-secundario:hover {
@@ -101,15 +95,27 @@ const magnetico = variante === "primario" ? true : undefined;
     background: var(--primary-soft);
   }
 
-  .boton-enlace {
-    padding-inline: 0;
-    border: none;
-    background: transparent;
-    color: var(--primary);
-    justify-content: flex-start;
+  .boton-claro {
+    background: var(--oscuro-texto);
+    color: var(--oscuro);
+    border-color: var(--oscuro-texto);
   }
 
-  .boton-enlace:hover {
-    color: var(--primary-hover);
+  .boton-claro:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: var(--oscuro);
+  }
+
+  .boton-fantasma {
+    background: transparent;
+    color: var(--oscuro-texto);
+    border-color: var(--oscuro-borde);
+  }
+
+  .boton-fantasma:hover {
+    border-color: var(--oscuro-texto);
+    color: var(--oscuro-texto);
+    background: rgb(255 255 255 / 0.06);
   }
 </style>

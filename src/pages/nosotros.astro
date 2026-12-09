@@ -1,0 +1,253 @@
+---
+import DisenoBase from "../diseños/DisenoBase.astro";
+import EncabezadoPagina from "../componentes/EncabezadoPagina.astro";
+import Razones from "../componentes/Razones.astro";
+import ProcesoPasos from "../componentes/ProcesoPasos.astro";
+import SeccionCta from "../componentes/SeccionCta.astro";
+import { sitio } from "../datos/sitio";
+
+const descripcion =
+  "Somos un equipo pequeño enfocado en sistemas, automatización y web para negocios que necesitan ordenar su operación.";
+
+const principios = [
+  {
+    titulo: "Entender antes de proponer",
+    texto:
+      "Primero revisamos cómo trabajas: qué haces a mano, dónde se pierde información y qué decisiones necesitas tomar con datos. La solución sale de ahí, no de una plantilla.",
+  },
+  {
+    titulo: "Construir lo que se va a usar",
+    texto:
+      "Preferimos un módulo que resuelva un problema real hoy antes que un sistema enorme que nadie termina de adoptar. El alcance se define contigo y se respeta.",
+  },
+  {
+    titulo: "Dejar todo en tus manos",
+    texto:
+      "La solución se entrega con acceso al código y documentación básica. No dejamos dependencias ocultas ni cajas negras que te obliguen a volver.",
+  },
+];
+---
+
+<DisenoBase titulo="Nosotros" descripcion={descripcion} rutaActiva="/nosotros">
+  <EncabezadoPagina
+    etiqueta="Nosotros"
+    titulo="Sistemas que se adaptan a tu negocio, no al revés"
+    intro="Systems Solutions es un equipo pequeño dedicado a construir software para la operación diaria de negocios. Trabajamos con alcance claro, entregas por etapas y comunicación directa."
+    migas={[{ etiqueta: "Inicio", href: "/" }, { etiqueta: "Nosotros" }]}
+  >
+    <a class="volver" href="/contacto">Hablar con nosotros</a>
+  </EncabezadoPagina>
+
+  <section class="seccion">
+    <div class="contenedor rejilla-historia">
+      <div class="prosa-historia" data-revelar>
+        <p class="etiqueta-seccion">Nuestro enfoque</p>
+        <h2 class="titulo-seccion ancho">
+          Menos software genérico, más herramientas útiles
+        </h2>
+        <p>
+          Muchos negocios trabajan con una mezcla de hojas de cálculo,
+          cuadernos, mensajes y sistemas que no se hablan entre sí. La
+          información existe, pero está dispersa y cuesta confiar en ella.
+        </p>
+        <p>
+          Nuestro trabajo es ordenar esa información y automatizar lo
+          repetitivo, sin obligar a tu equipo a cambiar toda su forma de
+          trabajar de un día para otro. Empezamos por el problema más urgente y
+          avanzamos por etapas.
+        </p>
+        <p>
+          Trabajamos de forma remota en todo {sitio.pais}, con reuniones de
+          avance y entregas que puedes probar sobre tu operación real.
+        </p>
+      </div>
+
+      <div class="tarjeta-datos" data-revelar>
+        <p class="datos-etiqueta">En resumen</p>
+        <ul class="lista-datos">
+          <li>
+            <span class="dato-clave">Enfoque</span>
+            <span class="dato-valor">Sistemas, automatización y web</span>
+          </li>
+          <li>
+            <span class="dato-clave">Modalidad</span>
+            <span class="dato-valor">{sitio.atencion}</span>
+          </li>
+          <li>
+            <span class="dato-clave">Comunicación</span>
+            <span class="dato-valor">Directa, con quien construye</span>
+          </li>
+          <li>
+            <span class="dato-clave">Entrega</span>
+            <span class="dato-valor">Por etapas utilizables</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion-suave">
+    <div class="contenedor">
+      <div class="encabezado-seccion" data-revelar>
+        <div>
+          <p class="etiqueta-seccion">Cómo pensamos el trabajo</p>
+          <h2 class="titulo-seccion ancho">
+            Tres principios que guían cada proyecto
+          </h2>
+        </div>
+      </div>
+
+      <div class="rejilla-principios">
+        {
+          principios.map((principio, i) => (
+            <article class="principio" data-revelar style={`--retraso: ${i}`}>
+              <span class="principio-numero" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 class="principio-titulo">{principio.titulo}</h3>
+              <p class="principio-texto">{principio.texto}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <ProcesoPasos />
+
+  <Razones />
+
+  <SeccionCta
+    titulo="Conversemos sobre tu operación"
+    texto="Si tienes un proceso que te quita tiempo o información que no termina de ser confiable, cuéntanos. Podemos ayudarte a ordenarlo."
+  />
+</DisenoBase>
+
+<style>
+  .volver {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .rejilla-historia {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.6fr);
+    gap: var(--space-12);
+    align-items: start;
+  }
+
+  .prosa-historia p {
+    color: var(--text-muted);
+    max-width: 66ch;
+    margin-bottom: var(--space-4);
+    font-size: 1.02rem;
+  }
+
+  .prosa-historia .titulo-seccion {
+    margin-bottom: var(--space-6);
+  }
+
+  .tarjeta-datos {
+    padding: var(--space-6);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface-2);
+  }
+
+  .datos-etiqueta {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: var(--space-4);
+  }
+
+  .lista-datos {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lista-datos li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .lista-datos li:first-child {
+    padding-top: 0;
+  }
+
+  .lista-datos li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .dato-clave {
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-suave);
+  }
+
+  .dato-valor {
+    font-size: 0.98rem;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .rejilla-principios {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .principio {
+    padding: var(--space-6);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+
+  .principio-numero {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--primary);
+    margin-bottom: var(--space-6);
+  }
+
+  .principio-titulo {
+    font-family: var(--font-display);
+    font-size: 1.18rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: var(--space-3);
+  }
+
+  .principio-texto {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 980px) {
+    .rejilla-historia {
+      grid-template-columns: 1fr;
+    }
+
+    .rejilla-principios {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
