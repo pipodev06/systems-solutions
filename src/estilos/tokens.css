@@ -1,44 +1,68 @@
-/* Paleta "petróleo técnico" para Systems Solutions. */
+/*
+  Sistema de marca de Systems Solutions (ver docs/marca.md).
+  Fondo blanco, tinta petróleo, turquesa profundo como color principal y
+  fucsia apagado solo como acento puntual. Una sola familia tipográfica: Host Grotesk.
+*/
 :root {
   color-scheme: light;
 
   /* Superficies */
   --bg: #ffffff;
   --surface: #ffffff;
-  --surface-2: #f4f7f6;
-  --surface-3: #e9f0ef;
-  --border: #e1e8e7;
-  --border-fuerte: #cbd8d6;
+  --surface-2: #f3f6f6;
+  --surface-3: #e4ebeb;
+  --border: #dfe6e6;
+  --border-fuerte: #c5d1d1;
 
   /* Texto */
-  --text: #101d1c;
-  --text-muted: #586967;
-  --text-suave: #7b8a88;
+  --text: #102a30;
+  --text-muted: #44585d;
+  --text-suave: #5f7277;
 
-  /* Acento */
-  --primary: #0f6f6c;
-  --primary-hover: #0a5956;
+  /* Turquesa profundo: color principal */
+  --primary: #237c76;
+  --primary-hover: #1b6661;
   --primary-contrast: #ffffff;
-  --primary-soft: #e8f3f2;
-  --primary-borde: #b9dbd8;
+  --primary-tinta: #1d6c67;
+  --primary-soft: #e7f1f0;
+  --primary-borde: #bfd8d5;
 
-  /* Superficie oscura */
-  --oscuro: #0c1e1d;
-  --oscuro-2: #102a28;
-  --oscuro-texto: #f0f7f6;
-  --oscuro-muted: #a9c3c0;
-  --oscuro-borde: #29423f;
+  /* Fucsia apagado: acento puntual (alertas, detalles) */
+  --fucsia: #9e4f72;
+  --fucsia-hover: #873f60;
+  --fucsia-texto: #ffffff;
+  --fucsia-soft: #f4eaef;
+  --fucsia-claro: #c98aa6;
+
+  /* Superficie oscura (petróleo, no negro) */
+  --oscuro: #183238;
+  --oscuro-2: #21424a;
+  --oscuro-texto: #f2f7f7;
+  --oscuro-muted: #b7cacc;
+  --oscuro-borde: #31545c;
+
+  /* Cantos de la ilustración 3D */
+  --canto-oscuro: #0f2226;
+  --canto-primary: #1a5f5a;
+  --canto-fucsia: #7a3a57;
 
   /* Semánticos */
-  --success: #17804d;
+  --success: #0f7a4a;
   --warning: #a15c00;
   --danger: #c22f3d;
-  --info: #1668b8;
+  --info: #0b736e;
 
-  /* Tipografía */
-  --font-ui: "Inter", "Segoe UI", system-ui, sans-serif;
-  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  /* Tipografía: una sola familia */
+  --font-ui: "Host Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Host Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-mono: var(--font-ui);
+
+  --texto-display: clamp(2.1rem, 4.4vw, 4.5rem);
+  --texto-titulo: clamp(1.9rem, 3.2vw, 3rem);
+  --texto-subtitulo: clamp(1.25rem, 1.6vw, 1.5rem);
+  --texto-entrada: clamp(1.1rem, 1.25vw, 1.25rem);
+  --texto-base: 1.0625rem;
+  --texto-chico: 0.95rem;
 
   /* Espaciado (escala de 4 px) */
   --space-1: 4px;
@@ -55,60 +79,25 @@
   --space-24: 96px;
   --space-32: 128px;
 
-  /* Forma y elevación */
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-xl: 32px;
-  --shadow-sm: 0 1px 2px rgb(16 29 28 / 0.05);
-  --shadow-md: 0 10px 30px -18px rgb(16 29 28 / 0.22);
-  --shadow-lg: 0 30px 70px -40px rgb(16 29 28 / 0.32);
+  /* Forma: bloques de 14 px, botones de 8 px, sin sombras en reposo */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-flotante: 0 18px 40px -18px rgb(15 34 41 / 0.4);
 
   /* Movimiento */
   --ease-salida: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-entrada: cubic-bezier(0.4, 0, 1, 1);
   --dur-rapida: 160ms;
   --dur-media: 320ms;
-  --dur-lenta: 620ms;
+  --dur-lenta: 700ms;
 
   /* Ancho */
-  --ancho-contenedor: 92vw;
-  --ancho-maximo: 2000px;
-  --ancho-lectura: 68ch;
-}
-
-:root[data-tema="oscuro"] {
-  color-scheme: dark;
-
-  --bg: #101a19;
-  --surface: #162120;
-  --surface-2: #1b2928;
-  --surface-3: #213332;
-  --border: #29403e;
-  --border-fuerte: #3a5a57;
-
-  --text: #ecf4f3;
-  --text-muted: #a8bcba;
-  --text-suave: #829796;
-
-  --primary: #3db8b2;
-  --primary-hover: #5dccc6;
-  --primary-contrast: #072221;
-  --primary-soft: #152c2b;
-  --primary-borde: #2b5a58;
-
-  --oscuro: #0a1413;
-  --oscuro-2: #0f1f1e;
-  --oscuro-texto: #ecf4f3;
-  --oscuro-muted: #a8bcba;
-  --oscuro-borde: #29403e;
-
-  --success: #3ecf87;
-  --warning: #f0b45c;
-  --danger: #f06a76;
-  --info: #6ab4f5;
-
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.2);
-  --shadow-md: 0 10px 30px -18px rgb(0 0 0 / 0.45);
-  --shadow-lg: 0 30px 70px -40px rgb(0 0 0 / 0.55);
+  --ancho-contenedor: calc(100vw - 2 * clamp(20px, 4vw, 56px));
+  --ancho-maximo: 1280px;
+  --ancho-lectura: 62ch;
 }

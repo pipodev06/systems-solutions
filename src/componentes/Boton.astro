@@ -42,9 +42,9 @@ const target = externo ? "_blank" : undefined;
     gap: var(--space-2);
     min-height: 48px;
     padding: 12px 24px;
-    border-radius: 999px;
-    border: 1px solid transparent;
-    font-size: 0.95rem;
+    border-radius: var(--radius-sm);
+    border: 0;
+    font-size: 1rem;
     font-weight: 600;
     line-height: 1.2;
     text-decoration: none;
@@ -56,12 +56,8 @@ const target = externo ? "_blank" : undefined;
     white-space: nowrap;
   }
 
-  .boton:hover {
-    transform: translateY(-2px);
-  }
-
   .boton:active {
-    transform: translateY(0);
+    transform: scale(0.97);
   }
 
   .boton:disabled,
@@ -74,7 +70,7 @@ const target = externo ? "_blank" : undefined;
   .boton-primario {
     background: var(--primary);
     color: var(--primary-contrast);
-    border-color: var(--primary);
+    border-color: var(--primary-tinta);
   }
 
   .boton-primario:hover {
@@ -84,15 +80,13 @@ const target = externo ? "_blank" : undefined;
   }
 
   .boton-secundario {
-    background: var(--surface);
+    background: var(--surface-2);
     color: var(--text);
-    border-color: var(--border-fuerte);
   }
 
   .boton-secundario:hover {
-    border-color: var(--primary);
-    color: var(--primary);
-    background: var(--primary-soft);
+    color: var(--text);
+    background: var(--surface-3);
   }
 
   .boton-claro {
@@ -108,14 +102,12 @@ const target = externo ? "_blank" : undefined;
   }
 
   .boton-fantasma {
-    background: transparent;
+    background: var(--oscuro-2);
     color: var(--oscuro-texto);
-    border-color: var(--oscuro-borde);
   }
 
   .boton-fantasma:hover {
-    border-color: var(--oscuro-texto);
     color: var(--oscuro-texto);
-    background: rgb(255 255 255 / 0.06);
+    background: var(--oscuro-borde);
   }
 </style>

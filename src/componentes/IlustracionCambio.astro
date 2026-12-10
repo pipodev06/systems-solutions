@@ -1,0 +1,1026 @@
+---
+/*
+  Ilustraciones "Hoy" y "Con tu sistema" de cada servicio.
+  Dibujos planos en los colores de marca, con una animación corta que se
+  reproduce una vez cuando el bloque entra en pantalla (clase .es-visible).
+  Sin JavaScript o con "reducir movimiento" se ve el dibujo final, quieto.
+  Los nombres de productos son de ejemplo y no representan datos reales.
+*/
+const nombresIlustracion = [
+  "hoy-cuaderno",
+  "hoy-planillas",
+  "hoy-chats",
+  "hoy-notas",
+  "sis-inventario",
+  "sis-reportes",
+  "sis-web",
+  "sis-app",
+] as const;
+
+export type NombreIlustracion = (typeof nombresIlustracion)[number];
+
+interface Props {
+  nombre: NombreIlustracion;
+}
+
+const { nombre } = Astro.props;
+
+const productos = [
+  { nombre: "Martillo 16 oz", nivel: 0.72, bajo: false },
+  { nombre: "Clavos de 2 pulgadas", nivel: 0.48, bajo: false },
+  { nombre: "Cemento x 42.5 kg", nivel: 0.12, bajo: true },
+  { nombre: "Pintura látex blanca", nivel: 0.6, bajo: false },
+];
+
+const preguntas = [
+  "¿Precio?",
+  "¿Tienen stock?",
+  "¿Hacen delivery?",
+  "¿Dónde están?",
+  "¿Precio?",
+];
+
+const pasosPedido = ["Recibido", "En preparación", "En camino", "Entregado"];
+
+const barrasReporte = [0.45, 0.75, 0.55, 0.9];
+const tonosHoja = ["f-turquesa-suave", "f-fucsia-suave", "f-suave"];
+const tonosWeb = ["f-turquesa-suave", "f-suave", "f-suave", "f-fucsia-suave"];
+const seis = [0, 1, 2, 3, 4, 5];
+const siete = [0, 1, 2, 3, 4, 5, 6];
+const cuatro = [0, 1, 2, 3];
+const tres = [0, 1, 2];
+
+const notas = [
+  { x: 40, y: 40, r: -6, c: "f-fucsia-suave", t: "Pedido de Juan" },
+  { x: 230, y: 50, r: 5, c: "f-turquesa-suave", t: "¿Ya se envió?" },
+  { x: 60, y: 180, r: 4, c: "f-blanco", t: "Llamar al técnico" },
+  { x: 250, y: 168, r: -4, c: "f-suave", t: "Falta firma" },
+];
+---
+
+<svg
+  class={`ilus ilus-${nombre}`}
+  viewBox="0 0 400 280"
+  role="img"
+  aria-hidden="true"
+>
+  {
+    nombre === "hoy-cuaderno" && (
+      <g>
+        <g transform="rotate(-6 260 140)">
+          <rect
+            x="170"
+            y="44"
+            width="190"
+            height="196"
+            rx="8"
+            class="f-blanco s-suave"
+          />
+          <rect
+            x="170"
+            y="44"
+            width="190"
+            height="26"
+            rx="8"
+            class="f-turquesa-suave"
+          />
+          {seis.map((i) => (
+            <line
+              x1="170"
+              x2="360"
+              y1={96 + i * 24}
+              y2={96 + i * 24}
+              class="s-suave"
+            />
+          ))}
+          <line x1="232" x2="232" y1="70" y2="240" class="s-suave" />
+          <line x1="296" x2="296" y1="70" y2="240" class="s-suave" />
+        </g>
+        <g transform="rotate(3 145 155)">
+          <rect
+            x="52"
+            y="56"
+            width="196"
+            height="198"
+            rx="10"
+            class="f-blanco s-medio"
+          />
+          {siete.map((i) => (
+            <circle cx="66" cy={78 + i * 26} r="5" class="f-tinta" />
+          ))}
+          {seis.map((i) => (
+            <line
+              x1="84"
+              x2="232"
+              y1={96 + i * 26}
+              y2={96 + i * 26}
+              class="s-turquesa-suave"
+            />
+          ))}
+          <path
+            class="trazo a-traza"
+            style="--d: 0ms"
+            d="M90 90 q12 -8 24 0 t24 0 t24 0 t20 -2"
+          />
+          <path
+            class="trazo a-traza"
+            style="--d: 150ms"
+            d="M90 116 q10 -7 20 0 t20 0 t26 1"
+          />
+          <path
+            class="trazo a-traza"
+            style="--d: 300ms"
+            d="M90 142 q12 -8 24 0 t24 0 t24 0 t24 0"
+          />
+          <path
+            class="trazo a-traza"
+            style="--d: 450ms"
+            d="M90 168 q10 -7 20 0 t22 0"
+          />
+          <line
+            class="tachado a-traza"
+            style="--d: 700ms"
+            x1="86"
+            x2="196"
+            y1="141"
+            y2="143"
+          />
+          <path
+            class="trazo a-traza"
+            style="--d: 600ms"
+            d="M90 194 q12 -8 24 0 t24 0 t18 0"
+          />
+        </g>
+        <g class="a-aparece" style="--d: 900ms">
+          <rect
+            x="222"
+            y="168"
+            width="112"
+            height="70"
+            rx="6"
+            class="f-fucsia-suave"
+            transform="rotate(6 278 203)"
+          />
+          <text x="236" y="200" class="t-nota" transform="rotate(6 278 203)">
+            ¿Cuánto queda?
+          </text>
+          <text
+            x="236"
+            y="222"
+            class="t-nota-chica"
+            transform="rotate(6 278 203)"
+          >
+            revisar almacén
+          </text>
+        </g>
+      </g>
+    )
+  }
+
+  {
+    nombre === "sis-inventario" && (
+      <g>
+        <rect x="16" y="16" width="368" height="248" rx="16" class="f-blanco" />
+        <path
+          d="M16 32 a16 16 0 0 1 16 -16 h52 v248 h-52 a16 16 0 0 1 -16 -16 z"
+          class="f-tinta"
+        />
+        {cuatro.map((i) => (
+          <rect
+            x="38"
+            y={48 + i * 34}
+            width="24"
+            height="24"
+            rx="7"
+            class={i === 1 ? "f-turquesa" : "f-tinta-2"}
+          />
+        ))}
+        <text x="104" y="50" class="t-titulo">
+          Inventario
+        </text>
+        <rect x="270" y="32" width="96" height="26" rx="13" class="f-suave" />
+        <circle cx="286" cy="45" r="5" class="s-medio sin-relleno" />
+        {productos.map((p, i) => (
+          <g class="a-aparece" style={`--d: ${i * 120}ms`}>
+            <rect
+              x="96"
+              y={76 + i * 44}
+              width="274"
+              height="36"
+              rx="9"
+              class={p.bajo ? "f-fucsia-suave" : "f-suave"}
+            />
+            <text x="110" y={99 + i * 44} class="t-fila">
+              {p.nombre}
+            </text>
+            <rect
+              x="248"
+              y={90 + i * 44}
+              width="64"
+              height="8"
+              rx="4"
+              class="f-blanco"
+            />
+            <rect
+              x="248"
+              y={90 + i * 44}
+              width={64 * p.nivel}
+              height="8"
+              rx="4"
+              class={`a-crece ${p.bajo ? "f-fucsia" : "f-turquesa"}`}
+              style={`--d: ${300 + i * 120}ms`}
+            />
+            {p.bajo ? (
+              <g class="a-salta" style="--d: 900ms">
+                <rect
+                  x="320"
+                  y={84 + i * 44}
+                  width="42"
+                  height="20"
+                  rx="10"
+                  class="f-fucsia"
+                />
+                <text
+                  x="341"
+                  y={98 + i * 44}
+                  class="t-etiqueta"
+                  text-anchor="middle"
+                >
+                  Pedir
+                </text>
+              </g>
+            ) : (
+              <path d={`M334 ${94 + i * 44} l5 5 l10 -10`} class="s-check" />
+            )}
+          </g>
+        ))}
+      </g>
+    )
+  }
+
+  {
+    nombre === "hoy-planillas" && (
+      <g>
+        {tres.map((i) => (
+          <g class="a-aparece" style={`--d: ${i * 160}ms`}>
+            <rect
+              x={28 + i * 92}
+              y={40 + i * 46}
+              width="150"
+              height="118"
+              rx="8"
+              class="f-blanco s-medio"
+            />
+            <rect
+              x={28 + i * 92}
+              y={40 + i * 46}
+              width="150"
+              height="22"
+              rx="8"
+              class={tonosHoja[i]}
+            />
+            {cuatro.map((j) => (
+              <line
+                x1={28 + i * 92}
+                x2={178 + i * 92}
+                y1={84 + i * 46 + j * 20}
+                y2={84 + i * 46 + j * 20}
+                class="s-suave"
+              />
+            ))}
+            <line
+              x1={78 + i * 92}
+              x2={78 + i * 92}
+              y1={62 + i * 46}
+              y2={158 + i * 46}
+              class="s-suave"
+            />
+          </g>
+        ))}
+        <path
+          d="M120 70 C 150 30, 190 40, 196 84"
+          class="s-flecha a-traza"
+          style="--d: 500ms"
+        />
+        <path
+          d="M212 116 C 242 76, 282 86, 288 130"
+          class="s-flecha a-traza"
+          style="--d: 700ms"
+        />
+        <g transform="translate(330 52)">
+          <circle r="26" class="f-fucsia-suave" />
+          <circle r="18" class="f-blanco s-fucsia" />
+          <line x1="0" y1="0" x2="0" y2="-11" class="s-fucsia-grueso a-gira" />
+          <line x1="0" y1="0" x2="8" y2="0" class="s-fucsia-grueso" />
+        </g>
+        <text x="300" y="104" class="t-nota">
+          Copiar, pegar,
+        </text>
+        <text x="300" y="122" class="t-nota">
+          revisar…
+        </text>
+      </g>
+    )
+  }
+
+  {
+    nombre === "sis-reportes" && (
+      <g>
+        {tres.map((i) => (
+          <g>
+            <rect
+              x="22"
+              y={62 + i * 54}
+              width="62"
+              height="44"
+              rx="7"
+              class="f-blanco"
+            />
+            <rect
+              x="22"
+              y={62 + i * 54}
+              width="62"
+              height="12"
+              rx="6"
+              class={tonosHoja[i]}
+            />
+            <line
+              x1="32"
+              x2="74"
+              y1={88 + i * 54}
+              y2={88 + i * 54}
+              class="s-suave"
+            />
+            <line
+              x1="32"
+              x2="62"
+              y1={96 + i * 54}
+              y2={96 + i * 54}
+              class="s-suave"
+            />
+          </g>
+        ))}
+        <path d="M88 84 C 120 84, 120 140, 146 140" class="s-linea" />
+        <path d="M88 138 L 146 140" class="s-linea" />
+        <path d="M88 192 C 120 192, 120 140, 146 140" class="s-linea" />
+        <circle
+          r="5"
+          class="f-turquesa a-viaja"
+          style="--d: 0ms; offset-path: path('M88 84 C 120 84, 120 140, 146 140');"
+        />
+        <circle
+          r="5"
+          class="f-turquesa a-viaja"
+          style="--d: 400ms; offset-path: path('M88 138 L 146 140');"
+        />
+        <circle
+          r="5"
+          class="f-turquesa a-viaja"
+          style="--d: 800ms; offset-path: path('M88 192 C 120 192, 120 140, 146 140');"
+        />
+        <circle cx="178" cy="140" r="32" class="f-turquesa" />
+        <circle
+          cx="178"
+          cy="140"
+          r="20"
+          class="s-blanco-grueso sin-relleno a-gira-lento"
+          stroke-dasharray="10 7"
+        />
+        <circle cx="178" cy="140" r="6" class="f-blanco" />
+        <path d="M212 140 L 244 140" class="s-linea" />
+        <g class="a-aparece" style="--d: 600ms">
+          <rect
+            x="248"
+            y="34"
+            width="136"
+            height="212"
+            rx="12"
+            class="f-blanco"
+          />
+          <text x="262" y="62" class="t-titulo-chico">
+            Reporte del día
+          </text>
+          {barrasReporte.map((alto, i) => (
+            <rect
+              x={266 + i * 26}
+              y={176 - 92 * alto}
+              width="16"
+              height={92 * alto}
+              rx="4"
+              class={`a-sube ${i === 3 ? "f-fucsia" : "f-turquesa"}`}
+              style={`--d: ${800 + i * 120}ms`}
+            />
+          ))}
+          <line x1="262" x2="370" y1="178" y2="178" class="s-suave" />
+          <g class="a-salta" style="--d: 1400ms">
+            <rect
+              x="262"
+              y="198"
+              width="108"
+              height="30"
+              rx="15"
+              class="f-turquesa-suave"
+            />
+            <path d="M276 213 l5 5 l9 -9" class="s-check" />
+            <text x="296" y="218" class="t-fila">
+              Enviado
+            </text>
+          </g>
+        </g>
+      </g>
+    )
+  }
+
+  {
+    nombre === "hoy-chats" && (
+      <g>
+        <rect x="128" y="10" width="144" height="262" rx="24" class="f-tinta" />
+        <rect
+          x="138"
+          y="24"
+          width="124"
+          height="234"
+          rx="16"
+          class="f-blanco"
+        />
+        <rect x="138" y="24" width="124" height="34" rx="16" class="f-suave" />
+        <circle cx="156" cy="41" r="8" class="f-turquesa-suave" />
+        <rect
+          x="170"
+          y="37"
+          width="50"
+          height="8"
+          rx="4"
+          class="f-tinta-suave"
+        />
+        {preguntas.map((texto, i) => (
+          <g class="a-aparece" style={`--d: ${i * 180}ms`}>
+            <rect
+              x="146"
+              y={70 + i * 36}
+              width={texto.length * 6.4 + 20}
+              height="26"
+              rx="13"
+              class="f-suave"
+            />
+            <text x="156" y={87 + i * 36} class="t-chat">
+              {texto}
+            </text>
+          </g>
+        ))}
+        <g class="a-salta" style="--d: 1000ms">
+          <circle cx="268" cy="16" r="15" class="f-fucsia" />
+          <text x="268" y="21" class="t-etiqueta" text-anchor="middle">
+            23
+          </text>
+        </g>
+        <text x="16" y="120" class="t-nota">
+          Las mismas
+        </text>
+        <text x="16" y="138" class="t-nota">
+          preguntas,
+        </text>
+        <text x="16" y="156" class="t-nota">
+          todos los días.
+        </text>
+      </g>
+    )
+  }
+
+  {
+    nombre === "sis-web" && (
+      <g>
+        <rect x="16" y="16" width="368" height="248" rx="16" class="f-blanco" />
+        <rect x="16" y="16" width="368" height="34" rx="16" class="f-suave" />
+        <rect x="120" y="25" width="160" height="16" rx="8" class="f-blanco" />
+        <text x="200" y="37" class="t-url" text-anchor="middle">
+          tunegocio.pe
+        </text>
+        <rect x="34" y="66" width="22" height="22" rx="6" class="f-tinta" />
+        <rect
+          x="64"
+          y="73"
+          width="54"
+          height="8"
+          rx="4"
+          class="f-tinta-suave"
+        />
+        <text x="34" y="122" class="t-titulo">
+          Materiales para
+        </text>
+        <text x="34" y="144" class="t-titulo">
+          tu obra
+        </text>
+        <rect x="34" y="156" width="120" height="7" rx="3.5" class="f-suave" />
+        <rect x="34" y="169" width="92" height="7" rx="3.5" class="f-suave" />
+        <g class="a-salta" style="--d: 300ms">
+          <rect
+            x="34"
+            y="190"
+            width="98"
+            height="30"
+            rx="15"
+            class="f-fucsia"
+          />
+          <text x="83" y="209" class="t-etiqueta" text-anchor="middle">
+            Escríbenos
+          </text>
+        </g>
+        {cuatro.map((i) => (
+          <rect
+            x={210 + (i % 2) * 82}
+            y={70 + Math.floor(i / 2) * 82}
+            width="74"
+            height="74"
+            rx="10"
+            class={`a-aparece ${tonosWeb[i]}`}
+            style={`--d: ${150 + i * 100}ms`}
+          />
+        ))}
+        <g class="a-entra" style="--d: 1000ms">
+          <rect
+            x="188"
+            y="214"
+            width="186"
+            height="40"
+            rx="12"
+            class="f-tinta"
+          />
+          <circle cx="210" cy="234" r="10" class="f-turquesa" />
+          <path d="M205 234 l4 4 l7 -7" class="s-check-claro" />
+          <text x="228" y="239" class="t-toast">
+            Nueva consulta recibida
+          </text>
+        </g>
+      </g>
+    )
+  }
+
+  {
+    nombre === "hoy-notas" && (
+      <g>
+        <path
+          d="M110 90 C 190 40, 200 170, 280 110"
+          class="s-flecha a-traza"
+          style="--d: 300ms"
+        />
+        <path
+          d="M120 200 C 180 140, 250 250, 300 190"
+          class="s-flecha a-traza"
+          style="--d: 500ms"
+        />
+        <path
+          d="M90 120 C 60 170, 140 160, 110 200"
+          class="s-flecha a-traza"
+          style="--d: 700ms"
+        />
+        {notas.map((n, i) => (
+          <g
+            class="a-aparece"
+            style={`--d: ${i * 140}ms`}
+            transform={`rotate(${n.r} ${n.x + 58} ${n.y + 36})`}
+          >
+            <rect
+              x={n.x}
+              y={n.y}
+              width="116"
+              height="72"
+              rx="6"
+              class={`${n.c} s-medio`}
+            />
+            <text x={n.x + 12} y={n.y + 28} class="t-nota-chica">
+              {n.t}
+            </text>
+            <rect
+              x={n.x + 12}
+              y={n.y + 42}
+              width="70"
+              height="6"
+              rx="3"
+              class="f-tinta-suave"
+            />
+            <rect
+              x={n.x + 12}
+              y={n.y + 54}
+              width="48"
+              height="6"
+              rx="3"
+              class="f-tinta-suave"
+            />
+          </g>
+        ))}
+      </g>
+    )
+  }
+
+  {
+    nombre === "sis-app" && (
+      <g>
+        <rect x="200" y="8" width="150" height="266" rx="26" class="f-tinta" />
+        <rect
+          x="210"
+          y="22"
+          width="130"
+          height="238"
+          rx="18"
+          class="f-blanco"
+        />
+        <text x="224" y="52" class="t-titulo-chico">
+          Pedido de hoy
+        </text>
+        <line x1="236" x2="236" y1="84" y2="216" class="s-suave-grueso" />
+        <line
+          x1="236"
+          x2="236"
+          y1="84"
+          y2="172"
+          class="s-turquesa-grueso a-baja"
+          style="--d: 300ms"
+        />
+        {pasosPedido.map((paso, i) => (
+          <g>
+            <circle
+              cx="236"
+              cy={84 + i * 44}
+              r="11"
+              class={i < 3 ? "f-turquesa a-salta" : "f-blanco s-medio"}
+              style={`--d: ${200 + i * 300}ms`}
+            />
+            {i < 3 && (
+              <path
+                d={`M231 ${84 + i * 44} l4 4 l7 -7`}
+                class="s-check-claro a-salta"
+                style={`--d: ${200 + i * 300}ms`}
+              />
+            )}
+            <text x="256" y={89 + i * 44} class="t-fila">
+              {paso}
+            </text>
+          </g>
+        ))}
+        <g class="a-entra-izq" style="--d: 1200ms">
+          <rect
+            x="24"
+            y="96"
+            width="160"
+            height="62"
+            rx="14"
+            class="f-blanco"
+          />
+          <circle cx="50" cy="127" r="14" class="f-turquesa-suave" />
+          <path d="M44 127 l4 4 l8 -8" class="s-check" />
+          <text x="72" y="122" class="t-fila">
+            Cliente avisado
+          </text>
+          <text x="72" y="140" class="t-chica">
+            Su pedido va en camino
+          </text>
+        </g>
+      </g>
+    )
+  }
+</svg>
+
+<style>
+  .ilus {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    font-family: var(--font-ui);
+  }
+
+  /* Rellenos y trazos con los colores de marca */
+  .f-blanco {
+    fill: #ffffff;
+  }
+  .f-suave {
+    fill: var(--surface-2);
+  }
+  .f-tinta {
+    fill: var(--oscuro);
+  }
+  .f-tinta-2 {
+    fill: var(--oscuro-2);
+  }
+  .f-tinta-suave {
+    fill: var(--surface-3);
+  }
+  .f-turquesa {
+    fill: var(--primary);
+  }
+  .f-turquesa-suave {
+    fill: var(--primary-soft);
+  }
+  .f-fucsia {
+    fill: var(--fucsia);
+  }
+  .f-fucsia-suave {
+    fill: var(--fucsia-soft);
+  }
+  .sin-relleno {
+    fill: none;
+  }
+
+  .s-suave {
+    stroke: var(--surface-3);
+    stroke-width: 1.5;
+  }
+  .s-medio {
+    stroke: var(--border-fuerte);
+    stroke-width: 1.5;
+  }
+  .s-suave-grueso {
+    stroke: var(--surface-3);
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+  .s-turquesa-suave {
+    stroke: var(--primary-soft);
+    stroke-width: 2;
+  }
+  .s-turquesa-grueso {
+    stroke: var(--primary);
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+  .s-fucsia {
+    stroke: var(--fucsia);
+    stroke-width: 2.5;
+  }
+  .s-fucsia-grueso {
+    stroke: var(--fucsia);
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  .s-blanco-grueso {
+    stroke: #ffffff;
+    stroke-width: 4;
+  }
+  .s-linea {
+    fill: none;
+    stroke: var(--border-fuerte);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+  .s-flecha {
+    fill: none;
+    stroke: var(--text-suave);
+    stroke-width: 2.5;
+    stroke-dasharray: 6 6;
+    stroke-linecap: round;
+  }
+  .s-check {
+    fill: none;
+    stroke: var(--primary-tinta);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .s-check-claro {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .trazo {
+    fill: none;
+    stroke: var(--text-muted);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+  .tachado {
+    stroke: var(--fucsia);
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+
+  /* Textos */
+  .t-titulo {
+    font-size: 17px;
+    font-weight: 600;
+    fill: var(--text);
+    letter-spacing: -0.01em;
+  }
+  .t-titulo-chico {
+    font-size: 14px;
+    font-weight: 600;
+    fill: var(--text);
+  }
+  .t-fila {
+    font-size: 12.5px;
+    font-weight: 500;
+    fill: var(--text);
+  }
+  .t-chica {
+    font-size: 11px;
+    fill: var(--text-muted);
+  }
+  .t-etiqueta {
+    font-size: 12px;
+    font-weight: 600;
+    fill: #ffffff;
+  }
+  .t-chat {
+    font-size: 12px;
+    fill: var(--text);
+  }
+  .t-url {
+    font-size: 10.5px;
+    fill: var(--text-muted);
+  }
+  .t-toast {
+    font-size: 12px;
+    font-weight: 500;
+    fill: #ffffff;
+  }
+  .t-nota {
+    font-size: 14px;
+    font-weight: 600;
+    fill: var(--fucsia-hover);
+  }
+  .t-nota-chica {
+    font-size: 12px;
+    font-weight: 600;
+    fill: var(--text);
+  }
+
+  /* Animaciones: pausadas hasta que el bloque entra en pantalla */
+  .a-traza,
+  .a-aparece,
+  .a-crece,
+  .a-sube,
+  .a-salta,
+  .a-entra,
+  .a-entra-izq,
+  .a-baja,
+  .a-viaja {
+    transform-box: fill-box;
+    animation-duration: 700ms;
+    animation-timing-function: var(--ease-salida);
+    animation-fill-mode: both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  :global(.js-activo) .a-traza {
+    stroke-dasharray: 260;
+    animation-name: ilus-traza;
+    animation-play-state: paused;
+  }
+  :global(.js-activo) .a-aparece {
+    animation-name: ilus-aparece;
+    animation-play-state: paused;
+  }
+  :global(.js-activo) .a-crece {
+    transform-origin: left center;
+    animation-name: ilus-crece;
+    animation-play-state: paused;
+  }
+  :global(.js-activo) .a-sube {
+    transform-origin: center bottom;
+    animation-name: ilus-sube;
+    animation-play-state: paused;
+  }
+  :global(.js-activo) .a-salta {
+    transform-origin: center;
+    animation-name: ilus-salta;
+    animation-play-state: paused;
+  }
+  :global(.js-activo) .a-entra {
+    animation-name: ilus-entra;
+    animation-play-state: paused;
+  }
+  :global(.js-activo) .a-entra-izq {
+    animation-name: ilus-entra-izq;
+    animation-play-state: paused;
+  }
+  :global(.js-activo) .a-baja {
+    transform-origin: center top;
+    animation-name: ilus-baja;
+    animation-duration: 1200ms;
+    animation-play-state: paused;
+  }
+  :global(.js-activo) .a-viaja {
+    animation: ilus-viaja 1600ms ease-in-out var(--d, 0ms) infinite paused;
+  }
+
+  :global(.es-visible) .ilus * {
+    animation-play-state: running !important;
+  }
+
+  .a-gira {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: ilus-gira 6s linear infinite;
+  }
+  .a-gira-lento {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ilus-gira 8s linear infinite;
+  }
+
+  @keyframes ilus-traza {
+    from {
+      stroke-dashoffset: 260;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes ilus-aparece {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes ilus-crece {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes ilus-sube {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes ilus-salta {
+    0% {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+    70% {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+    100% {
+      transform: none;
+    }
+  }
+  @keyframes ilus-entra {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes ilus-entra-izq {
+    from {
+      opacity: 0;
+      transform: translateX(-24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes ilus-baja {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes ilus-viaja {
+    from {
+      offset-distance: 0%;
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    85% {
+      opacity: 1;
+    }
+    to {
+      offset-distance: 100%;
+      opacity: 0;
+    }
+  }
+  @keyframes ilus-gira {
+    to {
+      rotate: 360deg;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ilus * {
+      animation: none !important;
+    }
+  }
+</style>

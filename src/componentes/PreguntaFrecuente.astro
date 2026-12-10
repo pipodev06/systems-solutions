@@ -27,11 +27,13 @@ const { pregunta, respuesta } = Astro.props;
 
 <style>
   .pregunta {
-    border-bottom: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    transition: background-color var(--dur-rapida) ease;
   }
 
-  .pregunta:first-child {
-    border-top: 1px solid var(--border);
+  .pregunta + .pregunta {
+    margin-top: var(--space-2);
   }
 
   .pregunta-encabezado {
@@ -40,7 +42,7 @@ const { pregunta, respuesta } = Astro.props;
     align-items: flex-start;
     justify-content: space-between;
     gap: var(--space-6);
-    padding-block: var(--space-5);
+    padding: var(--space-5) var(--space-6);
     cursor: pointer;
     color: var(--text);
   }
@@ -51,9 +53,10 @@ const { pregunta, respuesta } = Astro.props;
 
   .pregunta-texto {
     font-family: var(--font-display);
-    font-size: 1.05rem;
+    font-size: 1.125rem;
     font-weight: 600;
-    line-height: 1.4;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
     transition: color var(--dur-rapida) ease;
   }
 
@@ -61,11 +64,11 @@ const { pregunta, respuesta } = Astro.props;
     flex-shrink: 0;
     display: grid;
     place-items: center;
-    width: 30px;
-    height: 30px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    color: var(--text-muted);
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    color: var(--text);
     transition:
       transform var(--dur-media) var(--ease-salida),
       color var(--dur-rapida) ease,
@@ -74,18 +77,35 @@ const { pregunta, respuesta } = Astro.props;
 
   .pregunta[open] .indicador {
     transform: rotate(45deg);
-    color: var(--primary);
-    border-color: var(--primary-borde);
+    color: var(--primary-contrast);
+    background: var(--primary);
   }
 
-  .pregunta[open] .pregunta-texto,
   .pregunta-encabezado:hover .pregunta-texto {
-    color: var(--primary);
+    color: var(--primary-tinta);
   }
 
   .respuesta {
-    padding: 0 var(--space-12) var(--space-6) 0;
+    padding: 0 var(--space-16) var(--space-6) var(--space-6);
     color: var(--text-muted);
     max-width: 72ch;
+  }
+
+  @media (max-width: 600px) {
+    .pregunta-encabezado {
+      align-items: center;
+      gap: var(--space-4);
+      min-height: 56px;
+      padding: var(--space-4);
+    }
+
+    .pregunta-texto {
+      font-size: 1rem;
+    }
+
+    .respuesta {
+      padding: 0 var(--space-4) var(--space-5);
+      font-size: var(--texto-chico);
+    }
   }
 </style>

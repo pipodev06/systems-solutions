@@ -2,11 +2,10 @@
 import DisenoBase from "../../diseños/DisenoBase.astro";
 import EncabezadoPagina from "../../componentes/EncabezadoPagina.astro";
 import TarjetaCaso from "../../componentes/TarjetaCaso.astro";
-import SeccionCta from "../../componentes/SeccionCta.astro";
 import { casos } from "../../datos/portafolio";
 
 const descripcion =
-  "Casos ilustrativos de sistemas, automatizaciones, páginas web y aplicaciones construidas para resolver problemas de operación.";
+  "Seis casos de ejemplo: sistemas, automatizaciones, webs y apps para negocios que hoy trabajan con cuaderno y Excel.";
 
 const categorias = Array.from(new Set(casos.map((caso) => caso.categoria)));
 ---
@@ -17,27 +16,16 @@ const categorias = Array.from(new Set(casos.map((caso) => caso.categoria)));
   rutaActiva="/portafolio"
 >
   <EncabezadoPagina
-    etiqueta="Portafolio"
-    titulo="Ejemplos del tipo de trabajo que hacemos"
-    intro="Los siguientes casos son ilustrativos: muestran cómo se traduce un problema de operación en una solución concreta. No representan clientes reales ni incluyen datos de terceros."
+    titulo="Así se ve el trabajo"
+    intro="Seis problemas de operación y cómo los resolvemos."
     migas={[{ etiqueta: "Inicio", href: "/" }, { etiqueta: "Portafolio" }]}
   >
-    <div class="aviso">
-      <span class="aviso-icono" aria-hidden="true">i</span>
-      <p>
-        <strong>Casos de ejemplo.</strong> Sirven para explicar el enfoque de trabajo.
-        Cada proyecto real se define según la operación de cada negocio.
-      </p>
-    </div>
+    <p class="aviso-ejemplo">Casos de ejemplo, no son clientes reales.</p>
   </EncabezadoPagina>
 
   <section class="seccion">
     <div class="contenedor">
-      <div
-        class="filtros"
-        role="group"
-        aria-label="Filtrar casos por categoría"
-      >
+      <div class="filtros" role="group" aria-label="Filtrar casos por categoría">
         <button class="filtro activo" type="button" data-filtro="todos">
           Todos
         </button>
@@ -55,15 +43,10 @@ const categorias = Array.from(new Set(casos.map((caso) => caso.categoria)));
       </div>
 
       <p class="sin-resultados" data-sin-resultados hidden>
-        No hay casos en esta categoría por ahora.
+        Aún no hay casos en esta categoría.
       </p>
     </div>
   </section>
-
-  <SeccionCta
-    titulo="¿Tu caso se parece a alguno de estos?"
-    texto="Cuéntanos cómo trabajas y te proponemos un punto de partida realista, con alcance y tiempos claros."
-  />
 </DisenoBase>
 
 <script>
@@ -92,6 +75,10 @@ const categorias = Array.from(new Set(casos.map((caso) => caso.categoria)));
     };
 
     filtros.forEach((boton) => {
+      boton.setAttribute(
+        "aria-pressed",
+        String(boton.classList.contains("activo")),
+      );
       boton.addEventListener("click", () => {
         filtros.forEach((item) => {
           item.classList.toggle("activo", item === boton);
@@ -100,47 +87,45 @@ const categorias = Array.from(new Set(casos.map((caso) => caso.categoria)));
         aplicarFiltro(boton.dataset.filtro ?? "todos");
       });
     });
-
-    filtros.forEach((boton) => {
-      boton.setAttribute(
-        "aria-pressed",
-        String(boton.classList.contains("activo")),
-      );
-    });
   }
 </script>
 
 <style>
+  .aviso-ejemplo {
+    padding: var(--space-3) var(--space-5);
+    border-radius: var(--radius-md);
+    background: var(--fucsia-soft);
+    color: var(--fucsia-hover);
+    font-weight: 500;
+  }
+
   .filtros {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
-    margin-bottom: var(--space-8);
+    margin-bottom: var(--space-10);
   }
 
   .filtro {
-    padding: 8px 16px;
-    border: 1px solid var(--border-fuerte);
+    min-height: 44px;
+    padding: 0 var(--space-5);
+    border: 0;
     border-radius: 999px;
-    background: var(--surface);
-    color: var(--text-muted);
-    font-size: 0.86rem;
+    background: var(--surface-2);
+    color: var(--text);
     font-weight: 500;
     transition:
-      border-color var(--dur-rapida) ease,
       background-color var(--dur-rapida) ease,
       color var(--dur-rapida) ease;
   }
 
   .filtro:hover {
-    border-color: var(--primary);
-    color: var(--primary);
+    background: var(--surface-3);
   }
 
   .filtro.activo {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: var(--primary-contrast);
+    background: var(--text);
+    color: var(--bg);
   }
 
   .rejilla-casos {
@@ -150,20 +135,64 @@ const categorias = Array.from(new Set(casos.map((caso) => caso.categoria)));
   }
 
   .sin-resultados {
-    padding: var(--space-8);
-    text-align: center;
-    color: var(--text-muted);
-    border: 1px dashed var(--border-fuerte);
+    padding: var(--space-10);
     border-radius: var(--radius-md);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    text-align: center;
   }
 
-  @media (max-width: 1100px) {
+  @media (max-width: 1000px) {
     .rejilla-casos {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  @media (max-width: 700px) {
+  @media (max-width: 600px) {
+    .seccion {
+      padding-top: 0;
+      padding-bottom: var(--space-16);
+    }
+
+    .aviso-ejemplo {
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius-sm);
+      font-size: var(--texto-chico);
+    }
+
+    /* Filtros: una sola fila que se desliza, pegada a los bordes */
+    .filtros {
+      flex-wrap: nowrap;
+      gap: var(--space-2);
+      margin-bottom: var(--space-6);
+      margin-inline: calc(-1 * clamp(20px, 4vw, 56px));
+      padding-inline: clamp(20px, 4vw, 56px);
+      scroll-padding-inline: clamp(20px, 4vw, 56px);
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+      overscroll-behavior-x: contain;
+    }
+
+    .filtros::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filtro {
+      flex: 0 0 auto;
+      min-height: 40px;
+      padding: 0 var(--space-4);
+      font-size: var(--texto-chico);
+      white-space: nowrap;
+      scroll-snap-align: start;
+    }
+
+    .rejilla-casos {
+      gap: var(--space-3) var(--space-2);
+    }
+  }
+
+  @media (max-width: 360px) {
     .rejilla-casos {
       grid-template-columns: 1fr;
     }

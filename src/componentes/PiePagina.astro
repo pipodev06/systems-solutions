@@ -3,6 +3,7 @@ import { enlacesLegales, navegacionPrincipal } from "../datos/navegacion";
 import { servicios } from "../datos/servicios";
 import { sitio } from "../datos/sitio";
 import { enlaceWhatsapp } from "../lib/enlaces";
+import Logo from "./Logo.astro";
 
 const anio = new Date().getFullYear();
 const enlacesEmpresa = navegacionPrincipal.filter(
@@ -18,35 +19,10 @@ const enlacesEmpresa = navegacionPrincipal.filter(
         href="/"
         aria-label={`${sitio.nombre}, ir al inicio`}
       >
-        <span class="marca-pie-simbolo" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
-            <rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor"
-            ></rect>
-            <rect
-              x="13"
-              y="3"
-              width="8"
-              height="8"
-              rx="2"
-              fill="currentColor"
-              opacity="0.4"></rect>
-            <rect
-              x="3"
-              y="13"
-              width="8"
-              height="8"
-              rx="2"
-              fill="currentColor"
-              opacity="0.4"></rect>
-            <rect x="13" y="13" width="8" height="8" rx="2" fill="currentColor"
-            ></rect>
-          </svg>
-        </span>
-        <span>{sitio.nombre}</span>
+        <Logo tono="oscuro" />
       </a>
       <p class="descripcion-pie">{sitio.descripcionCorta}</p>
       <p class="atencion-pie">
-        <span class="punto-vivo" aria-hidden="true"></span>
         {sitio.atencion}
       </p>
     </div>
@@ -122,7 +98,7 @@ const enlacesEmpresa = navegacionPrincipal.filter(
 
 <style>
   .pie {
-    padding-top: var(--space-16);
+    padding-top: var(--space-20);
     padding-bottom: var(--space-8);
     background: var(--oscuro);
     color: var(--oscuro-texto);
@@ -133,8 +109,8 @@ const enlacesEmpresa = navegacionPrincipal.filter(
     grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 0.75fr));
     gap: var(--space-10);
     padding-bottom: var(--space-12);
-    border-bottom: 1px solid var(--oscuro-borde);
   }
+
 
   .marca-pie {
     display: inline-flex;
@@ -143,27 +119,16 @@ const enlacesEmpresa = navegacionPrincipal.filter(
     color: var(--oscuro-texto);
     text-decoration: none;
     font-family: var(--font-display);
-    font-size: 1.15rem;
-    font-weight: 700;
+    font-size: 1.25rem;
+    font-weight: 600;
     letter-spacing: -0.02em;
     margin-bottom: var(--space-4);
-  }
-
-  .marca-pie-simbolo {
-    width: 36px;
-    height: 36px;
-    display: grid;
-    place-items: center;
-    border-radius: 10px;
-    background: color-mix(in srgb, var(--oscuro-texto) 8%, transparent);
-    border: 1px solid var(--oscuro-borde);
-    color: var(--oscuro-texto);
   }
 
   .descripcion-pie {
     color: var(--oscuro-muted);
     max-width: 36ch;
-    font-size: 0.95rem;
+    font-size: 1rem;
     margin-bottom: var(--space-4);
   }
 
@@ -171,23 +136,13 @@ const enlacesEmpresa = navegacionPrincipal.filter(
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-    font-size: 0.82rem;
-    color: var(--oscuro-muted);
-  }
-
-  .punto-vivo {
-    width: 7px;
-    height: 7px;
-    border-radius: 999px;
-    background: #4cc38a;
-    box-shadow: 0 0 0 4px rgb(76 195 138 / 0.14);
+    font-size: 1rem;
+    color: var(--oscuro-texto);
   }
 
   .titulo-columna {
-    font-size: 0.8rem;
+    font-size: 1rem;
     font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
     color: var(--oscuro-texto);
     margin-bottom: var(--space-4);
   }
@@ -201,7 +156,7 @@ const enlacesEmpresa = navegacionPrincipal.filter(
   .enlace-pie {
     color: var(--oscuro-muted);
     text-decoration: none;
-    font-size: 0.92rem;
+    font-size: 1rem;
     overflow-wrap: anywhere;
     transition: color var(--dur-rapida) ease;
   }
@@ -216,7 +171,7 @@ const enlacesEmpresa = navegacionPrincipal.filter(
     gap: var(--space-4);
     padding-top: var(--space-6);
     color: var(--oscuro-muted);
-    font-size: 0.84rem;
+    font-size: 0.95rem;
   }
 
   .enlaces-legales {
@@ -246,7 +201,17 @@ const enlacesEmpresa = navegacionPrincipal.filter(
 
   @media (max-width: 560px) {
     .rejilla-pie {
-      grid-template-columns: 1fr;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-8) var(--space-5);
+      padding-bottom: var(--space-8);
+    }
+
+    .rejilla-pie > .columna:last-child {
+      grid-column: 1 / -1;
+    }
+
+    .pie {
+      padding-top: var(--space-12);
     }
 
     .base-pie {

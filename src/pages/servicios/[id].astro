@@ -3,9 +3,7 @@ import DisenoBase from "../../diseños/DisenoBase.astro";
 import EncabezadoPagina from "../../componentes/EncabezadoPagina.astro";
 import Boton from "../../componentes/Boton.astro";
 import IconoServicio from "../../componentes/IconoServicio.astro";
-import ProcesoPasos from "../../componentes/ProcesoPasos.astro";
 import PreguntaFrecuente from "../../componentes/PreguntaFrecuente.astro";
-import SeccionCta from "../../componentes/SeccionCta.astro";
 import { servicios, obtenerServicio } from "../../datos/servicios";
 import { preguntas } from "../../datos/preguntas";
 
@@ -21,7 +19,7 @@ const servicio = obtenerServicio(id ?? "")!;
 
 const otrosServicios = servicios.filter((item) => item.id !== servicio.id);
 const preguntasServicio = preguntas.slice(0, 4);
-const indice = servicios.findIndex((item) => item.id === servicio.id);
+const contacto = `/contacto?servicio=${servicio.id}`;
 ---
 
 <DisenoBase
@@ -30,7 +28,6 @@ const indice = servicios.findIndex((item) => item.id === servicio.id);
   rutaActiva="/servicios"
 >
   <EncabezadoPagina
-    etiqueta={`Servicio ${String(indice + 1).padStart(2, "0")}`}
     titulo={servicio.nombre}
     intro={servicio.resumen}
     migas={[
@@ -39,307 +36,160 @@ const indice = servicios.findIndex((item) => item.id === servicio.id);
       { etiqueta: servicio.nombre },
     ]}
   >
-    <Boton href={`/contacto?servicio=${servicio.id}`}
-      >Cotizar este servicio</Boton
-    >
-    <Boton href="/servicios" variante="secundario">Ver otros servicios</Boton>
+    <Boton href={contacto}>Cotizar este servicio</Boton>
   </EncabezadoPagina>
 
-  <section class="seccion">
-    <div class="contenedor rejilla-detalle">
-      <div class="detalle-principal">
-        <div class="bloque" data-revelar>
-          <div class="bloque-icono">
-            <IconoServicio id={servicio.id} tamano={26} />
-          </div>
-          <div>
-            <p class="bloque-etiqueta">Para quién es</p>
-            <p class="bloque-texto">{servicio.paraQuien}</p>
-          </div>
-        </div>
-
-        <div class="bloque-lista" data-revelar>
-          <h2 class="bloque-titulo">Qué incluye</h2>
-          <ul class="lista-marcas">
-            {servicio.incluye.map((item) => <li>{item}</li>)}
-          </ul>
-        </div>
-
-        <div class="resultado" data-revelar>
-          <p class="resultado-etiqueta">Resultado esperado</p>
-          <p class="resultado-texto">{servicio.resultado}</p>
-        </div>
-
-        <div class="bloque-lista" data-revelar>
-          <h2 class="bloque-titulo">Tecnologías y enfoque</h2>
-          <ul class="chips">
-            {
-              servicio.etiquetas.map((etiqueta) => (
-                <li class="chip">{etiqueta}</li>
-              ))
-            }
-          </ul>
-          <p class="bloque-nota">
-            Elegimos las herramientas según el proyecto. No imponemos una
-            tecnología: buscamos la que mejor se adapte a tu operación, tu
-            presupuesto y lo que ya usas.
-          </p>
-        </div>
+  <section class="seccion seccion-primera">
+    <div class="contenedor para-quien">
+      <div data-revelar>
+        <IconoServicio id={servicio.id} />
       </div>
-
-      <aside class="detalle-lateral" data-revelar>
-        <div class="tarjeta-lateral">
-          <p class="lateral-etiqueta">Siguiente paso</p>
-          <p class="lateral-titulo">Cuéntanos cómo trabajas hoy</p>
-          <p class="lateral-texto">
-            Con una descripción breve de tu operación podemos decirte si este
-            servicio es el adecuado y por dónde conviene empezar.
-          </p>
-          <Boton
-            href={`/contacto?servicio=${servicio.id}`}
-            clase="lateral-boton"
-          >
-            Enviar consulta
-          </Boton>
-        </div>
-
-        <div class="tarjeta-lateral tarjeta-simple">
-          <p class="lateral-etiqueta">Otros servicios</p>
-          <ul class="lista-otros">
-            {
-              otrosServicios.map((item) => (
-                <li>
-                  <a href={`/servicios/${item.id}`}>
-                    <span>{item.nombre}</span>
-                    <svg
-                      viewBox="0 0 20 20"
-                      width="15"
-                      height="15"
-                      fill="none"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M4 10h11M11 5.5 15.5 10 11 14.5"
-                        stroke="currentColor"
-                        stroke-width="1.7"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-      </aside>
+      <p class="para-quien-texto" data-revelar style="--retraso: 1">
+        {servicio.paraQuien}
+      </p>
     </div>
   </section>
 
-  <ProcesoPasos fondo />
+  <section class="seccion seccion-suave">
+    <div class="contenedor incluye">
+      <h2 class="titulo-seccion" data-revelar>Qué incluye</h2>
+      <ul class="incluye-lista">
+        {
+          servicio.incluye.map((item, i) => (
+            <li data-revelar style={`--retraso: ${i}`}>
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
 
   <section class="seccion">
-    <div class="contenedor rejilla-preguntas">
-      <div data-revelar>
-        <p class="etiqueta-seccion">Preguntas frecuentes</p>
-        <h2 class="titulo-seccion">Antes de empezar</h2>
-        <p class="intro-seccion intro-preguntas">
-          Las dudas más comunes sobre tiempos, alcance y soporte.
+    <div class="contenedor">
+      <div class="resultado" data-revelar>
+        <p class="resultado-texto">{servicio.resultado}</p>
+        <p class="resultado-plazo">
+          Plazo orientativo: <strong>{servicio.plazo}</strong>
         </p>
       </div>
-      <div class="lista-preguntas">
+    </div>
+  </section>
+
+  <section class="seccion seccion-suave">
+    <div class="contenedor rejilla-preguntas">
+      <div data-revelar>
+        <h2 class="titulo-seccion">Antes de empezar</h2>
+        <p class="intro-seccion intro-preguntas">
+          Lo que más nos preguntan.
+        </p>
+      </div>
+      <div data-revelar style="--retraso: 1">
         {
-          preguntasServicio.map((item, i) => (
-            <div data-revelar style={`--retraso: ${i}`}>
-              <PreguntaFrecuente
-                pregunta={item.pregunta}
-                respuesta={item.respuesta}
-              />
-            </div>
+          preguntasServicio.map((item) => (
+            <PreguntaFrecuente
+              pregunta={item.pregunta}
+              respuesta={item.respuesta}
+            />
           ))
         }
       </div>
     </div>
   </section>
 
-  <SeccionCta
-    titulo={`¿Necesitas ${servicio.nombre.toLowerCase()}?`}
-    texto="Escríbenos con lo que tienes en mente. Te respondemos con una propuesta inicial y sin compromiso."
-  />
+  <section class="seccion">
+    <div class="contenedor otros">
+      <h2 class="titulo-seccion" data-revelar>Otros servicios</h2>
+      <ul class="otros-lista">
+        {
+          otrosServicios.map((item, i) => (
+            <li data-revelar style={`--retraso: ${i}`}>
+              <a href={`/servicios/${item.id}`}>
+                <span class="otros-nombre">{item.nombre}</span>
+                <span class="otros-resumen">{item.resumen}</span>
+                <span class="otros-flecha" aria-hidden="true">
+                  →
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
 </DisenoBase>
 
 <style>
-  .rejilla-detalle {
+  /* Para quién es */
+  .para-quien {
     display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(300px, 0.7fr);
-    gap: var(--space-12);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 6rem);
+    align-items: center;
+  }
+
+  .para-quien-texto {
+    font-family: var(--font-display);
+    font-size: var(--texto-subtitulo);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    max-width: 24ch;
+    text-wrap: balance;
+  }
+
+  /* Qué incluye */
+  .incluye {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 6vw, 6rem);
     align-items: start;
   }
 
-  .detalle-principal {
+  .incluye-lista {
     display: flex;
     flex-direction: column;
     gap: var(--space-8);
   }
 
-  .bloque {
-    display: flex;
-    gap: var(--space-5);
-    padding: var(--space-6);
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
+  .incluye-lista li {
+    font-size: var(--texto-subtitulo);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    max-width: 30ch;
   }
 
-  .bloque-icono {
-    flex-shrink: 0;
-  }
-
-  .bloque-etiqueta,
-  .resultado-etiqueta {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--primary);
-    margin-bottom: var(--space-2);
-  }
-
-  .bloque-texto {
-    color: var(--text-muted);
-    font-size: 1rem;
-  }
-
-  .bloque-titulo {
-    font-family: var(--font-display);
-    font-size: 1.35rem;
-    letter-spacing: -0.02em;
-    color: var(--text);
-    margin-bottom: var(--space-4);
-  }
-
-  .bloque-nota {
-    margin-top: var(--space-5);
-    font-size: 0.92rem;
-    color: var(--text-muted);
-    max-width: 64ch;
-  }
-
+  /* Resultado */
   .resultado {
-    padding: var(--space-6);
-    border: 1px solid var(--primary-borde);
+    padding: clamp(2.5rem, 7vw, 6rem);
     border-radius: var(--radius-md);
     background: var(--primary-soft);
+    color: var(--text);
   }
 
   .resultado-texto {
     font-family: var(--font-display);
-    font-size: clamp(1.15rem, 2vw, 1.45rem);
-    line-height: 1.35;
-    letter-spacing: -0.02em;
-    color: var(--text);
-    max-width: 40ch;
-  }
-
-  .detalle-lateral {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-    position: sticky;
-    top: 104px;
-  }
-
-  .tarjeta-lateral {
-    padding: var(--space-6);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    background: var(--oscuro);
-    color: var(--oscuro-texto);
-  }
-
-  .tarjeta-simple {
-    background: var(--surface);
-    color: var(--text);
-  }
-
-  .lateral-etiqueta {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: clamp(1.5rem, 2.6vw, 2.25rem);
     font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #7fd0ca;
-    margin-bottom: var(--space-3);
-  }
-
-  .tarjeta-simple .lateral-etiqueta {
-    color: var(--text-suave);
-  }
-
-  .lateral-titulo {
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    line-height: 1.2;
+    line-height: 1.15;
     letter-spacing: -0.02em;
-    margin-bottom: var(--space-3);
+    max-width: 28ch;
+    text-wrap: balance;
   }
 
-  .lateral-texto {
-    font-size: 0.92rem;
-    color: var(--oscuro-muted);
-    margin-bottom: var(--space-5);
+  .resultado-plazo {
+    margin-top: var(--space-8);
   }
 
-  .lateral-boton {
-    width: 100%;
+  .resultado-plazo strong {
+    font-weight: 600;
   }
 
-  .lista-otros {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .lista-otros a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3);
-    padding-block: var(--space-3);
-    border-bottom: 1px solid var(--border);
-    color: var(--text);
-    text-decoration: none;
-    font-size: 0.94rem;
-    font-weight: 500;
-  }
-
-  .lista-otros li:first-child a {
-    padding-top: 0;
-  }
-
-  .lista-otros li:last-child a {
-    border-bottom: none;
-    padding-bottom: 0;
-  }
-
-  .lista-otros a svg {
-    color: var(--text-suave);
-    transition: transform var(--dur-media) var(--ease-salida);
-  }
-
-  .lista-otros a:hover {
-    color: var(--primary);
-  }
-
-  .lista-otros a:hover svg {
-    transform: translateX(3px);
-    color: var(--primary);
-  }
-
+  /* Preguntas */
   .rejilla-preguntas {
     display: grid;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: var(--space-16);
+    gap: clamp(2rem, 6vw, 6rem);
     align-items: start;
   }
 
@@ -347,20 +197,190 @@ const indice = servicios.findIndex((item) => item.id === servicio.id);
     margin-bottom: 0;
   }
 
-  @media (max-width: 1000px) {
-    .rejilla-detalle {
-      grid-template-columns: 1fr;
-    }
+  /* Otros servicios */
+  .otros-lista {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-top: var(--space-8);
+  }
 
-    .detalle-lateral {
-      position: static;
-    }
+  .otros-lista a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: var(--space-8);
+    align-items: center;
+    padding: var(--space-6) var(--space-8);
+    border-radius: var(--radius-md);
+    color: var(--text);
+    text-decoration: none;
+    transition: background-color var(--dur-rapida) ease;
+  }
+
+  .otros-lista a:hover {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+
+  .otros-nombre {
+    font-size: var(--texto-subtitulo);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .otros-resumen {
+    color: var(--text-muted);
+  }
+
+  .otros-flecha {
+    font-size: var(--texto-subtitulo);
+    color: var(--primary-tinta);
+    transition: transform var(--dur-media) var(--ease-salida);
+  }
+
+  .otros-lista a:hover .otros-flecha {
+    transform: translateX(4px);
   }
 
   @media (max-width: 900px) {
+    .para-quien,
+    .incluye,
     .rejilla-preguntas {
       grid-template-columns: 1fr;
-      gap: var(--space-8);
+    }
+
+    .otros-lista a {
+      grid-template-columns: minmax(0, 1fr) auto;
+      padding: var(--space-5);
+    }
+
+    .otros-resumen {
+      display: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .seccion {
+      padding-block: var(--space-16);
+    }
+
+    .seccion-primera {
+      padding-top: 0;
+    }
+
+    /* Ilustración pequeña al lado de la frase */
+    .para-quien {
+      grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+
+    .para-quien :global(.ilustracion) {
+      aspect-ratio: 1;
+      max-height: 200px;
+      padding: var(--space-2);
+      border-radius: var(--radius-sm);
+    }
+
+    .para-quien-texto {
+      font-size: 1.125rem;
+      line-height: 1.3;
+    }
+
+    /* Qué incluye: dos columnas de bloques cortos */
+    .incluye {
+      gap: var(--space-6);
+    }
+
+    .incluye .titulo-seccion {
+      margin-bottom: 0;
+    }
+
+    .incluye-lista {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-2);
+    }
+
+    .incluye-lista li {
+      padding: var(--space-4);
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      font-size: var(--texto-chico);
+      font-weight: 500;
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+
+    .resultado {
+      padding: var(--space-6);
+    }
+
+    .resultado-texto {
+      font-size: 1.35rem;
+    }
+
+    .resultado-plazo {
+      margin-top: var(--space-4);
+    }
+
+    .rejilla-preguntas {
+      gap: var(--space-6);
+    }
+
+    .rejilla-preguntas .titulo-seccion {
+      margin-bottom: var(--space-2);
+    }
+
+    /* Otros servicios: carrusel horizontal */
+    .otros .titulo-seccion {
+      margin-bottom: 0;
+    }
+
+    .otros-lista {
+      flex-direction: row;
+      gap: var(--space-3);
+      margin-top: var(--space-6);
+      margin-inline: calc(-1 * clamp(20px, 4vw, 56px));
+      padding-inline: clamp(20px, 4vw, 56px);
+      scroll-padding-inline: clamp(20px, 4vw, 56px);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      overscroll-behavior-x: contain;
+    }
+
+    .otros-lista::-webkit-scrollbar {
+      display: none;
+    }
+
+    .otros-lista li {
+      flex: 0 0 75%;
+      scroll-snap-align: start;
+    }
+
+    .otros-lista a {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-2);
+      height: 100%;
+      padding: var(--space-5);
+      background: var(--surface-2);
+    }
+
+    .otros-nombre {
+      font-size: 1.2rem;
+      line-height: 1.15;
+    }
+
+    .otros-resumen {
+      display: block;
+      font-size: var(--texto-chico);
+      line-height: 1.4;
+    }
+
+    .otros-flecha {
+      margin-top: auto;
     }
   }
 </style>

@@ -1,0 +1,337 @@
+---
+/*
+  Ilustración 3D (solo CSS) de cómo funciona un sistema:
+  abajo tus datos, en medio los módulos del sistema y arriba los reportes.
+  Las capas flotan despacio y la escena se inclina un poco con el puntero.
+  Es decorativa: el significado está en el texto de la página.
+*/
+const modulos = ["Ventas", "Inventario", "Clientes", "Compras"];
+const barras = [42, 64, 50, 82, 70];
+---
+
+<div class="ilustracion" data-ilustracion-sistema aria-hidden="true">
+  <div class="escena">
+    <div class="capa capa-datos">
+      <span class="capa-nombre">Tus datos</span>
+      <div class="hoja">
+        {Array.from({ length: 24 }).map(() => <span />)}
+      </div>
+    </div>
+
+    <div class="capa capa-sistema">
+      <span class="capa-nombre">Tu sistema</span>
+      <div class="modulos">
+        {modulos.map((modulo) => <span class="modulo">{modulo}</span>)}
+      </div>
+    </div>
+
+    <div class="capa capa-reportes">
+      <span class="capa-nombre">Tus reportes</span>
+      <div class="barras">
+        {barras.map((alto) => <span style={`--alto: ${alto}%`} />)}
+      </div>
+    </div>
+
+    <span class="haz haz-1"></span>
+    <span class="haz haz-2"></span>
+  </div>
+</div>
+
+<script>
+  const ilustraciones = document.querySelectorAll<HTMLElement>(
+    "[data-ilustracion-sistema]",
+  );
+  const reducir = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const finoPuntero = window.matchMedia("(pointer: fine)");
+
+  ilustraciones.forEach((ilustracion) => {
+    if (reducir.matches || !finoPuntero.matches) return;
+    const zona = ilustracion.closest("section") ?? ilustracion;
+    let pendiente = false;
+    let x = 0;
+    let y = 0;
+
+    zona.addEventListener("pointermove", (evento) => {
+      const caja = zona.getBoundingClientRect();
+      x = (evento.clientX - caja.left) / caja.width - 0.5;
+      y = (evento.clientY - caja.top) / caja.height - 0.5;
+      if (pendiente) return;
+      pendiente = true;
+      requestAnimationFrame(() => {
+        pendiente = false;
+        ilustracion.style.setProperty("--giro-x", `${(-y * 8).toFixed(2)}deg`);
+        ilustracion.style.setProperty("--giro-z", `${(x * 10).toFixed(2)}deg`);
+      });
+    });
+
+    zona.addEventListener("pointerleave", () => {
+      ilustracion.style.setProperty("--giro-x", "0deg");
+      ilustracion.style.setProperty("--giro-z", "0deg");
+    });
+  });
+</script>
+
+<style>
+  .ilustracion {
+    --lado: clamp(220px, 23vw, 330px);
+    --grosor: 14px;
+    --giro-x: 0deg;
+    --giro-z: 0deg;
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: calc(var(--lado) * 1.7);
+    perspective: 1800px;
+  }
+
+  .escena {
+    position: relative;
+    width: var(--lado);
+    height: var(--lado);
+    transform-style: preserve-3d;
+    transform: rotateX(calc(58deg + var(--giro-x)))
+      rotateZ(calc(-40deg + var(--giro-z)));
+    transition: transform 900ms var(--ease-salida);
+    margin-top: calc(var(--lado) * 0.35);
+  }
+
+  .capa {
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    transform-style: preserve-3d;
+    padding: calc(var(--lado) * 0.08);
+    animation: flotar 7s ease-in-out infinite;
+  }
+
+  /* Canto de cada capa para darle grosor */
+  .capa::before,
+  .capa::after {
+    content: "";
+    position: absolute;
+    border-radius: 0 0 10px 10px;
+    background: var(--canto);
+  }
+
+  .capa::before {
+    left: 10px;
+    right: 10px;
+    bottom: 0;
+    height: var(--grosor);
+    transform-origin: bottom;
+    transform: rotateX(-90deg);
+  }
+
+  .capa::after {
+    top: 10px;
+    bottom: 10px;
+    right: 0;
+    width: var(--grosor);
+    transform-origin: right;
+    transform: rotateY(90deg);
+    border-radius: 0 10px 10px 0;
+  }
+
+  .capa-datos {
+    --z: 0px;
+    --canto: var(--canto-oscuro);
+    background: var(--oscuro);
+  }
+
+  .capa-sistema {
+    --z: calc(var(--lado) * 0.46);
+    --canto: var(--canto-primary);
+    background: var(--primary);
+    animation-delay: -2.3s;
+  }
+
+  .capa-reportes {
+    --z: calc(var(--lado) * 0.92);
+    --canto: var(--primary-borde);
+    background: var(--primary-soft);
+    animation-delay: -4.6s;
+  }
+
+  .capa {
+    transform: translateZ(var(--z));
+  }
+
+  @keyframes flotar {
+    0%,
+    100% {
+      transform: translateZ(var(--z));
+    }
+    50% {
+      transform: translateZ(calc(var(--z) + 10px));
+    }
+  }
+
+  .capa-nombre {
+    position: absolute;
+    left: calc(var(--lado) * 0.08);
+    bottom: calc(var(--lado) * 0.05);
+    font-size: clamp(0.8rem, 1.1vw, 1rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .capa-datos .capa-nombre {
+    color: var(--oscuro-texto);
+  }
+
+  .capa-sistema .capa-nombre {
+    color: var(--primary-contrast);
+  }
+
+  .capa-reportes .capa-nombre {
+    color: var(--text);
+  }
+
+  /* Hoja de cálculo: la información suelta de hoy */
+  .hoja {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+    height: 62%;
+  }
+
+  .hoja span {
+    border-radius: 3px;
+    background: var(--oscuro-2);
+  }
+
+  .hoja span:nth-child(7n + 3),
+  .hoja span:nth-child(5n + 1) {
+    background: var(--oscuro-borde);
+  }
+
+  /* Módulos del sistema */
+  .modulos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    height: 68%;
+  }
+
+  .modulo {
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: rgb(255 255 255 / 0.94);
+    color: var(--oscuro);
+    font-size: clamp(0.7rem, 0.95vw, 0.9rem);
+    font-weight: 600;
+  }
+
+  /* Reportes */
+  .barras {
+    display: flex;
+    align-items: flex-end;
+    gap: 8%;
+    height: 64%;
+    padding-inline: 4%;
+  }
+
+  .barras span {
+    flex: 1;
+    height: var(--alto);
+    border-radius: 6px 6px 2px 2px;
+    background: var(--oscuro);
+    transform-origin: bottom;
+    animation: crecer 5s var(--ease-salida) infinite;
+  }
+
+  .barras span:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .barras span:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  .barras span:nth-child(4) {
+    animation-delay: 0.45s;
+  }
+  .barras span:nth-child(5) {
+    animation-delay: 0.6s;
+  }
+
+  .barras span:last-child {
+    background: var(--fucsia);
+  }
+
+  @keyframes crecer {
+    0%,
+    12% {
+      transform: scaleY(0.25);
+    }
+    35%,
+    100% {
+      transform: scaleY(1);
+    }
+  }
+
+  /* Haces de datos que suben entre capas */
+  .haz {
+    position: absolute;
+    width: 6px;
+    height: calc(var(--lado) * 0.92);
+    border-radius: 999px;
+    background: var(--primary-soft);
+    transform-origin: bottom;
+    transform: rotateX(-90deg);
+    bottom: 50%;
+    opacity: 0.85;
+  }
+
+  .haz-1 {
+    left: 30%;
+  }
+
+  .haz-2 {
+    left: 68%;
+  }
+
+  .haz::after {
+    content: "";
+    position: absolute;
+    left: -3px;
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background: var(--primary);
+    animation: subir 3.2s linear infinite;
+  }
+
+  .haz-2::after {
+    background: var(--fucsia);
+    animation-delay: -1.6s;
+  }
+
+  @keyframes subir {
+    from {
+      bottom: 0;
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    85% {
+      opacity: 1;
+    }
+    to {
+      bottom: calc(100% - 12px);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .capa,
+    .barras span,
+    .haz::after {
+      animation: none;
+    }
+
+    .escena {
+      transition: none;
+    }
+  }
+</style>

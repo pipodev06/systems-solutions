@@ -8,80 +8,59 @@ import { sitio } from "../datos/sitio";
 import { enlaceWhatsapp } from "../lib/enlaces";
 
 const descripcion =
-  "Escríbenos para contar tu necesidad. Respondemos con una propuesta inicial clara y sin compromiso.";
+  "Cuéntanos cómo trabajas hoy y qué te quita tiempo. Te respondemos con una propuesta inicial.";
 
-const canales = [
-  {
-    titulo: "WhatsApp",
-    texto: "La forma más rápida de conversar y compartir detalles.",
-    valor: `+51 ${sitio.telefono}`,
-    href: enlaceWhatsapp(),
-    externo: true,
-  },
-  {
-    titulo: "Correo",
-    texto: "Para consultas más detalladas o documentos adjuntos.",
-    valor: sitio.correo,
-    href: `mailto:${sitio.correo}`,
-    externo: false,
-  },
+// Permite partir el correo justo antes de la arroba en pantallas estrechas.
+const [usuarioCorreo, dominioCorreo] = sitio.correo.split("@");
+
+const despues = [
+  "Leemos lo que nos cuentas.",
+  "Te escribimos si falta algún dato.",
+  "Recibes una propuesta con alcance, plazo y costo.",
 ];
 ---
 
 <DisenoBase titulo="Contacto" descripcion={descripcion} rutaActiva="/contacto">
   <EncabezadoPagina
-    etiqueta="Contacto"
-    titulo="Cuéntanos qué necesitas ordenar"
-    intro="Describe tu situación con tus palabras: cómo trabajas hoy, qué te quita tiempo y qué te gustaría tener claro. Con eso podemos orientarte."
+    titulo="Cuéntanos cómo trabajas hoy"
+    intro="Con tus palabras: qué haces a mano y qué te quita más tiempo."
     migas={[{ etiqueta: "Inicio", href: "/" }, { etiqueta: "Contacto" }]}
   />
 
   <section class="seccion">
     <div class="contenedor rejilla-contacto">
-      <div class="columna-formulario">
-        <FormularioContacto />
-      </div>
+      <FormularioContacto />
 
       <aside class="columna-info">
-        <div class="bloque-info" data-revelar>
-          <p class="info-etiqueta">Canales directos</p>
+        <div class="canales" data-revelar>
+          <h2 class="info-titulo">¿Prefieres escribir directo?</h2>
           <ul class="lista-canales">
-            {
-              canales.map((canal) => (
-                <li class="canal">
-                  <p class="canal-titulo">{canal.titulo}</p>
-                  <p class="canal-texto">{canal.texto}</p>
-                  <a
-                    class="canal-enlace"
-                    href={canal.href}
-                    target={canal.externo ? "_blank" : undefined}
-                    rel={canal.externo ? "noopener noreferrer" : undefined}
-                  >
-                    {canal.valor}
-                  </a>
-                </li>
-              ))
-            }
+            <li>
+              <span class="canal-nombre">WhatsApp</span>
+              <a
+                class="canal-enlace"
+                href={enlaceWhatsapp()}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                +51 {sitio.telefono}
+              </a>
+            </li>
+            <li>
+              <span class="canal-nombre">Correo</span>
+              <a class="canal-enlace" href={`mailto:${sitio.correo}`}>
+                {usuarioCorreo}<wbr />@{dominioCorreo}
+              </a>
+            </li>
           </ul>
         </div>
 
-        <div class="bloque-info bloque-oscuro" data-revelar>
-          <p class="info-etiqueta">Atención</p>
-          <p class="info-titulo">{sitio.atencion}</p>
-          <p class="info-texto">
-            Trabajamos de forma remota. Coordinamos reuniones, revisión de
-            avances y entrega por los canales que ya uses, con horarios
-            acordados según tu disponibilidad.
-          </p>
-        </div>
-
-        <div class="bloque-info" data-revelar>
-          <p class="info-etiqueta">Qué pasa después</p>
-          <ol class="lista-pasos-info">
-            <li>Revisamos lo que nos cuentas.</li>
-            <li>Te escribimos para aclarar dudas puntuales.</li>
-            <li>Recibes una propuesta inicial con alcance y siguiente paso.</li>
+        <div class="despues" data-revelar style="--retraso: 1">
+          <h2 class="info-titulo">Qué pasa después</h2>
+          <ol class="lista-despues">
+            {despues.map((paso) => <li>{paso}</li>)}
           </ol>
+          <p class="atencion">{sitio.atencion}.</p>
         </div>
       </aside>
     </div>
@@ -89,22 +68,14 @@ const canales = [
 
   <section class="seccion seccion-suave">
     <div class="contenedor rejilla-preguntas">
-      <div data-revelar>
-        <p class="etiqueta-seccion">Preguntas frecuentes</p>
-        <h2 class="titulo-seccion">Antes de escribir</h2>
-        <p class="intro-seccion intro-preguntas">
-          Respuestas rápidas a las dudas más comunes.
-        </p>
-      </div>
-      <div class="lista-preguntas">
+      <h2 class="titulo-seccion" data-revelar>Antes de escribir</h2>
+      <div class="lista-preguntas" data-revelar style="--retraso: 1">
         {
-          preguntas.map((item, i) => (
-            <div data-revelar style={`--retraso: ${i}`}>
-              <PreguntaFrecuente
-                pregunta={item.pregunta}
-                respuesta={item.respuesta}
-              />
-            </div>
+          preguntas.map((item) => (
+            <PreguntaFrecuente
+              pregunta={item.pregunta}
+              respuesta={item.respuesta}
+            />
           ))
         }
       </div>
@@ -115,42 +86,23 @@ const canales = [
 <style>
   .rejilla-contacto {
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
-    gap: var(--space-8);
+    grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.6fr);
+    gap: clamp(2rem, 4vw, 4rem);
     align-items: start;
   }
 
   .columna-info {
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
+    gap: var(--space-12);
   }
 
-  .bloque-info {
-    padding: var(--space-6);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    background: var(--surface);
-  }
-
-  .bloque-oscuro {
-    background: var(--oscuro);
-    border-color: var(--oscuro);
-    color: var(--oscuro-texto);
-  }
-
-  .info-etiqueta {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
+  .info-titulo {
+    font-size: var(--texto-subtitulo);
     font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--primary);
-    margin-bottom: var(--space-4);
-  }
-
-  .bloque-oscuro .info-etiqueta {
-    color: #7fd0ca;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: var(--space-5);
   }
 
   .lista-canales {
@@ -159,87 +111,47 @@ const canales = [
     gap: var(--space-5);
   }
 
-  .canal-titulo {
-    font-family: var(--font-display);
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 2px;
+  .lista-canales li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
   }
 
-  .canal-texto {
-    font-size: 0.86rem;
+  .canal-nombre {
     color: var(--text-muted);
-    margin-bottom: var(--space-2);
   }
 
   .canal-enlace {
-    font-size: 0.95rem;
+    font-size: clamp(1.2rem, 1.6vw, 1.45rem);
     font-weight: 600;
-    color: var(--primary);
-    text-decoration: none;
-    word-break: break-word;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
   }
 
-  .canal-enlace:hover {
-    text-decoration: underline;
+  .despues {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-radius: var(--radius-md);
+    background: var(--oscuro);
+    color: var(--oscuro-texto);
   }
 
-  .info-titulo {
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    line-height: 1.25;
-    letter-spacing: -0.02em;
-    margin-bottom: var(--space-2);
-  }
-
-  .info-texto {
-    font-size: 0.9rem;
-    color: var(--oscuro-muted);
-  }
-
-  .lista-pasos-info {
+  .lista-despues {
     display: flex;
     flex-direction: column;
-    gap: var(--space-3);
-    counter-reset: paso-info;
+    gap: var(--space-4);
   }
 
-  .lista-pasos-info li {
-    position: relative;
-    padding-left: var(--space-8);
-    font-size: 0.92rem;
-    color: var(--text-muted);
-    counter-increment: paso-info;
-  }
-
-  .lista-pasos-info li::before {
-    content: counter(paso-info);
-    position: absolute;
-    left: 0;
-    top: 0;
-    display: grid;
-    place-items: center;
-    width: 22px;
-    height: 22px;
-    border-radius: 999px;
-    background: var(--primary-soft);
-    border: 1px solid var(--primary-borde);
-    color: var(--primary);
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    font-weight: 700;
+  .atencion {
+    margin-top: var(--space-8);
+    color: var(--oscuro-muted);
+    font-size: var(--texto-chico);
   }
 
   .rejilla-preguntas {
     display: grid;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: var(--space-16);
+    gap: clamp(2rem, 6vw, 6rem);
     align-items: start;
-  }
-
-  .intro-preguntas {
-    margin-bottom: 0;
   }
 
   @media (max-width: 1000px) {
@@ -251,7 +163,95 @@ const canales = [
   @media (max-width: 900px) {
     .rejilla-preguntas {
       grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+
+    .rejilla-preguntas .titulo-seccion {
+      margin-bottom: 0;
+    }
+
+    /* Canales y pasos lado a lado en tablet */
+    .columna-info {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+      align-items: start;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .seccion {
+      padding-top: 0;
+      padding-bottom: var(--space-16);
+    }
+
+    .seccion-suave {
+      padding-top: var(--space-16);
+    }
+
+    .rejilla-contacto {
+      gap: var(--space-10);
+    }
+
+    .columna-info {
+      grid-template-columns: 1fr;
       gap: var(--space-8);
+    }
+
+    .info-titulo {
+      font-size: 1.2rem;
+      margin-bottom: var(--space-4);
+    }
+
+    /* Canales de contacto: dos fichas táctiles */
+    .lista-canales {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-2);
+    }
+
+    .lista-canales li {
+      position: relative;
+      justify-content: space-between;
+      gap: var(--space-2);
+      min-height: 88px;
+      padding: var(--space-4) var(--space-3);
+      border-radius: var(--radius-md);
+      background: var(--primary-soft);
+    }
+
+    .canal-nombre {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .canal-enlace {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      line-height: 1.3;
+      letter-spacing: 0;
+      overflow-wrap: normal;
+      text-decoration: none;
+    }
+
+    /* Toda la ficha es el enlace */
+    .canal-enlace::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+    }
+
+    .despues {
+      padding: var(--space-6);
+    }
+
+    .lista-despues {
+      gap: var(--space-3);
+    }
+
+    .atencion {
+      margin-top: var(--space-5);
     }
   }
 </style>
