@@ -1,5 +1,6 @@
 ---
 import Boton from "./Boton.astro";
+import Logo from "./Logo.astro";
 import { navegacionPrincipal } from "../datos/navegacion";
 import { sitio } from "../datos/sitio";
 
@@ -16,34 +17,7 @@ const esActiva = (href: string) =>
 <header class="cabecera" data-cabecera>
   <div class="contenedor barra">
     <a class="marca" href="/" aria-label={`${sitio.nombre}, ir al inicio`}>
-      <span class="marca-simbolo" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
-          <rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor"
-          ></rect>
-          <rect
-            x="13"
-            y="3"
-            width="8"
-            height="8"
-            rx="2"
-            fill="currentColor"
-            opacity="0.4"></rect>
-          <rect
-            x="3"
-            y="13"
-            width="8"
-            height="8"
-            rx="2"
-            fill="currentColor"
-            opacity="0.4"></rect>
-          <rect x="13" y="13" width="8" height="8" rx="2" fill="currentColor"
-          ></rect>
-        </svg>
-      </span>
-      <span class="marca-texto">
-        <span class="marca-nombre">{sitio.nombre}</span>
-        <span class="marca-bajada">Sistemas y automatización</span>
-      </span>
+      <Logo />
     </a>
 
     <nav class="navegacion" id="navegacion-principal" aria-label="Principal">
@@ -86,47 +60,6 @@ const esActiva = (href: string) =>
 
     <div class="acciones-barra">
       <button
-        class="boton-tema"
-        type="button"
-        data-boton-tema
-        aria-pressed="false"
-        aria-label="Activar modo oscuro"
-        title="Activar modo oscuro"
-      >
-        <span class="solo-lectores">Activar modo oscuro</span>
-        <svg
-          class="icono-tema icono-luna"
-          viewBox="0 0 24 24"
-          width="18"
-          height="18"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"
-            stroke="currentColor"
-            stroke-width="1.6"
-            stroke-linejoin="round"></path>
-        </svg>
-        <svg
-          class="icono-tema icono-sol"
-          viewBox="0 0 24 24"
-          width="18"
-          height="18"
-          fill="none"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"
-          ></circle>
-          <path
-            d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"
-            stroke="currentColor"
-            stroke-width="1.6"
-            stroke-linecap="round"></path>
-        </svg>
-      </button>
-
-      <button
         class="boton-menu"
         type="button"
         aria-expanded="false"
@@ -148,46 +81,6 @@ const esActiva = (href: string) =>
   const cabecera = document.querySelector<HTMLElement>("[data-cabecera]");
   const boton = document.getElementById("boton-menu");
   const nav = document.getElementById("navegacion-principal");
-  const botonTema =
-    document.querySelector<HTMLButtonElement>("[data-boton-tema]");
-  const metaTema = document.querySelector<HTMLMetaElement>(
-    'meta[name="theme-color"]',
-  );
-  const CLAVE_TEMA = "tema";
-
-  const aplicarTema = (tema: "claro" | "oscuro") => {
-    const oscuro = tema === "oscuro";
-    document.documentElement.dataset.tema = tema;
-
-    if (metaTema) metaTema.content = oscuro ? "#101a19" : "#ffffff";
-    if (!botonTema) return;
-
-    const etiqueta = oscuro ? "Activar modo claro" : "Activar modo oscuro";
-    botonTema.setAttribute("aria-pressed", String(oscuro));
-    botonTema.setAttribute("aria-label", etiqueta);
-    botonTema.setAttribute("title", etiqueta);
-    const lector = botonTema.querySelector(".solo-lectores");
-    if (lector) lector.textContent = etiqueta;
-  };
-
-  if (botonTema) {
-    const temaInicial =
-      document.documentElement.dataset.tema === "oscuro" ? "oscuro" : "claro";
-    aplicarTema(temaInicial);
-
-    botonTema.addEventListener("click", () => {
-      const actual =
-        document.documentElement.dataset.tema === "oscuro" ? "oscuro" : "claro";
-      const nuevo = actual === "oscuro" ? "claro" : "oscuro";
-      aplicarTema(nuevo);
-      try {
-        window.localStorage.setItem(CLAVE_TEMA, nuevo);
-      } catch {
-        /* sin persistencia si el navegador la bloquea */
-      }
-    });
-  }
-
   if (cabecera) {
     let pendiente = false;
 
@@ -246,19 +139,12 @@ const esActiva = (href: string) =>
     position: sticky;
     top: 0;
     z-index: 80;
-    background: color-mix(in srgb, var(--bg) 92%, transparent);
-    border-bottom: 1px solid transparent;
-    backdrop-filter: blur(14px) saturate(1.1);
-    transition:
-      border-color var(--dur-media) ease,
-      box-shadow var(--dur-media) ease,
-      background-color var(--dur-media) ease;
+    background: var(--bg);
+    transition: background-color var(--dur-media) ease;
   }
 
   .cabecera.compacta {
-    background: color-mix(in srgb, var(--bg) 96%, transparent);
-    border-bottom-color: var(--border);
-    box-shadow: 0 12px 34px -30px rgb(16 29 28 / 0.5);
+    background: var(--surface-2);
   }
 
   .barra {
@@ -279,42 +165,6 @@ const esActiva = (href: string) =>
     flex-shrink: 0;
   }
 
-  .marca-simbolo {
-    width: 42px;
-    height: 42px;
-    display: grid;
-    place-items: center;
-    color: var(--primary);
-    background: var(--primary-soft);
-    border: 1px solid var(--primary-borde);
-    border-radius: 12px;
-    transition: transform var(--dur-media) var(--ease-salida);
-  }
-
-  .marca:hover .marca-simbolo {
-    transform: rotate(-4deg);
-  }
-
-  .marca-texto {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.15;
-  }
-
-  .marca-nombre {
-    font-family: var(--font-display);
-    font-size: 1.06rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-
-  .marca-bajada {
-    font-size: 0.68rem;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    color: var(--text-muted);
-  }
-
   .navegacion {
     display: flex;
     align-items: center;
@@ -331,9 +181,9 @@ const esActiva = (href: string) =>
     position: relative;
     display: inline-block;
     padding-block: 6px;
-    color: var(--text-muted);
+    color: var(--text);
     text-decoration: none;
-    font-size: 0.94rem;
+    font-size: 1.0625rem;
     font-weight: 500;
     transition: color var(--dur-rapida) ease;
   }
@@ -374,17 +224,17 @@ const esActiva = (href: string) =>
     gap: var(--space-2);
     color: var(--text);
     text-decoration: none;
-    font-size: 0.88rem;
-    font-weight: 600;
+    font-size: 1rem;
+    font-weight: 500;
     white-space: nowrap;
   }
 
   .telefono-nav svg {
-    color: var(--primary);
+    color: var(--primary-tinta);
   }
 
   .telefono-nav:hover {
-    color: var(--primary);
+    color: var(--primary-tinta);
   }
 
   .acciones-barra {
@@ -394,48 +244,15 @@ const esActiva = (href: string) =>
     flex-shrink: 0;
   }
 
-  .boton-tema {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: var(--surface);
-    color: var(--text);
-    transition:
-      border-color var(--dur-rapida) ease,
-      color var(--dur-rapida) ease,
-      background-color var(--dur-rapida) ease;
-  }
-
-  .boton-tema:hover {
-    border-color: var(--primary);
-    color: var(--primary);
-  }
-
-  .boton-tema .icono-sol {
-    display: none;
-  }
-
-  :global(:root[data-tema="oscuro"]) .boton-tema .icono-luna {
-    display: none;
-  }
-
-  :global(:root[data-tema="oscuro"]) .boton-tema .icono-sol {
-    display: block;
-  }
-
   .boton-menu {
     display: none;
     width: 44px;
     height: 44px;
     align-items: center;
     justify-content: center;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: var(--surface);
+    border: 0;
+    border-radius: 999px;
+    background: var(--surface-2);
     color: var(--text);
   }
 
@@ -483,25 +300,10 @@ const esActiva = (href: string) =>
       gap: var(--space-2);
     }
 
-    .marca-simbolo {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-    }
-
-    .marca-nombre {
-      font-size: 0.95rem;
-    }
-
-    .marca-bajada {
-      display: none;
-    }
-
     .acciones-barra {
       gap: 6px;
     }
 
-    .boton-tema,
     .boton-menu {
       width: 42px;
       height: 42px;
@@ -525,11 +327,11 @@ const esActiva = (href: string) =>
       right: 0;
       flex-direction: column;
       align-items: stretch;
-      gap: var(--space-5);
-      padding: var(--space-5) 4vw var(--space-8);
-      background: var(--bg);
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 24px 40px -30px rgb(16 29 28 / 0.45);
+      gap: var(--space-6);
+      height: calc(100dvh - 78px);
+      overflow-y: auto;
+      padding: var(--space-5) clamp(16px, 4vw, 40px) var(--space-8);
+      background: var(--surface-2);
     }
 
     .navegacion.abierta {
@@ -537,16 +339,29 @@ const esActiva = (href: string) =>
     }
 
     .lista-nav {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-2);
+    }
+
+    .lista-nav li:first-child {
+      grid-column: 1 / -1;
     }
 
     .enlace-nav {
-      display: block;
-      padding-block: var(--space-3);
-      font-size: 1rem;
-      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-end;
+      min-height: 76px;
+      padding: var(--space-4);
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .enlace-nav.activo {
+      background: var(--primary);
+      color: var(--primary-contrast);
     }
 
     .enlace-nav::after {
@@ -554,14 +369,17 @@ const esActiva = (href: string) =>
     }
 
     .acciones-nav {
-      flex-direction: column;
-      align-items: stretch;
-      gap: var(--space-3);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-2);
     }
 
     .telefono-nav {
       display: inline-flex;
-      padding-block: var(--space-2);
+      justify-content: center;
+      min-height: 48px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
     }
 
     :global(body.menu-abierto) {

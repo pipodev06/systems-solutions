@@ -11,8 +11,10 @@ interface Props {
   migas?: Miga[];
 }
 
-const { etiqueta, titulo, intro, migas = [] } = Astro.props;
+// `etiqueta` se mantiene por compatibilidad, pero ya no se muestra.
+const { titulo, intro, migas = [] } = Astro.props;
 const tieneLateral = Astro.slots.has("lateral");
+const tieneAcciones = Astro.slots.has("default");
 ---
 
 <section class="cabecera-pagina">
@@ -42,12 +44,15 @@ const tieneLateral = Astro.slots.has("lateral");
 
     <div class:list={["rejilla-cabecera", { "con-lateral": tieneLateral }]}>
       <div class="principal">
-        {etiqueta && <p class="etiqueta-seccion">{etiqueta}</p>}
         <h1 class="titulo-pagina">{titulo}</h1>
         {intro && <p class="intro-pagina">{intro}</p>}
-        <div class="acciones-pagina">
-          <slot />
-        </div>
+        {
+          tieneAcciones && (
+            <div class="acciones-pagina">
+              <slot />
+            </div>
+          )
+        }
       </div>
 
       {
@@ -66,15 +71,7 @@ const tieneLateral = Astro.slots.has("lateral");
     position: relative;
     padding-top: clamp(2.5rem, 5vw, 4.5rem);
     padding-bottom: clamp(3rem, 6vw, 5.5rem);
-    border-bottom: 1px solid var(--border);
-    background:
-      radial-gradient(
-        ellipse 52% 60% at 92% 8%,
-        var(--primary-soft),
-        transparent 68%
-      ),
-      var(--bg);
-    overflow: clip;
+    background: var(--bg);
   }
 
   .migas {
@@ -86,7 +83,7 @@ const tieneLateral = Astro.slots.has("lateral");
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-2);
-    font-size: 0.82rem;
+    font-size: var(--texto-chico);
     color: var(--text-muted);
   }
 
@@ -102,7 +99,7 @@ const tieneLateral = Astro.slots.has("lateral");
   }
 
   .migas a:hover {
-    color: var(--primary);
+    color: var(--primary-tinta);
   }
 
   .migas [aria-current="page"] {
@@ -126,21 +123,21 @@ const tieneLateral = Astro.slots.has("lateral");
 
   .titulo-pagina {
     font-family: var(--font-display);
-    font-size: clamp(2.4rem, 5.4vw, 4.6rem);
-    font-weight: 700;
-    line-height: 1.02;
+    font-size: var(--texto-display);
+    font-weight: 600;
+    line-height: 0.98;
     letter-spacing: -0.045em;
     color: var(--text);
-    max-width: 20ch;
+    max-width: 16ch;
     margin-bottom: var(--space-6);
     text-wrap: balance;
   }
 
   .intro-pagina {
-    font-size: clamp(1.05rem, 1.4vw, 1.2rem);
-    line-height: 1.7;
-    color: var(--text-muted);
-    max-width: 64ch;
+    font-size: var(--texto-entrada);
+    line-height: 1.45;
+    color: var(--text);
+    max-width: 46ch;
     margin-bottom: var(--space-8);
   }
 
@@ -161,6 +158,74 @@ const tieneLateral = Astro.slots.has("lateral");
 
     .migas {
       margin-bottom: var(--space-6);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .cabecera-pagina {
+      padding-top: var(--space-6);
+      padding-bottom: var(--space-10);
+    }
+
+    .migas {
+      margin-bottom: var(--space-4);
+    }
+
+    .migas ol {
+      flex-wrap: nowrap;
+      font-size: 0.85rem;
+      gap: var(--space-1);
+    }
+
+    .migas li {
+      gap: var(--space-1);
+      min-width: 0;
+      white-space: nowrap;
+    }
+
+    /* La miga actual se recorta si no cabe; las anteriores no. */
+    .migas li:last-child {
+      overflow: hidden;
+    }
+
+    .migas li:last-child span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .migas a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+    }
+
+    .rejilla-cabecera {
+      gap: var(--space-6);
+    }
+
+    .titulo-pagina {
+      max-width: 18ch;
+      line-height: 1;
+      margin-bottom: var(--space-4);
+    }
+
+    .intro-pagina {
+      margin-bottom: var(--space-6);
+    }
+
+    /* Sin acciones debajo, la intro no deja hueco extra. */
+    .intro-pagina:last-child {
+      margin-bottom: 0;
+    }
+
+    .acciones-pagina {
+      gap: var(--space-2);
+    }
+
+    .acciones-pagina > :global(.boton) {
+      flex: 1 1 0;
+      min-width: max-content;
+      padding-inline: var(--space-4);
     }
   }
 </style>

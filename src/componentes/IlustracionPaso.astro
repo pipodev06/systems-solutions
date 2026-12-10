@@ -1,0 +1,132 @@
+---
+/*
+  Ilustraciones planas de cómo trabajamos, dibujadas con los colores de marca.
+  Son decorativas: el paso se explica en el texto que las acompaña.
+*/
+interface Props {
+  variante: "conversar" | "proponer" | "construir" | "acompanar";
+}
+
+const { variante } = Astro.props;
+---
+
+<svg
+  class={`paso-ilustracion paso-${variante}`}
+  viewBox="0 0 240 160"
+  fill="none"
+  aria-hidden="true"
+>
+  {
+    variante === "conversar" && (
+      <g>
+        <rect x="22" y="26" width="128" height="62" rx="18" fill="var(--oscuro)" />
+        <path d="M52 88 L44 108 L72 88 Z" fill="var(--oscuro)" />
+        <rect x="42" y="46" width="70" height="8" rx="4" fill="var(--oscuro-muted)" />
+        <rect x="42" y="62" width="48" height="8" rx="4" fill="var(--oscuro-borde)" />
+        <g class="burbuja-respuesta">
+          <rect x="104" y="80" width="116" height="54" rx="18" fill="var(--fucsia)" />
+          <path d="M190 134 L198 150 L174 134 Z" fill="var(--fucsia)" />
+          <circle cx="138" cy="107" r="6" fill="var(--oscuro)" />
+          <circle cx="162" cy="107" r="6" fill="var(--oscuro)" />
+          <circle cx="186" cy="107" r="6" fill="var(--oscuro)" />
+        </g>
+      </g>
+    )
+  }
+  {
+    variante === "proponer" && (
+      <g>
+        <rect x="58" y="14" width="124" height="138" rx="14" fill="var(--surface)" />
+        <rect x="58" y="14" width="124" height="34" rx="14" fill="var(--primary)" />
+        <rect x="58" y="34" width="124" height="14" fill="var(--primary)" />
+        <rect x="74" y="25" width="60" height="8" rx="4" fill="var(--primary-soft)" />
+        <g class="lista-propuesta">
+          <circle cx="82" cy="70" r="8" fill="var(--fucsia)" />
+          <rect x="98" y="66" width="66" height="8" rx="4" fill="var(--oscuro)" />
+          <circle cx="82" cy="96" r="8" fill="var(--fucsia)" />
+          <rect x="98" y="92" width="52" height="8" rx="4" fill="var(--oscuro)" />
+          <circle cx="82" cy="122" r="8" fill="var(--surface-3)" />
+          <rect x="98" y="118" width="60" height="8" rx="4" fill="var(--surface-3)" />
+        </g>
+      </g>
+    )
+  }
+  {
+    variante === "construir" && (
+      <g>
+        <path d="M120 112 L196 80 L120 48 L44 80 Z" fill="var(--oscuro)" />
+        <path d="M44 80 L44 92 L120 124 L120 112 Z" fill="var(--canto-oscuro)" />
+        <path d="M196 80 L196 92 L120 124 L120 112 Z" fill="var(--oscuro-2)" />
+        <g class="bloque-medio">
+          <path d="M120 92 L172 70 L120 48 L68 70 Z" fill="var(--primary)" />
+          <path d="M68 70 L68 80 L120 102 L120 92 Z" fill="var(--canto-primary)" />
+          <path d="M172 70 L172 80 L120 102 L120 92 Z" fill="#4cc9c1" />
+        </g>
+        <g class="bloque-alto">
+          <path d="M120 58 L148 46 L120 34 L92 46 Z" fill="var(--fucsia)" />
+          <path d="M92 46 L92 56 L120 68 L120 58 Z" fill="var(--canto-fucsia)" />
+          <path d="M148 46 L148 56 L120 68 L120 58 Z" fill="var(--fucsia-claro)" />
+        </g>
+      </g>
+    )
+  }
+  {
+    variante === "acompanar" && (
+      <g>
+        <rect x="36" y="22" width="168" height="116" rx="18" fill="var(--primary-soft)" />
+        <rect x="56" y="42" width="128" height="76" rx="12" fill="var(--surface)" />
+        <rect x="72" y="58" width="56" height="8" rx="4" fill="var(--oscuro)" />
+        <rect x="72" y="74" width="84" height="8" rx="4" fill="var(--surface-3)" />
+        <rect x="72" y="90" width="40" height="8" rx="4" fill="var(--surface-3)" />
+        <g class="sello">
+          <circle cx="178" cy="114" r="26" fill="var(--primary)" />
+          <path
+            d="M166 114 L175 123 L191 105"
+            stroke="var(--primary-contrast)"
+            stroke-width="6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </g>
+      </g>
+    )
+  }
+</svg>
+
+<style>
+  .paso-ilustracion {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .burbuja-respuesta,
+  .lista-propuesta,
+  .bloque-medio,
+  .bloque-alto,
+  .sello {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 600ms var(--ease-salida);
+  }
+
+  :global(.paso:hover) .burbuja-respuesta {
+    transform: translate(-4px, -6px);
+  }
+
+  :global(.paso:hover) .lista-propuesta {
+    transform: translateX(6px);
+  }
+
+  :global(.paso:hover) .bloque-medio {
+    transform: translateY(-6px);
+  }
+
+  :global(.paso:hover) .bloque-alto {
+    transform: translateY(-14px);
+  }
+
+  :global(.paso:hover) .sello {
+    transform: scale(1.12) rotate(-8deg);
+  }
+</style>

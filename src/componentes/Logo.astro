@@ -1,0 +1,118 @@
+---
+/*
+  Logo de Systems Solutions.
+  El símbolo son tres capas apiladas: tus datos (abajo), tu sistema (en medio)
+  y tus reportes (arriba). Es la misma idea de la ilustración de la portada:
+  la información suelta se ordena en capas.
+  `tono="oscuro"` es para fondos oscuros (pie de página).
+*/
+interface Props {
+  tono?: "claro" | "oscuro";
+  /** Solo el símbolo, sin el nombre. */
+  soloSimbolo?: boolean;
+}
+
+const { tono = "claro", soloSimbolo = false } = Astro.props;
+---
+
+<span class:list={["logo", `logo-${tono}`]}>
+  <svg
+    class="logo-simbolo"
+    viewBox="0 0 32 32"
+    width="32"
+    height="32"
+    aria-hidden="true"
+  >
+    <path class="capa-datos" d="M16 17 L30 22.5 L16 28 L2 22.5 Z"></path>
+    <path class="capa-sistema" d="M16 9.5 L30 15 L16 20.5 L2 15 Z"></path>
+    <path class="capa-reportes" d="M16 2 L30 7.5 L16 13 L2 7.5 Z"></path>
+  </svg>
+  {
+    !soloSimbolo && (
+      <span class="logo-nombre">
+        <span class="logo-fuerte">Systems</span> Solutions
+      </span>
+    )
+  }
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1;
+  }
+
+  .logo-simbolo {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    transition: transform var(--dur-media) var(--ease-salida);
+  }
+
+  .logo-simbolo path {
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+    transition: transform var(--dur-media) var(--ease-salida);
+  }
+
+  .logo-claro .capa-datos {
+    fill: var(--oscuro);
+    stroke: var(--oscuro);
+  }
+
+  .logo-claro .capa-sistema {
+    fill: var(--primary);
+    stroke: var(--primary);
+  }
+
+  .logo-claro .capa-reportes {
+    fill: var(--fucsia);
+    stroke: var(--fucsia);
+  }
+
+  .logo-oscuro .capa-datos {
+    fill: var(--oscuro-texto);
+    stroke: var(--oscuro-texto);
+  }
+
+  .logo-oscuro .capa-sistema {
+    fill: #4fa8a1;
+    stroke: #4fa8a1;
+  }
+
+  .logo-oscuro .capa-reportes {
+    fill: var(--fucsia-claro);
+    stroke: var(--fucsia-claro);
+  }
+
+  .logo-nombre {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .logo-fuerte {
+    font-weight: 700;
+  }
+
+  .logo-claro .logo-nombre {
+    color: var(--text);
+  }
+
+  .logo-oscuro .logo-nombre {
+    color: var(--oscuro-texto);
+  }
+
+  /* Al pasar el ratón, las capas se separan un poco */
+  :global(a:hover) > .logo .capa-reportes {
+    transform: translateY(-1.5px);
+  }
+
+  :global(a:hover) > .logo .capa-datos {
+    transform: translateY(1.5px);
+  }
+</style>

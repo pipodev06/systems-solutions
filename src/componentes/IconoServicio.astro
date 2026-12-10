@@ -1,65 +1,124 @@
 ---
+/*
+  Ilustración plana de cada servicio, dibujada a mano en SVG con los colores
+  de los tokens. Cada una explica el servicio, no decora:
+  - mini-erp: una hoja de cálculo que pasa a un sistema ordenado.
+  - automatizacion: datos sueltos que pasan por un flujo y llegan como reporte a la hora.
+  - paginas-web: una web clara de la que sale una consulta.
+  - apps: una herramienta propia en computadora y celular.
+  Es decorativa (aria-hidden): el texto de al lado explica lo mismo.
+*/
 interface Props {
   id: string;
-  tamano?: number;
+  clase?: string;
 }
 
-const { id, tamano = 24 } = Astro.props;
+const { id, clase = "" } = Astro.props;
+
+const campos: Record<string, string> = {
+  "mini-erp": "campo-calido",
+  automatizacion: "campo-azul",
+  "paginas-web": "campo-suave",
+  apps: "campo-oscuro",
+};
+
+const campo = campos[id] ?? "campo-suave";
+
+// Celdas de la hoja de cálculo (mini-erp): 4 columnas x 7 filas.
+const celdas = Array.from({ length: 28 }, (_, n) => ({
+  x: 50 + (n % 4) * 30,
+  y: 84 + Math.floor(n / 4) * 22,
+  resaltada: n === 6 || n === 13 || n === 21,
+}));
 ---
 
-<span class="icono-servicio" aria-hidden="true">
-  <svg viewBox="0 0 24 24" width={tamano} height={tamano} fill="none">
+<div class:list={["ilustracion", campo, clase]} aria-hidden="true">
+  <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
     {
       id === "mini-erp" && (
         <>
-          <rect
-            x="3.5"
-            y="4"
-            width="17"
-            height="16"
-            rx="2.5"
-            stroke="currentColor"
-            stroke-width="1.5"
-          />
-          <path d="M3.5 9h17M9 9v11" stroke="currentColor" stroke-width="1.5" />
+          {/* Hoja de cálculo */}
+          <rect class="f-bg" x="36" y="64" width="138" height="176" rx="10" />
+          <rect class="f-osc" x="36" y="64" width="138" height="12" rx="6" />
+          {celdas.map((c) => (
+            <rect
+              class={c.resaltada ? "f-cal-osc" : "f-sup"}
+              x={c.x}
+              y={c.y}
+              width="24"
+              height="14"
+              rx="3"
+            />
+          ))}
+          {/* Paso al sistema */}
           <path
-            d="M12.5 13h4.5M12.5 16h3"
-            stroke="currentColor"
-            stroke-width="1.5"
+            class="l-osc"
+            d="M186 152h26m-10-11 11 11-11 11"
+            stroke-width="6"
             stroke-linecap="round"
+            stroke-linejoin="round"
           />
+          {/* Sistema */}
+          <rect class="f-osc" x="224" y="48" width="146" height="204" rx="14" />
+          <rect class="f-osc2" x="236" y="62" width="30" height="176" rx="8" />
+          <rect class="f-pri" x="242" y="72" width="18" height="18" rx="5" />
+          <rect class="f-osc" x="242" y="98" width="18" height="18" rx="5" />
+          <rect class="f-osc" x="242" y="124" width="18" height="18" rx="5" />
+          <rect class="f-sua" x="276" y="66" width="82" height="18" rx="5" />
+          <rect class="f-sua" x="276" y="92" width="62" height="18" rx="5" />
+          <rect class="f-sua" x="276" y="118" width="72" height="18" rx="5" />
+          <rect class="f-cal" x="280" y="196" width="14" height="40" rx="4" />
+          <rect class="f-pri" x="302" y="176" width="14" height="60" rx="4" />
+          <rect class="f-cal" x="324" y="186" width="14" height="50" rx="4" />
+          <rect class="f-pri" x="346" y="162" width="14" height="74" rx="4" />
         </>
       )
     }
     {
       id === "automatizacion" && (
         <>
-          <circle
-            cx="6"
-            cy="7"
-            r="2.4"
-            stroke="currentColor"
-            stroke-width="1.5"
-          />
-          <circle
-            cx="18"
-            cy="7"
-            r="2.4"
-            stroke="currentColor"
-            stroke-width="1.5"
-          />
-          <circle
-            cx="12"
-            cy="17"
-            r="2.4"
-            stroke="currentColor"
-            stroke-width="1.5"
-          />
+          {/* Planillas sueltas */}
+          <rect class="f-sup" x="30" y="96" width="78" height="100" rx="8" transform="rotate(-8 69 146)" />
+          <rect class="f-bg" x="40" y="104" width="78" height="100" rx="8" />
+          <rect class="f-sua" x="52" y="120" width="54" height="8" rx="4" />
+          <rect class="f-sua" x="52" y="136" width="40" height="8" rx="4" />
+          <rect class="f-sua" x="52" y="152" width="48" height="8" rx="4" />
+          <rect class="f-sua" x="52" y="168" width="34" height="8" rx="4" />
+          {/* Flujo */}
           <path
-            d="M8.3 8.1 10.5 15M15.7 8.1 13.5 15M8.4 7h7.2"
-            stroke="currentColor"
-            stroke-width="1.5"
+            class="l-osc"
+            d="M124 154h52M240 154h36"
+            stroke-width="6"
             stroke-linecap="round"
+          />
+          <circle class="f-osc" cx="208" cy="154" r="32" />
+          <path class="f-cal" d="M213 132 196 158h12l-4 20 17-27h-12l4-19Z" />
+          <path
+            class="l-osc"
+            d="m266 143 11 11-11 11"
+            stroke-width="6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          {/* Reporte que llega solo */}
+          <rect class="f-cal" x="290" y="104" width="84" height="104" rx="10" />
+          <rect class="f-osc" x="304" y="122" width="56" height="8" rx="4" />
+          <rect class="f-osc" x="304" y="138" width="38" height="8" rx="4" />
+          <path
+            class="l-osc"
+            d="m312 176 12 12 22-24"
+            stroke-width="7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          {/* A la hora */}
+          <circle class="f-bg" cx="352" cy="78" r="26" />
+          <path
+            class="l-osc"
+            d="M352 64v14l10 8"
+            stroke-width="5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
           />
         </>
       )
@@ -67,68 +126,130 @@ const { id, tamano = 24 } = Astro.props;
     {
       id === "paginas-web" && (
         <>
-          <rect
-            x="3"
-            y="4"
-            width="18"
-            height="16"
-            rx="2.5"
-            stroke="currentColor"
-            stroke-width="1.5"
-          />
-          <path d="M3 8.5h18" stroke="currentColor" stroke-width="1.5" />
-          <circle cx="6" cy="6.2" r="0.8" fill="currentColor" />
-          <circle cx="8.8" cy="6.2" r="0.8" fill="currentColor" />
+          {/* Ventana del navegador */}
+          <rect class="f-bg" x="34" y="36" width="272" height="206" rx="14" />
+          <path class="f-osc" d="M34 50a14 14 0 0 1 14-14h244a14 14 0 0 1 14 14v12H34V50Z" />
+          <circle class="f-cal" cx="52" cy="49" r="5" />
+          <circle class="f-sua" cx="68" cy="49" r="5" />
+          <circle class="f-sua" cx="84" cy="49" r="5" />
+          {/* Contenido */}
+          <rect class="f-osc" x="56" y="88" width="120" height="16" rx="5" />
+          <rect class="f-osc" x="56" y="112" width="88" height="16" rx="5" />
+          <rect class="f-sup" x="56" y="140" width="110" height="8" rx="4" />
+          <rect class="f-sup" x="56" y="154" width="92" height="8" rx="4" />
+          <rect class="f-pri" x="56" y="178" width="88" height="28" rx="14" />
+          <rect class="f-cal" x="194" y="84" width="92" height="124" rx="10" />
+          <circle class="f-bg" cx="240" cy="132" r="18" />
+          <rect class="f-bg" x="218" y="160" width="44" height="30" rx="8" />
+          {/* La consulta que llega */}
           <path
-            d="M6.5 12h6M6.5 15.5h9"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
+            class="f-pri"
+            d="M264 196a14 14 0 0 1 14-14h80a14 14 0 0 1 14 14v34a14 14 0 0 1-14 14h-56l-22 18 4-18h-6a14 14 0 0 1-14-14v-34Z"
           />
+          <rect class="f-bg" x="282" y="200" width="70" height="8" rx="4" />
+          <rect class="f-bg" x="282" y="216" width="46" height="8" rx="4" />
         </>
       )
     }
     {
       id === "apps" && (
         <>
-          <rect
-            x="7"
-            y="2.8"
-            width="10"
-            height="18.4"
-            rx="2.4"
-            stroke="currentColor"
-            stroke-width="1.5"
-          />
-          <path
-            d="M10.5 5.5h3"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-          />
-          <path
-            d="M10 12h4M10 15h2.5"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-          />
-          <circle cx="12" cy="18.3" r="0.8" fill="currentColor" />
+          {/* Panel en computadora */}
+          <rect class="f-sua" x="34" y="62" width="222" height="164" rx="12" />
+          <rect class="f-bg" x="48" y="78" width="194" height="22" rx="6" />
+          <rect class="f-bg" x="48" y="108" width="194" height="22" rx="6" />
+          <rect class="f-bg" x="48" y="138" width="194" height="22" rx="6" />
+          <rect class="f-bg" x="48" y="168" width="194" height="22" rx="6" />
+          <circle class="f-cal" cx="62" cy="89" r="5" />
+          <circle class="f-pri" cx="62" cy="119" r="5" />
+          <circle class="f-cal" cx="62" cy="149" r="5" />
+          <circle class="f-pri" cx="62" cy="179" r="5" />
+          <rect class="f-sup" x="76" y="85" width="80" height="8" rx="4" />
+          <rect class="f-sup" x="76" y="115" width="64" height="8" rx="4" />
+          <rect class="f-sup" x="76" y="145" width="90" height="8" rx="4" />
+          <rect class="f-sup" x="76" y="175" width="56" height="8" rx="4" />
+          {/* Celular con el mismo flujo */}
+          <rect class="f-bg" x="236" y="38" width="124" height="226" rx="20" />
+          <rect class="f-sup" x="282" y="50" width="32" height="6" rx="3" />
+          <rect class="f-sup" x="252" y="74" width="92" height="26" rx="7" />
+          <rect class="f-sup" x="252" y="108" width="92" height="26" rx="7" />
+          <rect class="f-sup" x="252" y="142" width="92" height="26" rx="7" />
+          <rect class="f-pri" x="252" y="186" width="92" height="30" rx="15" />
+          <circle class="f-cal" cx="298" cy="242" r="9" />
         </>
       )
     }
   </svg>
-</span>
+</div>
 
 <style>
-  .icono-servicio {
+  .ilustracion {
     display: grid;
     place-items: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 13px;
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+    padding: clamp(1rem, 2.5vw, 2rem);
+    border-radius: var(--radius-md);
+  }
+
+  .ilustracion svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .campo-calido {
+    background: var(--surface-2);
+  }
+
+  .campo-azul {
     background: var(--primary-soft);
-    border: 1px solid var(--primary-borde);
-    color: var(--primary);
-    flex-shrink: 0;
+  }
+
+  .campo-suave {
+    background: var(--surface-2);
+  }
+
+  .campo-oscuro {
+    background: var(--oscuro);
+  }
+
+  .f-bg {
+    fill: var(--bg);
+  }
+
+  .f-sup {
+    fill: var(--surface-2);
+  }
+
+  .f-sua {
+    fill: var(--primary-soft);
+  }
+
+  .f-pri {
+    fill: var(--primary);
+  }
+
+  .f-cal,
+  .f-cal-osc {
+    fill: var(--fucsia);
+  }
+
+  .f-osc {
+    fill: var(--oscuro);
+  }
+
+  .f-osc2 {
+    fill: var(--oscuro-2);
+  }
+
+  .l-osc {
+    stroke: var(--oscuro);
+  }
+
+  /* Sobre el campo amarillo, las celdas resaltadas van en azul. */
+  .campo-calido .f-cal-osc {
+    fill: var(--primary);
   }
 </style>

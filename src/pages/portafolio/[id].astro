@@ -3,8 +3,6 @@ import DisenoBase from "../../diseños/DisenoBase.astro";
 import EncabezadoPagina from "../../componentes/EncabezadoPagina.astro";
 import Boton from "../../componentes/Boton.astro";
 import MiniaturaCaso from "../../componentes/MiniaturaCaso.astro";
-import TarjetaCaso from "../../componentes/TarjetaCaso.astro";
-import SeccionCta from "../../componentes/SeccionCta.astro";
 import { casos, obtenerCaso, type CategoriaCaso } from "../../datos/portafolio";
 
 const servicioPorCategoria: Record<CategoriaCaso, string> = {
@@ -32,7 +30,6 @@ const otrosCasos = casos.filter((item) => item.id !== caso.id).slice(0, 3);
   rutaActiva="/portafolio"
 >
   <EncabezadoPagina
-    etiqueta={`Caso de ejemplo · ${caso.categoria}`}
     titulo={caso.titulo}
     intro={caso.resumen}
     migas={[
@@ -41,259 +38,392 @@ const otrosCasos = casos.filter((item) => item.id !== caso.id).slice(0, 3);
       { etiqueta: caso.titulo },
     ]}
   >
-    <Boton href="/contacto">Quiero algo similar</Boton>
+    <Boton href={`/contacto?servicio=${servicioPorCategoria[caso.categoria]}`}>
+      Quiero algo así
+    </Boton>
     <Boton href="/portafolio" variante="secundario">Ver otros casos</Boton>
   </EncabezadoPagina>
 
-  <section class="seccion">
+  <section class="seccion seccion-portada">
     <div class="contenedor">
-      <figure class="portada-caso" data-revelar>
-        <MiniaturaCaso variante={caso.variante} titulo={caso.titulo} />
+      <figure class="portada" data-revelar>
+        <div class="portada-dibujo">
+          <MiniaturaCaso variante={caso.variante} titulo={caso.titulo} />
+        </div>
         <figcaption>
-          Ilustración de referencia. No corresponde a una captura de un sistema
-          real.
+          <span class="aviso-ejemplo">Caso de ejemplo, no es un cliente real.</span>
+          <span class="portada-datos">{caso.tipoNegocio} · {caso.categoria}</span>
         </figcaption>
       </figure>
-
-      <div class="rejilla-caso">
-        <div class="cuerpo-caso">
-          <div class="bloque-texto" data-revelar>
-            <p class="etiqueta-bloque">El problema</p>
-            <p>{caso.problema}</p>
-          </div>
-
-          <div class="bloque-texto" data-revelar>
-            <p class="etiqueta-bloque">La solución</p>
-            <p>{caso.solucion}</p>
-          </div>
-
-          <div class="bloque-texto" data-revelar>
-            <p class="etiqueta-bloque">Cómo se construyó</p>
-            <ul class="lista-marcas">
-              {caso.construccion.map((item) => <li>{item}</li>)}
-            </ul>
-          </div>
-
-          <div class="bloque-resultado" data-revelar>
-            <p class="etiqueta-bloque">Resultado</p>
-            <p class="texto-resultado">{caso.resultado}</p>
-          </div>
-        </div>
-
-        <aside class="ficha-caso" data-revelar>
-          <div class="ficha-seccion">
-            <p class="ficha-etiqueta">Tipo de negocio</p>
-            <p class="ficha-valor">{caso.tipoNegocio}</p>
-          </div>
-          <div class="ficha-seccion">
-            <p class="ficha-etiqueta">Categoría</p>
-            <p class="ficha-valor">{caso.categoria}</p>
-          </div>
-          <div class="ficha-seccion">
-            <p class="ficha-etiqueta">Tecnologías</p>
-            <ul class="chips">
-              {
-                caso.stack.map((tecnologia) => (
-                  <li class="chip">{tecnologia}</li>
-                ))
-              }
-            </ul>
-          </div>
-
-          <div class="nota-ejemplo">
-            <p>
-              Este caso es un ejemplo ilustrativo. Los datos, clientes y
-              resultados de un proyecto real se definen con cada negocio.
-            </p>
-          </div>
-
-          <Boton
-            href={`/contacto?servicio=${servicioPorCategoria[caso.categoria]}`}
-            clase="ficha-boton"
-          >
-            Quiero algo así
-          </Boton>
-        </aside>
-      </div>
     </div>
   </section>
 
   <section class="seccion seccion-suave">
-    <div class="contenedor">
-      <div class="encabezado-seccion" data-revelar>
-        <div>
-          <p class="etiqueta-seccion">Otros casos</p>
-          <h2 class="titulo-seccion">Sigue explorando</h2>
-        </div>
-        <a class="enlace-flecha" href="/portafolio">
-          Ver todos los casos
-          <svg
-            viewBox="0 0 20 20"
-            width="16"
-            height="16"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M4 10h11M11 5.5 15.5 10 11 14.5"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              stroke-linejoin="round"></path>
-          </svg>
-        </a>
+    <div class="contenedor antes-ahora">
+      <div data-revelar>
+        <h2 class="subtitulo">El problema</h2>
+        <p class="texto-grande">{caso.problema}</p>
       </div>
-
-      <div class="rejilla-otros">
-        {otrosCasos.map((otro, i) => <TarjetaCaso caso={otro} indice={i} />)}
+      <div data-revelar style="--retraso: 1">
+        <h2 class="subtitulo">La solución</h2>
+        <p class="texto-grande">{caso.solucion}</p>
       </div>
     </div>
   </section>
 
-  <SeccionCta />
+  <section class="seccion">
+    <div class="contenedor incluye">
+      <div data-revelar>
+        <h2 class="titulo-seccion">Qué incluye</h2>
+        <p class="stack">Hecho con {caso.stack.join(", ")}.</p>
+      </div>
+      <ul class="incluye-lista" data-revelar style="--retraso: 1">
+        {caso.construccion.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion seccion-resultado">
+    <div class="contenedor">
+      <div class="resultado" data-revelar>
+        <h2 class="subtitulo">El resultado</h2>
+        <p class="resultado-texto">{caso.resultado}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion-oscura">
+    <div class="contenedor">
+      <h2 class="titulo-seccion" data-revelar>Otros casos</h2>
+
+      <ul class="otros">
+        {
+          otrosCasos.map((otro, i) => (
+            <li data-revelar style={`--retraso: ${i}`}>
+              <a class="otro" href={`/portafolio/${otro.id}`}>
+                <span class="otro-negocio">{otro.tipoNegocio}</span>
+                <span class="otro-titulo">{otro.titulo}</span>
+                <span class="otro-flecha" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <a class="enlace-claro" href="/portafolio" data-revelar>
+        Ver todos los casos <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
 </DisenoBase>
 
 <style>
-  .portada-caso {
-    margin-bottom: var(--space-12);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    background: var(--surface-2);
-  }
-
-  .portada-caso :global(svg) {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  .portada-caso figcaption {
-    padding: var(--space-3) var(--space-5);
-    border-top: 1px solid var(--border);
-    font-size: 0.8rem;
-    color: var(--text-suave);
-    background: var(--surface);
-  }
-
-  .rejilla-caso {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.6fr);
-    gap: var(--space-12);
-    align-items: start;
-  }
-
-  .cuerpo-caso {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-8);
-  }
-
-  .bloque-texto p {
-    color: var(--text-muted);
-    font-size: 1.02rem;
-    max-width: 68ch;
-  }
-
-  .etiqueta-bloque {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
+  .subtitulo {
+    font-family: var(--font-display);
+    font-size: var(--texto-subtitulo);
     font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--primary);
-    margin-bottom: var(--space-3);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: var(--space-4);
   }
 
-  .bloque-resultado {
-    padding: var(--space-6);
-    border: 1px solid var(--primary-borde);
+  /* Portada: ilustración grande y el único aviso */
+  .seccion-portada {
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+
+  .portada-dibujo {
+    aspect-ratio: 21 / 9;
+    max-height: 380px;
+    padding: clamp(1rem, 3vw, 2rem);
     border-radius: var(--radius-md);
     background: var(--primary-soft);
   }
 
-  .texto-resultado {
-    font-family: var(--font-display);
-    font-size: clamp(1.12rem, 1.8vw, 1.32rem);
-    line-height: 1.4;
-    letter-spacing: -0.02em;
-    color: var(--text);
-    max-width: 46ch;
+  .portada figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
   }
 
-  .ficha-caso {
-    position: sticky;
-    top: 104px;
+  .aviso-ejemplo {
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-sm);
+    background: var(--fucsia-soft);
+    color: var(--fucsia-hover);
+    font-weight: 500;
+  }
+
+  .portada-datos {
+    color: var(--text-suave);
+  }
+
+  /* Problema y solución, lado a lado */
+  .antes-ahora {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+
+  .texto-grande {
+    font-size: var(--texto-entrada);
+    line-height: 1.5;
+    color: var(--text-muted);
+    max-width: 48ch;
+  }
+
+  /* Qué incluye: título a la izquierda, lista a la derecha */
+  .incluye {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .stack {
+    color: var(--text-muted);
+    max-width: 32ch;
+  }
+
+  .incluye-lista {
     display: flex;
     flex-direction: column;
-    gap: var(--space-5);
-    padding: var(--space-6);
-    border: 1px solid var(--border);
+    gap: var(--space-2);
+  }
+
+  .incluye-lista li {
+    padding: var(--space-5) var(--space-6);
     border-radius: var(--radius-md);
     background: var(--surface-2);
-  }
-
-  .ficha-seccion {
-    padding-bottom: var(--space-5);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .ficha-seccion:last-of-type {
-    border-bottom: none;
-    padding-bottom: 0;
-  }
-
-  .ficha-etiqueta {
-    font-size: 0.74rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--text-suave);
-    margin-bottom: var(--space-2);
-  }
-
-  .ficha-valor {
-    font-size: 1rem;
+    font-size: var(--texto-entrada);
     font-weight: 500;
+    line-height: 1.35;
+  }
+
+  /* Resultado en campo cálido */
+  .seccion-resultado {
+    padding-top: 0;
+  }
+
+  .resultado {
+    padding: clamp(2rem, 5vw, 4.5rem);
+    border-radius: var(--radius-md);
+    background: var(--primary-soft);
     color: var(--text);
   }
 
-  .nota-ejemplo {
-    padding: var(--space-4);
-    border: 1px dashed var(--border-fuerte);
-    border-radius: var(--radius-sm);
-    font-size: 0.84rem;
-    color: var(--text-muted);
-    background: var(--surface);
+  .resultado-texto {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    max-width: 30ch;
+    text-wrap: balance;
   }
 
-  .ficha-boton {
-    width: 100%;
+  /* Otros casos en filas oscuras */
+  .seccion-oscura .titulo-seccion {
+    color: var(--oscuro-texto);
+    margin-bottom: var(--space-10);
   }
 
-  .rejilla-otros {
+  .otros {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .otro {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-4);
+    grid-template-columns: 14rem minmax(0, 1fr) auto;
+    gap: var(--space-8);
+    align-items: center;
+    padding: var(--space-8) clamp(1.25rem, 2.4vw, 2.25rem);
+    border-radius: var(--radius-md);
+    background: var(--oscuro-2);
+    color: var(--oscuro-texto);
+    text-decoration: none;
+    transition: background-color var(--dur-rapida) ease;
   }
 
-  @media (max-width: 1000px) {
-    .rejilla-caso {
+  .otro:hover {
+    background: var(--oscuro-borde);
+    color: var(--oscuro-texto);
+  }
+
+  .otro-negocio {
+    color: var(--oscuro-muted);
+  }
+
+  .otro-titulo {
+    font-size: var(--texto-subtitulo);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .otro-flecha {
+    font-size: 1.75rem;
+    transition: transform var(--dur-media) var(--ease-salida);
+  }
+
+  .otro:hover .otro-flecha {
+    transform: translateX(6px);
+  }
+
+  .enlace-claro {
+    display: inline-flex;
+    gap: var(--space-2);
+    margin-top: var(--space-10);
+    font-weight: 600;
+    color: var(--oscuro-texto);
+  }
+
+  .enlace-claro:hover {
+    color: var(--fucsia);
+  }
+
+  @media (max-width: 900px) {
+    .antes-ahora,
+    .incluye {
       grid-template-columns: 1fr;
     }
 
-    .ficha-caso {
-      position: static;
+    .otro {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-2) var(--space-4);
     }
 
-    .rejilla-otros {
-      grid-template-columns: 1fr;
+    .otro-negocio {
+      grid-row: 2;
     }
   }
 
-  @media (max-width: 700px) {
-    .rejilla-otros {
-      grid-template-columns: 1fr;
+  @media (max-width: 600px) {
+    .seccion {
+      padding-block: var(--space-16);
+    }
+
+    .seccion-resultado {
+      padding-top: 0;
+    }
+
+    .seccion-portada {
+      padding-top: 0;
+      padding-bottom: var(--space-12);
+    }
+
+    .portada-dibujo {
+      aspect-ratio: 16 / 10;
+      max-height: 200px;
+      margin-inline: auto;
+      padding: var(--space-3);
+    }
+
+    .portada figcaption {
+      gap: var(--space-2) var(--space-4);
+      margin-top: var(--space-3);
+      font-size: var(--texto-chico);
+    }
+
+    .subtitulo {
+      font-size: 1.2rem;
+      margin-bottom: var(--space-2);
+    }
+
+    .antes-ahora {
+      gap: var(--space-8);
+    }
+
+    .texto-grande {
+      font-size: var(--texto-base);
+    }
+
+    /* Qué incluye: dos columnas de bloques cortos */
+    .incluye {
+      gap: var(--space-6);
+    }
+
+    .incluye .titulo-seccion {
+      margin-bottom: var(--space-2);
+    }
+
+    .incluye-lista {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .incluye-lista li {
+      padding: var(--space-4);
+      font-size: var(--texto-chico);
+      line-height: 1.35;
+    }
+
+    .resultado {
+      padding: var(--space-6);
+    }
+
+    .resultado-texto {
+      font-size: 1.35rem;
+    }
+
+    /* Otros casos: carrusel horizontal */
+    .seccion-oscura .titulo-seccion {
+      margin-bottom: var(--space-6);
+    }
+
+    .otros {
+      flex-direction: row;
+      gap: var(--space-3);
+      margin-inline: calc(-1 * clamp(20px, 4vw, 56px));
+      padding-inline: clamp(20px, 4vw, 56px);
+      scroll-padding-inline: clamp(20px, 4vw, 56px);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      overscroll-behavior-x: contain;
+    }
+
+    .otros::-webkit-scrollbar {
+      display: none;
+    }
+
+    .otros li {
+      flex: 0 0 75%;
+      scroll-snap-align: start;
+    }
+
+    .otro {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-2);
+      height: 100%;
+      padding: var(--space-5);
+    }
+
+    .otro-negocio {
+      order: -1;
+      font-size: var(--texto-chico);
+    }
+
+    .otro-titulo {
+      font-size: 1.15rem;
+    }
+
+    .otro-flecha {
+      margin-top: auto;
+      font-size: 1.35rem;
+    }
+
+    .enlace-claro {
+      min-height: 44px;
+      align-items: center;
+      margin-top: var(--space-6);
     }
   }
 </style>

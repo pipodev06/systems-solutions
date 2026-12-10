@@ -1,132 +1,143 @@
 ---
 import DisenoBase from "../diseños/DisenoBase.astro";
-import HeroInicio from "../componentes/HeroInicio.astro";
-import FranjaTecnologias from "../componentes/FranjaTecnologias.astro";
-import TarjetaServicio from "../componentes/TarjetaServicio.astro";
-import ProcesoPasos from "../componentes/ProcesoPasos.astro";
-import Razones from "../componentes/Razones.astro";
-import TarjetaCaso from "../componentes/TarjetaCaso.astro";
+import Boton from "../componentes/Boton.astro";
 import PreguntaFrecuente from "../componentes/PreguntaFrecuente.astro";
-import SeccionCta from "../componentes/SeccionCta.astro";
+import CierreContacto from "../componentes/CierreContacto.astro";
+import IlustracionSistema from "../componentes/IlustracionSistema.astro";
+import IlustracionPaso from "../componentes/IlustracionPaso.astro";
+import IlustracionCambio, {
+  type NombreIlustracion,
+} from "../componentes/IlustracionCambio.astro";
 import { servicios } from "../datos/servicios";
 import { casos } from "../datos/portafolio";
 import { preguntas } from "../datos/preguntas";
+import { enlaceWhatsapp } from "../lib/enlaces";
 
-const soluciones = [
-  {
-    titulo: "Control de ventas e inventario",
-    problema:
-      "Llevas registros en hojas sueltas y no sabes con certeza qué hay en stock ni cuánto vendiste.",
-    solucion:
-      "Un mini ERP con módulos de ventas e inventario que centraliza los datos y genera reportes confiables.",
-  },
-  {
-    titulo: "Reportes y tareas automáticas",
-    problema:
-      "Tu equipo pierde horas copiando datos, armando reportes o enviando la misma información cada día.",
-    solucion:
-      "Automatización de esos flujos para que los reportes y avisos se generen solos, con menos errores.",
-  },
-  {
-    titulo: "Presencia web que genera contactos",
-    problema:
-      "Tus clientes no encuentran información clara de lo que ofreces ni una forma directa de escribirte.",
-    solucion:
-      "Una página web rápida, ordenada y orientada a que te contacten por el canal correcto.",
-  },
-  {
-    titulo: "Herramienta interna a medida",
-    problema:
-      "Tu operación tiene un flujo propio que no encaja en un software genérico ni en una hoja de cálculo.",
-    solucion:
-      "Una app web pensada para ese proceso, con las pantallas y permisos que tu equipo realmente usa.",
-  },
-];
+/* Textos provisionales escritos con la guía de voz de docs/marca.md. */
 
-const casosPreview = casos.filter((caso) => !caso.destacado).slice(0, 3);
+const pasos = [
+  {
+    variante: "conversar",
+    nombre: "Conversamos",
+    texto: "Nos cuentas cómo trabajas hoy.",
+  },
+  {
+    variante: "proponer",
+    nombre: "Te proponemos",
+    texto: "Alcance, etapas y costo por escrito.",
+  },
+  {
+    variante: "construir",
+    nombre: "Construimos por etapas",
+    texto: "Cada etapa se entrega funcionando.",
+  },
+  {
+    variante: "acompanar",
+    nombre: "Te acompañamos",
+    texto: "Capacitación y soporte después.",
+  },
+] as const;
+
+const dibujos: Record<string, [NombreIlustracion, NombreIlustracion]> = {
+  "mini-erp": ["hoy-cuaderno", "sis-inventario"],
+  automatizacion: ["hoy-planillas", "sis-reportes"],
+  "paginas-web": ["hoy-chats", "sis-web"],
+  apps: ["hoy-notas", "sis-app"],
+};
+
+const categoriaServicio: Record<string, string> = {
+  "mini-erp": "Sistemas",
+  automatizacion: "Automatización",
+  "paginas-web": "Web",
+  apps: "Apps",
+};
+
+const cambios = servicios.map((servicio) => ({
+  servicio,
+  dibujos: dibujos[servicio.id] ?? ["hoy-cuaderno", "sis-inventario"],
+  caso: casos.find((caso) => caso.categoria === categoriaServicio[servicio.id]),
+}));
+
 const preguntasPreview = preguntas.slice(0, 4);
 ---
 
 <DisenoBase rutaActiva="/">
-  <HeroInicio />
-  <FranjaTecnologias />
-
-  <section class="seccion" id="servicios">
-    <div class="contenedor">
-      <div class="encabezado-seccion" data-revelar>
-        <div>
-          <p class="etiqueta-seccion">Servicios</p>
-          <h2 class="titulo-seccion ancho">
-            Lo que podemos construir para tu negocio
-          </h2>
-          <p class="intro-seccion">
-            Nos enfocamos en sistemas que resuelven problemas reales de
-            operación: controlar información, reducir trabajo manual y tener
-            herramientas que se ajusten a la forma en que trabajas.
-          </p>
+  <section class="hero">
+    <div class="contenedor hero-rejilla">
+      <div class="hero-texto">
+        <h1 class="hero-titulo" data-revelar>
+          Sistemas que ordenan tu operación
+        </h1>
+        <p class="hero-entrada" data-revelar style="--retraso: 1">
+          Ventas, inventario, reportes y procesos automáticos para pymes del
+          Perú.
+        </p>
+        <div class="hero-acciones" data-revelar style="--retraso: 2">
+          <Boton href="/contacto">Pide una propuesta</Boton>
+          <Boton href={enlaceWhatsapp()} variante="secundario" externo>
+            WhatsApp
+          </Boton>
         </div>
-        <a class="enlace-flecha" href="/servicios">
-          Ver todos los servicios
-          <svg
-            viewBox="0 0 20 20"
-            width="16"
-            height="16"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M4 10h11M11 5.5 15.5 10 11 14.5"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              stroke-linejoin="round"></path>
-          </svg>
-        </a>
       </div>
-
-      <div class="rejilla-servicios">
-        {
-          servicios.map((servicio, i) => (
-            <div data-revelar style={`--retraso: ${i}`}>
-              <TarjetaServicio servicio={servicio} indice={i} />
-            </div>
-          ))
-        }
+      <div class="hero-ilustracion" data-revelar style="--retraso: 1">
+        <IlustracionSistema />
       </div>
     </div>
   </section>
 
-  <section class="seccion seccion-suave" id="soluciones">
+  <section class="seccion seccion-suave" id="como-trabajamos">
     <div class="contenedor">
-      <div class="encabezado-seccion" data-revelar>
-        <div>
-          <p class="etiqueta-seccion">Soluciones por necesidad</p>
-          <h2 class="titulo-seccion ancho">
-            Problemas comunes, soluciones concretas
-          </h2>
-          <p class="intro-seccion">
-            Cada negocio es distinto, pero hay necesidades que se repiten. Estos
-            son algunos casos donde una solución a medida marca la diferencia.
-          </p>
-        </div>
-      </div>
-
-      <div class="rejilla-soluciones">
+      <h2 class="titulo-seccion cabeza" data-revelar>Así trabajamos</h2>
+      <ol class="pasos">
         {
-          soluciones.map((item, i) => (
-            <article class="solucion" data-revelar style={`--retraso: ${i}`}>
-              <span class="solucion-numero" aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 class="solucion-titulo">{item.titulo}</h3>
-              <p class="solucion-linea">
-                <span class="clave">Situación</span>
-                {item.problema}
-              </p>
-              <p class="solucion-linea">
-                <span class="clave">Solución</span>
-                {item.solucion}
-              </p>
+          pasos.map((paso, i) => (
+            <li class="paso" data-revelar style={`--retraso: ${i}`}>
+              <IlustracionPaso variante={paso.variante} />
+              <h3 class="paso-nombre">{paso.nombre}</h3>
+              <p>{paso.texto}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccion" id="servicios">
+    <div class="contenedor">
+      <h2 class="titulo-seccion cabeza" data-revelar>
+        Lo que cambia en tu negocio
+      </h2>
+
+      <div class="cambios">
+        {
+          cambios.map(({ servicio, dibujos, caso }) => (
+            <article class="cambio">
+              <div class="cambio-texto" data-revelar>
+                <p class="cambio-hoy">{servicio.hoy}</p>
+                <h3 class="cambio-nombre">{servicio.nombre}</h3>
+                <p class="cambio-plazo">Listo en {servicio.plazo}</p>
+                <div class="cambio-enlaces">
+                  <a href={`/servicios/${servicio.id}`}>Ver qué incluye</a>
+                  {caso && <a href={`/portafolio/${caso.id}`}>Ver un caso</a>}
+                </div>
+              </div>
+              <div class="comparacion">
+                <figure class="lado lado-hoy" data-revelar>
+                  <IlustracionCambio nombre={dibujos[0]} />
+                  <figcaption>Hoy</figcaption>
+                </figure>
+                <span class="paso-flecha" aria-hidden="true">
+                  →
+                </span>
+                <figure
+                  class="lado lado-sistema"
+                  data-revelar
+                  style="--retraso: 1"
+                >
+                  <IlustracionCambio nombre={dibujos[1]} />
+                  <figcaption>Con tu sistema</figcaption>
+                </figure>
+              </div>
             </article>
           ))
         }
@@ -134,202 +145,314 @@ const preguntasPreview = preguntas.slice(0, 4);
     </div>
   </section>
 
-  <ProcesoPasos />
-
-  <Razones />
-
-  <section class="seccion" id="portafolio">
-    <div class="contenedor">
-      <div class="encabezado-seccion" data-revelar>
-        <div>
-          <p class="etiqueta-seccion">Portafolio</p>
-          <h2 class="titulo-seccion ancho">Ejemplos del tipo de trabajo</h2>
-          <p class="intro-seccion">
-            Casos ilustrativos para mostrar cómo se traduce un problema de
-            operación en una solución concreta. No representan clientes reales.
-          </p>
-        </div>
-        <a class="enlace-flecha" href="/portafolio">
-          Ver todos los casos
-          <svg
-            viewBox="0 0 20 20"
-            width="16"
-            height="16"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M4 10h11M11 5.5 15.5 10 11 14.5"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              stroke-linejoin="round"></path>
-          </svg>
-        </a>
-      </div>
-
-      <div class="rejilla-casos">
-        {casosPreview.map((caso, i) => <TarjetaCaso caso={caso} indice={i} />)}
-      </div>
-    </div>
-  </section>
-
   <section class="seccion seccion-suave" id="preguntas">
-    <div class="contenedor rejilla-preguntas">
-      <div data-revelar>
-        <p class="etiqueta-seccion">Preguntas frecuentes</p>
-        <h2 class="titulo-seccion">Lo que suele importar antes de empezar</h2>
-        <p class="intro-seccion intro-preguntas">
-          Si tu caso es distinto, puedes contarnos cómo trabajas y te orientamos
-          sin compromiso.
-        </p>
-        <a class="enlace-flecha" href="/contacto">
-          Hacer una consulta
-          <svg
-            viewBox="0 0 20 20"
-            width="16"
-            height="16"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M4 10h11M11 5.5 15.5 10 11 14.5"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              stroke-linejoin="round"></path>
-          </svg>
-        </a>
-      </div>
-      <div class="lista-preguntas">
+    <div class="contenedor preguntas-rejilla">
+      <h2 class="titulo-seccion" data-revelar>Preguntas frecuentes</h2>
+      <div data-revelar style="--retraso: 1">
         {
-          preguntasPreview.map((item, i) => (
-            <div data-revelar style={`--retraso: ${i}`}>
-              <PreguntaFrecuente
-                pregunta={item.pregunta}
-                respuesta={item.respuesta}
-              />
-            </div>
+          preguntasPreview.map((item) => (
+            <PreguntaFrecuente
+              pregunta={item.pregunta}
+              respuesta={item.respuesta}
+            />
           ))
         }
       </div>
     </div>
   </section>
 
-  <SeccionCta />
+  <CierreContacto />
 </DisenoBase>
 
 <style>
-  .rejilla-servicios {
+  /* Portada */
+  .hero {
+    padding-block: clamp(2rem, 5vw, 4.5rem) clamp(4rem, 8vw, 7rem);
+  }
+
+  .hero-rejilla {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-4);
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr);
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: center;
+    min-height: calc(100svh - 180px);
   }
 
-  .rejilla-soluciones {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-4);
-  }
-
-  .solucion {
-    position: relative;
-    padding: var(--space-6);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    transition: border-color var(--dur-media) ease;
-  }
-
-  .solucion:hover {
-    border-color: var(--primary-borde);
-  }
-
-  .solucion-numero {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
+  .hero-titulo {
+    font-size: var(--texto-display);
     font-weight: 600;
-    letter-spacing: 0.1em;
-    color: var(--primary);
-    margin-bottom: var(--space-4);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
   }
 
-  .solucion-titulo {
-    font-family: var(--font-display);
-    font-size: 1.18rem;
-    line-height: 1.25;
-    letter-spacing: -0.01em;
+  .hero-entrada {
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    max-width: 34ch;
+    font-size: var(--texto-entrada);
+    line-height: 1.45;
     color: var(--text);
-    margin-bottom: var(--space-4);
   }
 
-  .solucion-linea {
-    color: var(--text-muted);
-    font-size: 0.93rem;
-    margin-bottom: var(--space-3);
+  .hero-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-8);
   }
 
-  .solucion-linea:last-child {
+  /* Cabeceras de sección */
+  .cabeza {
+    margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .cabeza .intro-seccion {
     margin-bottom: 0;
   }
 
-  .clave {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 0.66rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-suave);
-    margin-bottom: 3px;
+  .cabeza-fila {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-10);
   }
 
-  .rejilla-casos {
+  /* Lo que cambia en tu negocio */
+  .cambios {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .cambio {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-4);
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: center;
   }
 
-  .rejilla-preguntas {
+  .cambio-hoy {
+    color: var(--text-muted);
+  }
+
+  .cambio-nombre {
+    margin-top: var(--space-2);
+    font-size: var(--texto-subtitulo);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .cambio-plazo {
+    margin-top: var(--space-2);
+    color: var(--text-muted);
+  }
+
+  .cambio-enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin-top: var(--space-5);
+    font-weight: 600;
+  }
+
+  .cambio-enlaces a {
+    color: var(--primary-tinta);
+  }
+
+  .comparacion {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: center;
+  }
+
+  .lado {
+    padding: var(--space-4) var(--space-5) var(--space-3);
+    border-radius: var(--radius-md);
+  }
+
+  .lado :global(.ilus) {
+    max-width: 300px;
+    margin-inline: auto;
+  }
+
+  .lado-hoy {
+    background: var(--surface-2);
+  }
+
+  .lado-sistema {
+    background: var(--primary-soft);
+  }
+
+  .lado figcaption {
+    margin-top: var(--space-2);
+    font-size: var(--texto-chico);
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .lado-hoy figcaption {
+    color: var(--text-muted);
+  }
+
+  .lado-sistema figcaption {
+    color: var(--primary-tinta);
+  }
+
+  .paso-flecha {
+    font-size: 1.5rem;
+    color: var(--primary-tinta);
+  }
+
+  /* Así trabajamos */
+  .pasos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .paso :global(svg) {
+    max-width: 180px;
+    margin-bottom: var(--space-5);
+  }
+
+  .paso-nombre {
+    font-size: var(--texto-subtitulo);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: var(--space-2);
+  }
+
+  .paso p {
+    color: var(--text-muted);
+  }
+
+  /* Preguntas */
+  .preguntas-rejilla {
     display: grid;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: var(--space-16);
+    gap: clamp(2rem, 6vw, 6rem);
     align-items: start;
   }
 
-  .intro-preguntas {
-    margin-bottom: var(--space-6);
-  }
-
-  @media (max-width: 1200px) {
-    .rejilla-servicios {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 1000px) {
-    .rejilla-casos {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  @media (max-width: 1100px) {
   }
 
   @media (max-width: 900px) {
-    .rejilla-preguntas {
-      grid-template-columns: 1fr;
-      gap: var(--space-8);
+    .hero-rejilla {
+      min-height: 0;
     }
-  }
 
-  @media (max-width: 760px) {
-    .rejilla-soluciones,
-    .rejilla-casos {
+    .pasos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero-rejilla,
+    .cambio,
+    .preguntas-rejilla {
       grid-template-columns: 1fr;
+    }
+
+    .cabeza-fila {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-4);
     }
   }
 
   @media (max-width: 600px) {
-    .rejilla-servicios {
+    /* Portada: texto y acciones en una fila, ilustración más baja */
+    .hero {
+      padding-block: var(--space-6) var(--space-10);
+    }
+
+    .hero-acciones {
+      flex-wrap: nowrap;
+      margin-top: var(--space-6);
+    }
+
+    .hero-acciones :global(.boton) {
+      flex: 1;
+      padding-inline: var(--space-4);
+    }
+
+    .hero-ilustracion {
+      margin-top: var(--space-4);
+    }
+
+    .hero-ilustracion :global(.ilustracion) {
+      --lado: 190px;
+    }
+
+    /* Así trabajamos: mosaico de 2 x 2 */
+    .pasos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-2);
+    }
+
+    .paso {
+      padding: var(--space-4);
+      border-radius: var(--radius-md);
+      background: var(--bg);
+    }
+
+    .paso :global(svg) {
+      max-width: 110px;
+      margin-bottom: var(--space-3);
+    }
+
+    .paso-nombre {
+      font-size: 1.05rem;
+      margin-bottom: var(--space-1);
+    }
+
+    .paso p {
+      font-size: var(--texto-chico);
+    }
+
+    /* Lo que cambia: Hoy y Con tu sistema lado a lado */
+    .cambios {
+      gap: var(--space-10);
+    }
+
+    .cambio {
+      gap: var(--space-4);
+    }
+
+    .comparacion {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-2);
+    }
+
+    .paso-flecha {
+      display: none;
+    }
+
+    .lado {
+      padding: var(--space-2) var(--space-2) var(--space-2);
+    }
+
+    .lado figcaption {
+      font-size: 0.85rem;
+    }
+
+    .cambio-enlaces {
+      margin-top: var(--space-3);
+    }
+
+    .cabeza {
+      margin-bottom: var(--space-6);
+    }
+  }
+
+  @media (max-width: 340px) {
+    .hero-acciones {
+      flex-wrap: wrap;
+    }
+
+    .comparacion {
       grid-template-columns: 1fr;
     }
   }

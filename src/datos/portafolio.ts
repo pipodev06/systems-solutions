@@ -26,11 +26,11 @@ export const casos: Caso[] = [
     categoria: "Sistemas",
     tipoNegocio: "Ferretería",
     resumen:
-      "Un panel único para registrar ventas, revisar existencias y detectar productos por reponer.",
+      "Ventas y stock en un solo lugar. Sabes qué reponer.",
     problema:
-      "Las ventas se anotaban en un cuaderno y el stock vivía en una hoja de cálculo que nadie actualizaba a tiempo. Cerrar el día tomaba demasiado y siempre quedaban dudas sobre lo que había en almacén.",
+      "Las ventas iban al cuaderno y el stock a un Excel atrasado. Nadie sabía qué había en almacén.",
     solucion:
-      "Se planteó un mini ERP con los módulos esenciales: ventas, inventario y reportes. Cada venta descuenta stock y deja un registro consultable por fecha, producto y usuario.",
+      "Un mini ERP con ventas, inventario y reportes. Cada venta descuenta stock y queda registrada.",
     construccion: [
       "Registro de ventas con búsqueda de productos y medios de pago",
       "Inventario con alertas de stock bajo y historial de movimientos",
@@ -39,7 +39,7 @@ export const casos: Caso[] = [
     ],
     stack: ["Astro", "TypeScript", "PostgreSQL", "Supabase"],
     resultado:
-      "La operación queda con un solo registro de ventas y existencias, y el cierre del día se resuelve con un reporte en lugar de sumar papeles.",
+      "El cierre del día es un reporte, no una suma de papeles.",
     variante: "tablero",
     destacado: true,
   },
@@ -49,11 +49,11 @@ export const casos: Caso[] = [
     categoria: "Automatización",
     tipoNegocio: "Distribuidora",
     resumen:
-      "Un flujo que consolida la información del día y envía el resumen al equipo sin intervención manual.",
+      "El resumen del día llega solo al equipo.",
     problema:
-      "Cada mañana alguien copiaba datos de varias planillas para armar un reporte de pedidos y entregas. Era un proceso lento, repetitivo y propenso a errores de copiado.",
+      "Cada mañana alguien copiaba datos de varias planillas. Era lento y se colaban errores.",
     solucion:
-      "Se conectaron las fuentes de datos a un proceso programado que valida la información, genera el reporte y lo comparte con el equipo. Si algo falla, se registra el motivo para revisarlo.",
+      "Un proceso programado lee las planillas, valida los datos y envía el reporte. Si algo falla, avisa.",
     construccion: [
       "Lectura y validación de las fuentes existentes",
       "Reporte consolidado con pedidos, entregas y pendientes",
@@ -62,7 +62,7 @@ export const casos: Caso[] = [
     ],
     stack: ["Node.js", "TypeScript", "PostgreSQL", "Docker"],
     resultado:
-      "El reporte llega listo al empezar la jornada y el equipo deja de dedicar la primera hora a copiar y pegar información.",
+      "El reporte llega antes de empezar. Nadie pierde la primera hora copiando.",
     variante: "flujo",
   },
   {
@@ -71,20 +71,20 @@ export const casos: Caso[] = [
     categoria: "Web",
     tipoNegocio: "Estudio de arquitectura",
     resumen:
-      "Una web sobria para presentar proyectos, explicar el servicio y recibir consultas de nuevos clientes.",
+      "Una web propia para mostrar proyectos y recibir consultas.",
     problema:
-      "El estudio dependía de redes sociales para mostrar su trabajo. No tenía un lugar propio donde ordenar los proyectos ni un canal claro para recibir consultas.",
+      "El estudio solo mostraba su trabajo en redes. Las consultas llegaban por cualquier lado.",
     solucion:
-      "Se armó un sitio con portada, proyectos, servicios y contacto. La estructura prioriza las imágenes y deja el formulario a pocos clics desde cualquier página.",
+      "Un sitio con proyectos, servicios y contacto. El formulario está a un clic desde cualquier página.",
     construccion: [
-      "Portada con proyecto destacado y propuesta de valor",
+      "Portada con un proyecto destacado",
       "Galería de proyectos con fichas individuales",
       "Página de servicios y proceso de trabajo",
       "Formulario de contacto con aviso de privacidad",
     ],
     stack: ["Astro", "TypeScript", "CSS"],
     resultado:
-      "El estudio tiene una vitrina propia, ordenada y rápida, y las consultas llegan con el contexto necesario para responder mejor.",
+      "Cada consulta llega por un solo canal y con el contexto para responder.",
     variante: "web",
   },
   {
@@ -93,11 +93,11 @@ export const casos: Caso[] = [
     categoria: "Apps",
     tipoNegocio: "Servicios de instalación",
     resumen:
-      "Una herramienta móvil para registrar visitas, fotos y observaciones desde el lugar del trabajo.",
+      "Visitas, fotos y observaciones registradas desde el celular.",
     problema:
-      "Los técnicos anotaban las visitas en papel y las pasaban a la oficina al día siguiente. Se perdían detalles, las fotos no llegaban ordenadas y el cliente no tenía un estado claro del trabajo.",
+      "Los técnicos anotaban en papel y lo pasaban al día siguiente. Se perdían fotos y detalles.",
     solucion:
-      "Se construyó una app web pensada para el celular: cada técnico ve su agenda, marca el inicio y el cierre de la visita, adjunta fotos y deja observaciones que la oficina ve al instante.",
+      "Una app web para el celular. El técnico ve su agenda, sube fotos y cierra la visita.",
     construccion: [
       "Agenda de visitas asignadas por técnico",
       "Registro de inicio, cierre y observaciones",
@@ -106,7 +106,7 @@ export const casos: Caso[] = [
     ],
     stack: ["Astro", "TypeScript", "PostgreSQL", "Supabase Storage"],
     resultado:
-      "La oficina sabe qué se hizo y qué falta sin esperar el regreso de la cuadrilla, y el historial de cada visita queda ordenado.",
+      "La oficina ve el estado de cada trabajo sin esperar a la cuadrilla.",
     variante: "movil",
   },
   {
@@ -115,11 +115,11 @@ export const casos: Caso[] = [
     categoria: "Sistemas",
     tipoNegocio: "Consultoría",
     resumen:
-      "Un CRM simple para ordenar prospectos, reuniones y propuestas sin pagar una herramienta enorme.",
+      "Prospectos, reuniones y propuestas en un CRM simple.",
     problema:
-      "Las oportunidades se seguían en el correo y en notas sueltas. No había una vista clara de quién había respondido, qué propuesta estaba pendiente ni cuándo tocaría retomar el contacto.",
+      "Las oportunidades vivían en el correo y en notas sueltas. Nadie sabía qué retomar.",
     solucion:
-      "Se diseñó un CRM acotado al proceso real: etapas del prospecto, próximas acciones y registro de conversaciones. Solo las pantallas que el equipo iba a usar.",
+      "Un CRM con las etapas reales del equipo y sus próximas acciones.",
     construccion: [
       "Registro de prospectos con origen y responsable",
       "Etapas comerciales y próximas acciones",
@@ -128,7 +128,7 @@ export const casos: Caso[] = [
     ],
     stack: ["Astro", "TypeScript", "PostgreSQL"],
     resultado:
-      "El equipo sabe qué tocar hoy y qué oportunidades están detenidas, sin adaptarse a un software lleno de funciones que no usa.",
+      "El equipo sabe a quién llamar hoy y qué propuesta está detenida.",
     variante: "inventario",
   },
   {
@@ -137,11 +137,11 @@ export const casos: Caso[] = [
     categoria: "Web",
     tipoNegocio: "Comercio mayorista",
     resumen:
-      "Un catálogo claro que permite armar un pedido y enviarlo listo por WhatsApp.",
+      "Un catálogo web que arma el pedido y lo envía por WhatsApp.",
     problema:
-      "Los clientes pedían el catálogo por chat y las listas de precios circulaban en versiones distintas. Cada pedido obligaba a confirmar producto por producto.",
+      "Las listas de precios circulaban en versiones distintas. Cada pedido se confirmaba producto por producto.",
     solucion:
-      "Se creó un catálogo web con categorías, búsqueda y un carrito que genera un resumen del pedido. El cliente lo envía por WhatsApp con un solo clic.",
+      "Un catálogo con búsqueda y un carrito. El cliente envía el pedido por WhatsApp en un clic.",
     construccion: [
       "Catálogo con categorías y búsqueda",
       "Fichas de producto con presentación y precio referencial",
@@ -150,7 +150,7 @@ export const casos: Caso[] = [
     ],
     stack: ["Astro", "TypeScript", "CSS"],
     resultado:
-      "El cliente encuentra lo que busca con una lista actualizada y el pedido llega ordenado, sin idas y vueltas para confirmar cada producto.",
+      "El pedido llega ordenado y con la lista de precios vigente.",
     variante: "catalogo",
   },
 ];

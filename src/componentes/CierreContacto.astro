@@ -1,0 +1,318 @@
+---
+/*
+  Cierre de la portada: contacto directo a todo el ancho, sin tarjeta.
+  A la izquierda los canales directos; a la derecha un formulario corto que
+  arma el mensaje y lo abre en WhatsApp (no hay servidor de formularios).
+*/
+import { servicios } from "../datos/servicios";
+import { sitio } from "../datos/sitio";
+import { enlaceWhatsapp } from "../lib/enlaces";
+---
+
+<section class="cierre" id="contacto-rapido">
+  <div class="contenedor cierre-rejilla">
+    <div class="cierre-texto" data-revelar>
+      <h2 class="cierre-titulo">Hablemos media hora</h2>
+      <p class="cierre-entrada">
+        Nos cuentas cómo trabajas y te decimos qué conviene ordenar primero.
+      </p>
+
+      <ul class="canales">
+        <li>
+          <span class="canal-tipo">WhatsApp</span>
+          <a href={enlaceWhatsapp()} target="_blank" rel="noopener noreferrer"
+            >+51 {sitio.telefono}</a
+          >
+        </li>
+        <li>
+          <span class="canal-tipo">Correo</span>
+          <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a>
+        </li>
+        <li>
+          <span class="canal-tipo">Atención</span>
+          <span>{sitio.atencion}</span>
+        </li>
+      </ul>
+    </div>
+
+    <form
+      class="rapido"
+      data-formulario-rapido
+      novalidate
+      data-revelar
+      style="--retraso: 1"
+    >
+      <div class="fila-campos">
+        <label class="campo">
+          <span>Nombre</span>
+          <input
+            name="nombre"
+            type="text"
+            autocomplete="name"
+            required
+            maxlength="80"
+          />
+        </label>
+        <label class="campo">
+          <span>Correo o WhatsApp</span>
+          <input
+            name="contacto"
+            type="text"
+            autocomplete="email"
+            required
+            maxlength="120"
+          />
+        </label>
+      </div>
+      <label class="campo">
+        <span>¿Qué quieres ordenar?</span>
+        <select name="servicio">
+          {
+            servicios.map((servicio) => (
+              <option value={servicio.nombre}>{servicio.nombre}</option>
+            ))
+          }
+          <option value="Aún no lo sé">Aún no lo sé</option>
+        </select>
+      </label>
+      <label class="campo">
+        <span>Cuéntanos en una línea</span>
+        <textarea name="mensaje" rows="3" required maxlength="600"></textarea>
+      </label>
+      <p class="rapido-error" aria-live="polite" data-error></p>
+      <button class="rapido-boton" type="submit">Enviar por WhatsApp</button>
+      <p class="rapido-nota">
+        Se abre WhatsApp con tu mensaje listo.
+        <a href="/contacto">Prefiero el formulario completo</a>
+      </p>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { enlaceWhatsapp, mensajeDesdeFormulario } from "../lib/enlaces";
+
+  document
+    .querySelectorAll<HTMLFormElement>("[data-formulario-rapido]")
+    .forEach((formulario) => {
+      const error = formulario.querySelector<HTMLElement>("[data-error]");
+
+      formulario.addEventListener("submit", (evento) => {
+        evento.preventDefault();
+        const datos = new FormData(formulario);
+        const valor = (clave: string) => String(datos.get(clave) ?? "").trim();
+
+        const faltan = ["nombre", "contacto", "mensaje"].filter(
+          (clave) => !valor(clave),
+        );
+        if (faltan.length > 0) {
+          if (error)
+            error.textContent =
+              "Completa tu nombre, un contacto y una línea sobre lo que necesitas.";
+          formulario
+            .querySelector<HTMLElement>(`[name="${faltan[0]}"]`)
+            ?.focus();
+          return;
+        }
+
+        if (error) error.textContent = "";
+        const mensaje = mensajeDesdeFormulario({
+          nombre: valor("nombre"),
+          contacto: valor("contacto"),
+          servicio: valor("servicio"),
+          mensaje: valor("mensaje"),
+        });
+        window.open(enlaceWhatsapp(mensaje), "_blank", "noopener");
+      });
+    });
+</script>
+
+<style>
+  .cierre {
+    padding-block: clamp(4.5rem, 8vw, 7rem);
+    background: var(--primary);
+    color: var(--primary-contrast);
+  }
+
+  .cierre-rejilla {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .cierre-titulo {
+    font-size: var(--texto-titulo);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+
+  .cierre-entrada {
+    margin-top: var(--space-4);
+    max-width: 36ch;
+    font-size: var(--texto-entrada);
+    line-height: 1.45;
+    color: rgb(255 255 255 / 0.88);
+  }
+
+  .canales {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    margin-top: var(--space-10);
+  }
+
+  .canales li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .canal-tipo {
+    font-size: var(--texto-chico);
+    color: rgb(255 255 255 / 0.75);
+  }
+
+  .canales a,
+  .canales li > span:last-child {
+    font-size: var(--texto-subtitulo);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+    overflow-wrap: anywhere;
+  }
+
+  .canales a {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+    text-decoration-color: rgb(255 255 255 / 0.4);
+  }
+
+  .canales a:hover {
+    text-decoration-color: #ffffff;
+  }
+
+  /* Formulario corto */
+  .rapido {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .fila-campos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+  }
+
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    font-size: var(--texto-chico);
+    font-weight: 500;
+  }
+
+  .campo input,
+  .campo select,
+  .campo textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: #ffffff;
+    color: var(--text);
+    font-size: 1rem;
+  }
+
+  .campo textarea {
+    resize: vertical;
+    min-height: 96px;
+  }
+
+  .campo input:focus-visible,
+  .campo select:focus-visible,
+  .campo textarea:focus-visible {
+    outline: 3px solid var(--oscuro);
+    outline-offset: 2px;
+  }
+
+  .rapido-error {
+    min-height: 1.2em;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  .rapido-error:empty {
+    display: none;
+  }
+
+  .rapido-boton {
+    align-self: flex-start;
+    min-height: 48px;
+    padding: 12px 24px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: var(--oscuro);
+    color: var(--oscuro-texto);
+    font-weight: 600;
+    transition: background-color var(--dur-rapida) ease;
+  }
+
+  .rapido-boton:hover {
+    background: var(--oscuro-2);
+  }
+
+  .rapido-boton:active {
+    transform: scale(0.98);
+  }
+
+  .rapido-nota {
+    font-size: var(--texto-chico);
+    color: rgb(255 255 255 / 0.85);
+  }
+
+  .rapido-nota a {
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  @media (max-width: 900px) {
+    .cierre-rejilla {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .canales {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4);
+      margin-top: var(--space-6);
+    }
+
+    .canales li:last-child {
+      grid-column: 1 / -1;
+    }
+
+    .canales a,
+    .canales li > span:last-child {
+      font-size: 1.05rem;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .fila-campos {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+
+    .rapido-boton {
+      align-self: stretch;
+    }
+  }
+</style>

@@ -5,80 +5,87 @@ export type Servicio = {
   paraQuien: string;
   incluye: string[];
   resultado: string;
-  etiquetas: string[];
+  /** Situación de hoy del cliente, en una frase (portada). */
+  hoy: string;
+  /** PROVISIONAL: plazo orientativo, confirmar antes de publicar. */
+  plazo: string;
   destacado?: boolean;
 };
 
 export const servicios: Servicio[] = [
   {
     id: "mini-erp",
+    hoy: "Si llevas ventas y stock en cuaderno o Excel",
+    plazo: "6 a 10 semanas",
     nombre: "Mini ERP y módulos",
     resumen:
-      "Un sistema a la medida de tu operación para controlar lo importante sin depender de hojas sueltas.",
+      "Ventas, inventario y clientes en un solo sistema. Sin hojas sueltas.",
     paraQuien:
-      "Negocios que manejan ventas, inventario, clientes o compras y necesitan ver su información en un solo lugar.",
+      "Para negocios que hoy llevan ventas, stock o compras en un cuaderno o en Excel.",
     incluye: [
-      "Módulos de ventas, inventario, clientes o compras según tu operación",
-      "Reportes claros para tomar decisiones",
-      "Usuarios y permisos por rol",
-      "Implementación por etapas, empezando por lo más urgente",
+      "Módulos de ventas, inventario, clientes o compras",
+      "Reportes que entiendes de un vistazo",
+      "Usuarios con permisos según su rol",
+      "Entrega por etapas, primero lo más urgente",
     ],
     resultado:
-      "Sabes qué tienes, qué vendiste y qué falta, con datos confiables y al día.",
-    etiquetas: ["Ventas", "Inventario", "Reportes"],
+      "Sabes qué tienes, qué vendiste y qué falta reponer.",
     destacado: true,
   },
   {
     id: "automatizacion",
+    hoy: "Si copias planillas a mano cada día",
+    plazo: "2 a 4 semanas",
     nombre: "Automatización de procesos",
     resumen:
-      "Conectamos tareas y sistemas para que el trabajo repetitivo deje de consumir tiempo de tu equipo.",
+      "El trabajo repetitivo pasa solo. Tu equipo deja de copiar datos.",
     paraQuien:
-      "Equipos que pierden horas copiando datos, generando reportes manuales o enviando información entre sistemas.",
+      "Para equipos que pierden horas pasando datos de una planilla a otra.",
     incluye: [
-      "Revisión del flujo actual y detección de tareas repetitivas",
-      "Automatización de reportes, avisos y registros",
-      "Integración entre herramientas que ya usas",
-      "Registro de lo que se ejecuta para tener control",
+      "Revisamos tu flujo y encontramos lo repetitivo",
+      "Reportes, avisos y registros que se arman solos",
+      "Conexión entre las herramientas que ya usas",
+      "Historial de cada tarea que se ejecuta",
     ],
     resultado:
-      "Menos errores manuales, respuestas más rápidas y más tiempo para lo que sí importa.",
-    etiquetas: ["Integraciones", "Reportes", "Alertas"],
+      "El reporte del día llega solo. Nadie copia datos a mano.",
     destacado: true,
   },
   {
     id: "paginas-web",
+    hoy: "Si solo atiendes por redes y WhatsApp",
+    plazo: "2 a 3 semanas",
     nombre: "Páginas web",
     resumen:
-      "Una presencia web clara y rápida que explica lo que haces y facilita que te contacten.",
+      "Una web rápida que explica lo que vendes y recibe consultas.",
     paraQuien:
-      "Negocios y profesionales que necesitan presentar sus servicios con seriedad y recibir consultas.",
+      "Para negocios que responden lo mismo por WhatsApp todos los días.",
     incluye: [
-      "Estructura de contenido orientada a tus clientes",
-      "Diseño adaptable a celular y escritorio",
-      "Carga rápida y buena base de posicionamiento",
-      "Formulario y canales de contacto integrados",
+      "Textos pensados para tus clientes",
+      "Se ve bien en celular y en computadora",
+      "Carga rápida y base para aparecer en Google",
+      "Formulario y WhatsApp conectados",
     ],
     resultado:
-      "Tus clientes entienden tu oferta y tienen un camino directo para escribirte.",
-    etiquetas: ["Diseño", "SEO base", "Formularios"],
+      "Te encuentran, entienden tu oferta y te escriben.",
   },
   {
     id: "apps",
+    hoy: "Si tu proceso no encaja en ningún programa",
+    plazo: "6 a 12 semanas",
     nombre: "Apps dedicadas o web",
     resumen:
-      "Aplicaciones hechas para un flujo concreto, ya sea de uso interno o para tus clientes.",
+      "Una herramienta para un flujo concreto, para tu equipo o tus clientes.",
     paraQuien:
-      "Operaciones que necesitan una herramienta específica que no resuelve una hoja de cálculo ni un software genérico.",
+      "Para procesos que ningún Excel ni programa de caja cubre.",
     incluye: [
-      "Definición del flujo y las pantallas necesarias",
-      "Aplicación web accesible desde navegador",
-      "Paneles y formularios según el proceso",
-      "Entrega con documentación y soporte inicial",
+      "Definimos el flujo y las pantallas",
+      "App web que abre en cualquier navegador",
+      "Paneles y formularios para tu proceso",
+      "Documentación y soporte al entregar",
     ],
     resultado:
-      "Tu equipo trabaja sobre una herramienta pensada para su forma real de operar.",
-    etiquetas: ["Web", "Paneles", "Permisos"],
+      "Tu equipo usa una herramienta hecha para su forma de trabajar.",
   },
 ];
 
